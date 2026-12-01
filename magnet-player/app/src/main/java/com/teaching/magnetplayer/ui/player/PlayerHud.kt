@@ -175,62 +175,20 @@ internal fun PlayerHudOverlay(
 
         Spacer(modifier = Modifier.weight(1f))
 
-        Column(
-            modifier = Modifier
-                .fillMaxWidth()
-                .background(Brush.verticalGradient(listOf(Color.Transparent, Color.Black.copy(alpha = 0.82f))))
-                .displayCutoutPadding()
-                .padding(horizontal = 16.dp, vertical = 12.dp),
-        ) {
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Text(Format.duration(currentPos), color = Color.White, style = MaterialTheme.typography.labelSmall)
-                Slider(
-                    value = if (duration > 0L) (currentPos.toFloat() / duration.toFloat()).coerceIn(0f, 1f) else 0f,
-                    onValueChange = { frac -> if (duration > 0L) onScrub((frac * duration).toLong()) },
-                    onValueChangeFinished = onScrubFinish,
-                    colors = SliderDefaults.colors(thumbColor = Color(0xFF38BDF8), activeTrackColor = Color(0xFF38BDF8)),
-                    modifier = Modifier.weight(1f).padding(horizontal = 8.dp),
-                )
-                Text(Format.duration(duration), color = Color.White, style = MaterialTheme.typography.labelSmall)
-            }
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.SpaceBetween,
-            ) {
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    IconButton(onClick = onLock) {
-                        Icon(Icons.Rounded.LockOpen, contentDescription = "锁屏", tint = Color.White)
-                    }
-                    IconButton(onClick = { onSeekBy(-10_000L) }) {
-                        Icon(Icons.Rounded.Replay10, contentDescription = "后退10秒", tint = Color.White)
-                    }
-                    IconButton(onClick = onTogglePlay) {
-                        Icon(
-                            if (isPlaying) Icons.Rounded.Pause else Icons.Rounded.PlayArrow,
-                            contentDescription = "播放/暂停",
-                            tint = Color.White,
-                            modifier = Modifier.size(32.dp),
-                        )
-                    }
-                    IconButton(onClick = { onSeekBy(10_000L) }) {
-                        Icon(Icons.Rounded.Forward10, contentDescription = "前进10秒", tint = Color.White)
-                    }
-                }
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    TextButton(onClick = onOpenSpeed) {
-                        Icon(Icons.Rounded.Speed, contentDescription = null, tint = Color.White, modifier = Modifier.size(16.dp))
-                        Spacer(modifier = Modifier.width(4.dp))
-                        Text("${playbackSpeed}x", color = Color.White)
-                    }
-                    TextButton(onClick = onCycleResize) {
-                        Icon(Icons.Rounded.AspectRatio, contentDescription = null, tint = Color.White, modifier = Modifier.size(16.dp))
-                        Spacer(modifier = Modifier.width(4.dp))
-                        Text(resizeLabel, color = Color.White)
-                    }
-                }
-            }
-        }
-    }
+        PlayerControlLayer(
+            currentPos = currentPos,
+            duration = duration,
+            isPlaying = isPlaying,
+            playbackSpeed = playbackSpeed,
+            resizeLabel = resizeLabel,
+            onLock = onLock,
+            onTogglePlay = onTogglePlay,
+            onSeekBy = onSeekBy,
+            onScrub = onScrub,
+            onScrubFinish = onScrubFinish,
+            onCycleResize = onCycleResize,
+            onOpenSpeed = onOpenSpeed,
+        )
 }
 
+}

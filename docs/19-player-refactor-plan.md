@@ -38,7 +38,7 @@ tracks / gestureBadge / showSpeedDialog / showTrackDialog / viewportSize
 |---|---|---|---|
 | 1 | `PlayerHudOverlay` 搬到 `ui/player/PlayerHud.kt`（改为 `internal`） | 编译 + 24 项单测 + 出包 | ✅ 完成（v2.32.0） |
 | 2 | `TrackPickerDialog` 搬到 `ui/player/TrackPickerDialog.kt` | 同上 | ✅ 完成（v2.32.0） |
-| 3 | 控制层从 HUD 中独立成 `PlayerControlLayer.kt`，HUD 只保留顶栏 | 同上 + 真机验证播放控件 | 下一轮 |
+| 3 | 控制层从 HUD 中独立成 `PlayerControlLayer.kt`，HUD 只保留顶栏 | 同上 + 真机验证播放控件 | ✅ 完成（v2.33.0） |
 | 4 | 手势层独立成 `PlayerGestureLayer.kt` | 同上 + 真机验证亮度/音量/长按倍速 | 下一轮 |
 | 5 | 抽 `PlayerUiState`，`PlayerScreen` 只做编排 | 同上 + 真机全流程回归 | 最后 |
 
