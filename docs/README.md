@@ -18,6 +18,7 @@
 - [16-system-review.md](16-system-review.md) — 架构 / 代码 / 交互 / UI 全局评审与后续路线（v2.17.0）
 - [17-execution-plan.md](17-execution-plan.md) — P0–P2 可行性验证与执行方案
 - [18-quality-audit.md](18-quality-audit.md) — 质量审计、缺陷修复与文档同步（v2.30.0）
+- [19-player-refactor-plan.md](19-player-refactor-plan.md) — PlayerScreen 拆分方案（P1-1，可行性 + 分步计划）
 
 ## 决策与踩坑（稳定 ID）
 
