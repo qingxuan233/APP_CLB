@@ -254,7 +254,10 @@ internal class PieceDownloader(
     companion object {
         const val WORKERS = 3
         private const val BLOCK = 16 * 1024
-        private const val PEER_FANOUT = 2
+        private const val PEER_FANOUT = 6
+
+        /** 每连接流水线深度（块数）；16 × 16KB ≈ 256KB 在途，显著提高单 peer 吞吐。 */
+        private const val PIPELINE = 16
 
         /** 内存流窗口默认上限：192MB（多数手机可用堆 ≥512MB，播放完由 releaseCache 主动释放）。 */
         const val DEFAULT_STREAM_CAP = 192L * 1024 * 1024
@@ -438,6 +441,7 @@ internal class PieceDownloader(
     fun stop() {
         synchronized(lock) {
             running = false
+            closeSessions()
             lock.notifyAll()
         }
         synchronized(rafCache) {
@@ -638,30 +642,23 @@ internal class PieceDownloader(
         if (blocks.isEmpty()) return null
         val results = ConcurrentHashMap<Int, ByteArray>()
         val remaining = AtomicInteger(blocks.size)
-        val wires = ConcurrentHashMap<String, BtWire>()
         val deadline = System.currentTimeMillis() + 20_000L
+        val succeeded = java.util.concurrent.atomic.AtomicInteger(0)
 
         val threads = peers.mapIndexed { peerIndex, peer ->
             Thread({
-                var wire: BtWire? = null
+                // 关键优化：优先复用已握手/已 unchoke 的持久连接，
+                // 避免“每片都重新 TCP + handshake + 等 unchoke”导致的零速度现象。
+                val borrowed = borrowWire(peer) ?: return@Thread
+                val lock = borrowed.first
+                val wire = borrowed.second
+                var healthy = false
                 try {
-                    wire = BtWire(peer, plan.infoHash)
-                    if (!wire.connect(6000) || !wire.handshake()) return@Thread
-                    wires[peer.toString()] = wire
-                    wire.sendInterested()
-                    var unchoked = false
-                    val start = System.currentTimeMillis()
-                    while (!unchoked && System.currentTimeMillis() - start < 8000L) {
-                        val msg = wire.readMessage() ?: return@Thread
-                        if (msg.id == 1) unchoked = true
-                    }
-                    if (!unchoked) return@Thread
-
                     val assigned = blocks.filterIndexed { i, _ -> i % peers.size == peerIndex }
                     var cursor = 0
                     val pending = HashSet<Int>()
                     fun pump() {
-                        while (pending.size < 4 && cursor < assigned.size) {
+                        while (pending.size < PIPELINE && cursor < assigned.size) {
                             val off = assigned[cursor]
                             val len = minOf(BLOCK, size - off)
                             wire.sendRequest(index, off, len)
@@ -671,7 +668,11 @@ internal class PieceDownloader(
                     }
                     pump()
                     while (pending.isNotEmpty() && System.currentTimeMillis() < deadline) {
-                        val msg = wire.readMessage() ?: break
+                        val msg = wire.readMessage()
+                        if (msg == null) {
+                            healthy = false
+                            return@Thread
+                        }
                         if (msg.id != 7) continue
                         if (readIntBE(msg.payload, 0) != index) continue
                         val begin = readIntBE(msg.payload, 4)
@@ -684,19 +685,74 @@ internal class PieceDownloader(
                             pump()
                         }
                     }
+                    healthy = remaining.get() <= 0
                 } catch (_: Throwable) {
+                    healthy = false
                 } finally {
-                    runCatching { wire?.close() }
+                    if (healthy) {
+                        markPeerSuccess(peer)
+                        succeeded.incrementAndGet()
+                    } else {
+                        markPeerFailure(peer)
+                    }
+                    returnWire(lock, peer, healthy)
                 }
-            }, "bt-piece-${index}-$peerIndex").apply { isDaemon = true; start() }
+            }, "bt-piece-" + index + "-" + peerIndex).apply { isDaemon = true; start() }
         }
         threads.forEach { runCatching { it.join(maxOf(1L, deadline - System.currentTimeMillis())) } }
-        wires.values.forEach { runCatching { it.close() } }
         if (remaining.get() > 0) {
-            peers.forEach(::markPeerFailure)
             return null
         }
         return assembleBlocks(size, results)
+    }
+
+    // ==================== 持久 Peer 会话池 ====================
+
+    private val peerLocks = ConcurrentHashMap<String, java.util.concurrent.locks.ReentrantLock>()
+    private val peerWires = ConcurrentHashMap<String, BtWire>()
+
+    private fun lockFor(peer: PeerAddr) =
+        peerLocks.getOrPut(peer.toString()) { java.util.concurrent.locks.ReentrantLock() }
+
+    /** 借出一个已握手、已 unchoke 的连接；没有则新建。持锁保证同一 peer 不被并发抢用。 */
+    private fun borrowWire(peer: PeerAddr): Pair<java.util.concurrent.locks.ReentrantLock, BtWire>? {
+        val lock = lockFor(peer)
+        if (!lock.tryLock(400, java.util.concurrent.TimeUnit.MILLISECONDS)) return null
+        try {
+            peerWires[peer.toString()]?.let { return lock to it }
+            val wire = BtWire(peer, plan.infoHash)
+            if (!wire.connect(3500) || !wire.handshake()) {
+                runCatching { wire.close() }
+                lock.unlock()
+                return null
+            }
+            wire.sendInterested()
+            val start = System.currentTimeMillis()
+            while (System.currentTimeMillis() - start < 3500L) {
+                val msg = wire.readMessage() ?: break
+                if (msg.id == 1) {
+                    peerWires[peer.toString()] = wire
+                    return lock to wire
+                }
+            }
+            runCatching { wire.close() }
+            lock.unlock()
+            return null
+        } catch (_: Throwable) {
+            if (lock.isHeldByCurrentThread) lock.unlock()
+            return null
+        }
+    }
+
+    private fun returnWire(lock: java.util.concurrent.locks.ReentrantLock, peer: PeerAddr, healthy: Boolean) {
+        if (!healthy) peerWires.remove(peer.toString())?.let { runCatching { it.close() } }
+        if (lock.isHeldByCurrentThread) lock.unlock()
+    }
+
+    /** 停止下载时释放所有持久连接。 */
+    fun closeSessions() {
+        peerWires.values.forEach { runCatching { it.close() } }
+        peerWires.clear()
     }
 
     private fun fetchPiece(peer: PeerAddr, index: Int, size: Int): ByteArray? {
