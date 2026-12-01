@@ -185,6 +185,26 @@ internal class BtWire(
     @Volatile
     var utMetadataId: Int = -1
 
+    @Volatile
+    private var utPexId: Int = -1
+
+    private val pexQueue = java.util.concurrent.ConcurrentLinkedQueue<PeerAddr>()
+
+    /** 取走对端通过 ut_pex 告知的 peer（BEP-11）。 */
+    fun pollPexPeers(): List<PeerAddr> {
+        val out = ArrayList<PeerAddr>()
+        while (true) {
+            out += pexQueue.poll() ?: break
+        }
+        return out
+    }
+
+    /** 正确的 BEP-10 扩展握手 bencode（声明 ut_metadata 与 ut_pex）。 */
+    fun sendExtendedHandshake(port: Int = 6881) {
+        val payload = ("d1:md11:ut_metadatai1e6:ut_pexi1ee1:pi" + port + "ee").toByteArray(Charsets.US_ASCII)
+        sendExtended(0, payload)
+    }
+
     fun connect(timeoutMs: Int = 8000): Boolean = runCatching {
         socket.connect(InetSocketAddress(addr.host, addr.port), timeoutMs)
         socket.soTimeout = timeoutMs
@@ -252,8 +272,25 @@ internal class BtWire(
             if (len <= 0 || len > 64 * 1024) return null
             val body = ByteArray(len)
             d.readFully(body)
-            Msg(body[0].toInt(), if (len > 1) body.copyOfRange(1, len) else ByteArray(0))
+            val msg = Msg(body[0].toInt(), if (len > 1) body.copyOfRange(1, len) else ByteArray(0))
+            if (msg.id == 20 && msg.payload.isNotEmpty()) handleExtended(msg.payload)
+            msg
         }.getOrNull()
+    }
+
+    private fun handleExtended(payload: ByteArray) {
+        val sub = payload[0].toInt()
+        val body = if (payload.size > 1) payload.copyOfRange(1, payload.size) else return
+        if (sub == 0) {
+            val decoded = TorrentParser.Bencode.decode(body) as? Map<*, *> ?: return
+            val m = decoded["m"] as? Map<*, *> ?: return
+            (m["ut_pex"] as? Number)?.let { utPexId = it.toInt() }
+            return
+        }
+        if (utPexId > 0 && sub == utPexId) {
+            val decoded = TorrentParser.Bencode.decode(body) as? Map<*, *> ?: return
+            (decoded["added"] as? ByteArray)?.let { raw -> pexQueue += parseCompactPeers(raw) }
+        }
     }
 
     override fun close() {
@@ -330,7 +367,7 @@ object MagnetMetadata {
             if (!wire.handshake()) return null
 
             // BEP-10 扩展握手：声明支持 ut_metadata
-            wire.sendExtended(0, "d1:m6:ut_metadatai1e1:p${6881}ee".toByteArray())
+            wire.sendExtendedHandshake(6881)   // 修正 bencode 并声明 ut_pex
 
             val started = System.currentTimeMillis()
             var totalSize = -1

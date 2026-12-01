@@ -215,6 +215,9 @@ internal class PieceDownloader(
     /** 块级部分可用：分片校验前，已收到的 16KB 块即可供播放器直接读取（大幅降低起播/拖动延迟）。 */
     private val partialBlocks = ConcurrentHashMap<Int, ConcurrentHashMap<Int, ByteArray>>()
 
+    /** 校验失败的片：禁止用其部分块继续供流，等重新下载（避免花屏/坏帧）。 */
+    private val quarantinedPieces = ConcurrentHashMap.newKeySet<Int>()
+
     private val streamCache = LinkedHashMap<Int, ByteArray>()
     private var streamCacheBytes = 0L
 
@@ -229,6 +232,7 @@ internal class PieceDownloader(
     /** 播放结束/退出时主动释放内存窗口（用户要求：播放完就清理）。 */
     fun releaseCache() {
         partialBlocks.clear()
+        quarantinedPieces.clear()
         synchronized(lock) {
             streamCache.clear()
             streamCacheBytes = 0L
@@ -528,6 +532,7 @@ internal class PieceDownloader(
             val pieceStart = pieceIndex.toLong() * plan.pieceLength
             val inPiece = (cursor - pieceStart).toInt()
             val blockStart = (inPiece / BLOCK) * BLOCK
+            if (pieceIndex in quarantinedPieces) return null
             val block = partialBlocks[pieceIndex]?.get(blockStart) ?: return null
             if (inPiece >= block.size) return null
             val take = minOf(length - filled, block.size - inPiece)
@@ -582,6 +587,8 @@ internal class PieceDownloader(
         while (true) {
             synchronized(lock) { if (!running) return }
             val piece = nextPiece() ?: break
+            // 每轮顺便收 ut_pex 告知的 peer（来自已连 session）
+            peerWires.values.forEach { w -> w.pollPexPeers().forEach { p -> pexExtraPeers[p.toString()] = p } }
             val available = usablePeers(peers())
             val ok = downloadPieceAny(available, piece)
             synchronized(lock) {
@@ -604,11 +611,13 @@ internal class PieceDownloader(
 
     private val webSeed = WebSeedFetcher(plan)
 
+    private val pexExtraPeers = ConcurrentHashMap<String, PeerAddr>()
+
     private val peerFailures = ConcurrentHashMap<String, Int>()
     private val peerFailedAt = ConcurrentHashMap<String, Long>()
 
     /** 过滤近期连续失败的 peer，避免反复撞死节点（参考 libtorrent 的 peer 惩罚机制）。 */
-    private fun usablePeers(all: List<PeerAddr>): List<PeerAddr> = all.filter { p ->
+    private fun usablePeers(all: List<PeerAddr>): List<PeerAddr> = (all + pexExtraPeers.values.take(120)).filter { p ->
         val fails = peerFailures[p.toString()] ?: 0
         val at = peerFailedAt[p.toString()] ?: 0L
         fails < 3 || System.currentTimeMillis() - at > 300_000L
@@ -641,11 +650,16 @@ internal class PieceDownloader(
                 acceptPiece(index, multi, size)
                 return true
             }
+            // 整片校验失败：隔离该片，丢弃已登记的块，防止播放器读到坏数据
+            quarantinedPieces += index
+            partialBlocks.remove(index)
         }
         for (peer in candidates.shuffled().take(8)) {
             val data = runCatching { fetchPiece(peer, index, size) }.getOrNull()
             if (data == null || data.size != size || !sha1(data).contentEquals(expected)) {
                 markPeerFailure(peer)
+                quarantinedPieces += index
+                partialBlocks.remove(index)
                 continue
             }
             markPeerSuccess(peer)
@@ -657,6 +671,7 @@ internal class PieceDownloader(
 
     private fun acceptPiece(index: Int, data: ByteArray, size: Int) {
         partialBlocks.remove(index)   // 整片已校验，部分块表可释放
+        quarantinedPieces.remove(index)
         if (streamingOnly) cachePiece(index, data) else writePiece(index, data)
         var shouldPersist = false
         synchronized(lock) {
@@ -748,7 +763,7 @@ internal class PieceDownloader(
                         val len = msg.payload.size - 8
                         if (begin < 0 || begin + len > size || len <= 0) continue
                         val chunk = msg.payload.copyOfRange(8, 8 + len)
-                        if (results.putIfAbsent(begin, chunk) == null) {
+                        if (results.putIfAbsent(begin, chunk) == null && index !in quarantinedPieces) {
                             // 立即登记为"部分可用"，播放器可以不等整片校验
                             partialBlocks.getOrPut(index) { ConcurrentHashMap<Int, ByteArray>() }[begin] = chunk
                             remaining.decrementAndGet()
