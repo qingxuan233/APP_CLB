@@ -52,16 +52,17 @@ class TorrentParserTest {
     fun parsesBencodedTorrentStructure() {
         val torrent = "d8:announce23:http://tr.example.com/a4:infod" +
             "5:filesld6:lengthi100e4:pathl5:a.mkveee" +
-            "4:name7:MyShow" +
+            "4:name6:MyShow" +
             "ee"
         val meta = TorrentParser.parseTorrentBytes(torrent.toByteArray())
         assertNotNull(meta)
-        assertTrue(meta!!.name.startsWith("MyShow"))
+        assertEquals("MyShow", meta!!.name)
         assertEquals(1, meta.files.size)
         assertEquals("a.mkv", meta.files[0].name)
         assertEquals(100L, meta.files[0].size)
-        assertEquals(40, meta.infoHashHex.length)
         assertFalse(meta.multiFile.not())
+        // infoHash 必须只覆盖 info 字典字节（不含根字典收尾 'e'）
+        assertEquals("3AF49649C0E43ACE9680040637716A3ECD79A32F", meta.infoHashHex)
     }
 
     @Test

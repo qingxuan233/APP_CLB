@@ -213,8 +213,8 @@ object TorrentParser {
         val root = Bencode.decode(bytes) as? Map<*, *> ?: return null
         val info = root["info"] as? Map<*, *> ?: return null
 
-        val infoStart = indexOf(bytes, "4:info".toByteArray(Charsets.US_ASCII))
-        val infoBytes = if (infoStart >= 0) bytes.copyOfRange(infoStart + 6, bytes.size) else ByteArray(0)
+        val infoRange = findInfoValueRange(bytes)
+        val infoBytes = if (infoRange != null) bytes.copyOfRange(infoRange.first, infoRange.last + 1) else ByteArray(0)
         val infoHashHex = sha1Hex(infoBytes)
 
         val name = info["name.utf-8"].asString() ?: info["name"].asString() ?: "torrent"
@@ -273,6 +273,47 @@ object TorrentParser {
         if (bytes.isEmpty()) return ""
         val digest = MessageDigest.getInstance("SHA-1").digest(bytes)
         return digest.joinToString("") { String.format(Locale.US, "%02X", it) }
+    }
+
+    /**
+     * 定位 info 字典的精确字节区间（含首尾），用于计算 BT infoHash。
+     * 必须按 bencode 语法逐项跳过，避免把库外字节（如根字典收尾的 'e'）算进哈希。
+     */
+    private fun findInfoValueRange(bytes: ByteArray): IntRange? {
+        val marker = "4:info".toByteArray(Charsets.US_ASCII)
+        val start = indexOf(bytes, marker)
+        if (start < 0) return null
+        var i = start + marker.size
+        if (i >= bytes.size || bytes[i].toInt().toChar() != 'd') return null
+        val valueStart = i
+        var depth = 0
+        while (i < bytes.size) {
+            when (bytes[i].toInt().toChar()) {
+                'd', 'l' -> {
+                    depth++
+                    i++
+                }
+                'e' -> {
+                    depth--
+                    if (depth == 0) return valueStart..i
+                    i++
+                }
+                'i' -> {
+                    i++
+                    while (i < bytes.size && bytes[i].toInt().toChar() != 'e') i++
+                    i++
+                }
+                in '0'..'9' -> {
+                    val numStart = i
+                    while (i < bytes.size && bytes[i].toInt().toChar() in '0'..'9') i++
+                    if (i >= bytes.size || bytes[i].toInt().toChar() != ':') return null
+                    val len = String(bytes, numStart, i - numStart, Charsets.US_ASCII).toIntOrNull() ?: return null
+                    i += 1 + len
+                }
+                else -> return null
+            }
+        }
+        return null
     }
 
     private fun indexOf(haystack: ByteArray, needle: ByteArray): Int {
