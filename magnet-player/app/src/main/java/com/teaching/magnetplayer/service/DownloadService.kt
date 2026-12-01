@@ -52,10 +52,17 @@ class DownloadService : Service() {
         }
 
         val initial = buildNotification("正在同步任务状态…", 0L, 0)
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-            startForeground(NOTIFICATION_ID, initial, ServiceInfo.FOREGROUND_SERVICE_TYPE_DATA_SYNC)
-        } else {
-            startForeground(NOTIFICATION_ID, initial)
+        val promoted = runCatching {
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+                startForeground(NOTIFICATION_ID, initial, ServiceInfo.FOREGROUND_SERVICE_TYPE_DATA_SYNC)
+            } else {
+                startForeground(NOTIFICATION_ID, initial)
+            }
+        }.isSuccess
+        if (!promoted) {
+            // 无法进入前台（通常是系统限制），直接退出，避免 ANR / 崩溃
+            stopSelf()
+            return START_NOT_STICKY
         }
 
         if (pollJob?.isActive != true) {

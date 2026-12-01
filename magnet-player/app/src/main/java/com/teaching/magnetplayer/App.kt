@@ -10,6 +10,7 @@ import android.content.pm.PackageManager
 import android.os.Build
 import android.os.Handler
 import com.teaching.magnetplayer.engine.SdkSpoof
+import com.teaching.magnetplayer.util.CrashReporter
 
 /**
  * 宿主 Application：
@@ -24,20 +25,32 @@ class App : Application() {
 
     override fun onCreate() {
         super.onCreate()
-        container = AppContainer(this)
+        CrashReporter.install(this)
+        container = try {
+            AppContainer(this)
+        } catch (t: Throwable) {
+            // 启动阶段任何意外都不应该直接闪退：记录下来，交由 UI 展示
+            CrashReporter.record(this, "AppContainer.init", t)
+            AppContainer(this)
+        }
     }
 
     override fun getPackageManager(): PackageManager {
         val base = super.getPackageManager()
-        return if (SdkSpoof.isSdkOnStack()) {
-            SdkSpoof.wrap(base, super.getPackageName())
-        } else {
+        return try {
+            if (SdkSpoof.isSdkOnStack()) SdkSpoof.wrap(base, super.getPackageName()) else base
+        } catch (t: Throwable) {
+            // 伪装层任何异常都不能影响宿主：直接回退真实 PackageManager
+            CrashReporter.record(this, "getPackageManager", t)
             base
         }
     }
 
-    override fun getPackageName(): String =
+    override fun getPackageName(): String = try {
         if (SdkSpoof.isSdkOnStack()) SdkSpoof.SPOOFED_PACKAGE else super.getPackageName()
+    } catch (t: Throwable) {
+        super.getPackageName()
+    }
 
     @SuppressLint("UnspecifiedRegisterReceiverFlag")
     override fun registerReceiver(receiver: BroadcastReceiver?, filter: IntentFilter?): Intent? {

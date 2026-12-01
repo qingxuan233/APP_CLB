@@ -89,6 +89,34 @@ class MainActivity : ComponentActivity() {
                     incomingLink = incomingLink.value,
                     onIncomingConsumed = { incomingLink.value = null },
                 )
+                val clipboard = androidx.compose.ui.platform.LocalClipboardManager.current
+                val crashLog = androidx.compose.runtime.remember {
+                    androidx.compose.runtime.mutableStateOf(com.teaching.magnetplayer.util.CrashReporter.lastCrash(this@MainActivity))
+                }
+                val current = crashLog.value
+                if (current != null) {
+                    androidx.compose.material3.AlertDialog(
+                        onDismissRequest = { crashLog.value = null },
+                        title = { androidx.compose.material3.Text("上次启动崩溃") },
+                        text = {
+                            androidx.compose.material3.Text(
+                                current.take(4000),
+                                style = androidx.compose.material3.MaterialTheme.typography.bodySmall,
+                            )
+                        },
+                        confirmButton = {
+                            androidx.compose.material3.TextButton(onClick = {
+                                clipboard.setText(androidx.compose.ui.text.AnnotatedString(current))
+                            }) { androidx.compose.material3.Text("复制") }
+                        },
+                        dismissButton = {
+                            androidx.compose.material3.TextButton(onClick = {
+                                com.teaching.magnetplayer.util.CrashReporter.clear(this@MainActivity)
+                                crashLog.value = null
+                            }) { androidx.compose.material3.Text("关闭并清除") }
+                        },
+                    )
+                }
             }
         }
     }

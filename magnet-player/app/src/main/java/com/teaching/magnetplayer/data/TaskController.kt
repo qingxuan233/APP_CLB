@@ -602,7 +602,13 @@ class TaskController(
     }
 
     private fun startService() {
-        val intent = Intent(context, DownloadService::class.java)
-        ContextCompat.startForegroundService(context, intent)
+        // Android 12+ 在后台启动前台服务会抛 ForegroundServiceStartNotAllowedException，
+        // 这里必须兜住，否则会让整个 App 闪退。
+        runCatching {
+            val intent = Intent(context, DownloadService::class.java)
+            ContextCompat.startForegroundService(context, intent)
+        }.onFailure { t ->
+            com.teaching.magnetplayer.util.CrashReporter.record(context, "startForegroundService", t)
+        }
     }
 }
