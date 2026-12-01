@@ -423,6 +423,31 @@ private fun PlayerScreen(
             modifier = Modifier.fillMaxSize(),
         )
 
+        // 缓冲 HUD：只读取播放器状态，不触发任何下载/磁盘 IO
+        val bufferAhead = androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf(0L) }
+        androidx.compose.runtime.LaunchedEffect(player) {
+            while (true) {
+                bufferAhead.value = (player.bufferedPosition - player.currentPosition).coerceAtLeast(0L)
+                kotlinx.coroutines.delay(500L)
+            }
+        }
+        if (bufferAhead.value > 0L) {
+            androidx.compose.material3.Surface(
+                color = Color.Black.copy(alpha = 0.5f),
+                shape = androidx.compose.foundation.shape.RoundedCornerShape(8.dp),
+                modifier = Modifier
+                    .align(androidx.compose.ui.Alignment.TopStart)
+                    .padding(12.dp),
+            ) {
+                androidx.compose.material3.Text(
+                    "缓冲 " + (bufferAhead.value / 1000L) + "s",
+                    color = Color.White,
+                    style = androidx.compose.material3.MaterialTheme.typography.labelSmall,
+                    modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp),
+                )
+            }
+        }
+
         if (!isInPip) {
             Box(
                 modifier = Modifier

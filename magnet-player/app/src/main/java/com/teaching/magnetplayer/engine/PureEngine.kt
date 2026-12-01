@@ -154,13 +154,13 @@ class PureEngine(private val context: Context) : TorrentEngine {
 
     private fun hexToBytes(hex: String): ByteArray = ByteArray(hex.length / 2) { hex.substring(it * 2, it * 2 + 2).toInt(16).toByte() }
 
-    override suspend fun addTorrent(torrentPath: String, saveDir: String, fileIndexes: IntArray?): Long =
+    override suspend fun addTorrent(torrentPath: String, saveDir: String, fileIndexes: IntArray?, streamingOnly: Boolean): Long =
         withContext(Dispatchers.IO) {
             val plan = PlanParser.fromFile(File(torrentPath)) ?: return@withContext -1L
             val selected = fileIndexes?.filter { it >= 0 }?.toSet() ?: plan.files.map { it.index }.toSet()
             val dir = File(saveDir).apply { mkdirs() }
             val hashHex = plan.infoHash.joinToString("") { String.format("%02X", it) }
-            val downloader = PieceDownloader(plan, dir, selected) { refreshPeers(hashHex, plan) }
+            val downloader = PieceDownloader(plan, dir, selected, { refreshPeers(hashHex, plan) }, streamingOnly)
             val taskId = taskSeq.incrementAndGet()
             runtimes[taskId] = Runtime(plan, downloader, dir)
             downloader.setSpeedLimit(speedLimitBytesPerSec)
@@ -182,7 +182,7 @@ class PureEngine(private val context: Context) : TorrentEngine {
             val hashHex = plan.infoHash.joinToString("") { String.format("%02X", it) }
             val trackers = PlanParser.trackersFrom(file)
             trackerCache[hashHex] = com.teaching.magnetplayer.p2p.PublicTrackers.merge(trackers)
-            val downloader = PieceDownloader(plan, dir, selected) { refreshPeers(hashHex, plan) }
+            val downloader = PieceDownloader(plan, dir, selected, { refreshPeers(hashHex, plan) }, false)
             runtimes[taskId] = Runtime(plan, downloader, dir)
             downloader.start()
             streamServer.ensureStarted()

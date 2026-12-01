@@ -499,7 +499,7 @@ class XunleiEngine(private val context: Context) : TorrentEngine {
 
     // ==================== 任务创建与控制 ====================
 
-    override suspend fun addTorrent(torrentPath: String, saveDir: String, fileIndexes: IntArray?): Long =
+    override suspend fun addTorrent(torrentPath: String, saveDir: String, fileIndexes: IntArray?, streamingOnly: Boolean): Long =
         withContext(Dispatchers.IO) {
             if (!init()) return@withContext -1L
             val dir = ensureTrailingSlash(saveDir)

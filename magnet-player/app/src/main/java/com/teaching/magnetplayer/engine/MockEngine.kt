@@ -103,7 +103,7 @@ class MockEngine(private val context: Context? = null) : TorrentEngine {
         )
     }
 
-    override suspend fun addTorrent(torrentPath: String, saveDir: String, fileIndexes: IntArray?): Long {
+    override suspend fun addTorrent(torrentPath: String, saveDir: String, fileIndexes: IntArray?, streamingOnly: Boolean): Long {
         val selected = fileIndexes?.toSet()
         val files = defaultMockFiles().map {
             if (selected == null || selected.isEmpty()) it else it.copy(isSelected = it.index in selected)

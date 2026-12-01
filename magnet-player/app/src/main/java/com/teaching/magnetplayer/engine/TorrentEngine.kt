@@ -132,7 +132,8 @@ interface TorrentEngine {
      */
     suspend fun resolveMagnet(magnet: String, metaDir: String, progress: ((String) -> Unit)? = null): Result<TorrentResolveResult>
 
-    suspend fun addTorrent(torrentPath: String, saveDir: String, fileIndexes: IntArray?): Long
+    /** streamingOnly = true 时内核应尽量不落盘，只做边下边播（保护闪存寿命）。 */
+    suspend fun addTorrent(torrentPath: String, saveDir: String, fileIndexes: IntArray?, streamingOnly: Boolean = false): Long
     suspend fun addMagnet(magnet: String, saveDir: String, fileName: String?): Long
     suspend fun addThunder(thunderUrl: String, saveDir: String, fileName: String?): Long
 

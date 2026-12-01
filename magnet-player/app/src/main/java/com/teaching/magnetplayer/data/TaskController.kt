@@ -215,7 +215,11 @@ class TaskController(
     }
 
     /** 用户勾选文件后真正创建下载任务。 */
-    suspend fun createTorrentTask(preview: TorrentPreview, selectedIndexes: IntArray): Result<TaskEntity> =
+    suspend fun createTorrentTask(
+        preview: TorrentPreview,
+        selectedIndexes: IntArray,
+        streamingOnly: Boolean = false,
+    ): Result<TaskEntity> =
         withContext(Dispatchers.IO) {
             try {
                 val eng = engine()
@@ -233,7 +237,7 @@ class TaskController(
                 } else {
                     selectedIndexes
                 }
-                val engineTaskId = eng.addTorrent(preview.tempFile.absolutePath, taskSaveDir.absolutePath + "/", indexes)
+                val engineTaskId = eng.addTorrent(preview.tempFile.absolutePath, taskSaveDir.absolutePath + "/", indexes, streamingOnly)
                 if (engineTaskId <= 0) {
                     return@withContext Result.failure(IllegalStateException("创建下载任务失败（taskId=$engineTaskId）"))
                 }
@@ -292,7 +296,7 @@ class TaskController(
             .filter { TorrentParser.isPlayableMedia(it.name) }
             .maxByOrNull { it.size }
             ?: return@withContext PlaybackPrepareResult.Error("该种子没有可播放的视频文件")
-        val created = createTorrentTask(preview, intArrayOf(primary.index)).getOrElse {
+        val created = createTorrentTask(preview, intArrayOf(primary.index), streamingOnly = true).getOrElse {
             return@withContext PlaybackPrepareResult.Error(it.message ?: "创建任务失败")
         }
         // 预热：立刻把播放头对准该文件，避免从第 0 片白下

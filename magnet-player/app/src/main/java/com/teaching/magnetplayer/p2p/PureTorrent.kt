@@ -189,12 +189,64 @@ internal class PieceDownloader(
     val saveDir: File,
     private val selectedIndexes: Set<Int>,
     private val peers: () -> List<PeerAddr>,
+    /** true = 边下边播的“纯内存模式”：数据只进内存缓存，不写磁盘（保护闪存寿命）。 */
+    private val streamingOnly: Boolean = false,
 ) {
+
+    // ============================ 纯内存流缓存 ============================
+
+    private val streamCache = LinkedHashMap<Int, ByteArray>()
+    private var streamCacheBytes = 0L
+
+    private fun cachePiece(index: Int, data: ByteArray) {
+        synchronized(lock) {
+            streamCache[index] = data
+            streamCacheBytes += data.size.toLong()
+            evictOldCache()
+        }
+    }
+
+    /** 保持播放窗口内的数据；超出上限时按最久未用淘汰（不回写磁盘）。 */
+    private fun evictOldCache() {
+        val cap = STREAM_CACHE_CAP_BYTES
+        if (streamCacheBytes <= cap) return
+        val headPiece = plan.pieceForOffset(playheadOffset)
+        val it = streamCache.entries.iterator()
+        while (streamCacheBytes > cap * 3 / 4 && it.hasNext()) {
+            val e = it.next()
+            if (e.key == headPiece) continue          // 播放头所在片最后淘汰
+            streamCacheBytes -= e.value.size.toLong()
+            it.remove()
+        }
+    }
+
+    fun bufferedBytes(): Long = synchronized(lock) { streamCacheBytes }
+
+    private fun readFromCache(globalOffset: Long, length: Int): ByteArray? {
+        val out = ByteArray(length)
+        var filled = 0
+        var cursor = globalOffset
+        while (filled < length) {
+            val pieceIndex = plan.pieceForOffset(cursor)
+            val pieceStart = pieceIndex.toLong() * plan.pieceLength
+            val inPiece = (cursor - pieceStart).toInt()
+            val piece = synchronized(lock) { streamCache[pieceIndex] } ?: return null
+            if (inPiece >= piece.size) return null
+            val take = minOf(length - filled, piece.size - inPiece)
+            System.arraycopy(piece, inPiece, out, filled, take)
+            filled += take
+            cursor += take
+        }
+        return out
+    }
 
     companion object {
         const val WORKERS = 3
         private const val BLOCK = 16 * 1024
         private const val PEER_FANOUT = 2
+
+        /** 边下边播内存窗口上限：48MB，覆盖 4K 视频约 1 分钟缓冲。 */
+        const val STREAM_CACHE_CAP_BYTES = 48L * 1024 * 1024
         private const val READ_AHEAD_PIECES = 24
     }
 
@@ -261,6 +313,7 @@ internal class PieceDownloader(
 
     /** 读取磁盘已有数据，逐片校验 SHA-1；命中即视为已下载（断点续传）。 */
     internal fun verifyFromDisk() {
+        if (streamingOnly) return   // 纯内存模式没有磁盘数据可校验
         val state = loadStateBits()
         var hits = 0
         for (index in selectedPieces) {
@@ -314,6 +367,7 @@ internal class PieceDownloader(
     }
 
     private fun persistState() {
+        if (streamingOnly) return   // 纯内存模式不写 .fastresume，避免额外擦写
         runCatching {
             val bitBytes = synchronized(lock) { verified.toByteArray() }
             val hex = bitBytes.joinToString("") { String.format("%02X", it) }
@@ -401,12 +455,24 @@ internal class PieceDownloader(
         val deadline = System.currentTimeMillis() + timeoutMs
         synchronized(lock) {
             while (System.currentTimeMillis() < deadline) {
-                if (rangeVerified(globalOffset, end)) return true
+                val ok = if (streamingOnly) rangeCached(globalOffset, end) else rangeVerified(globalOffset, end)
+                if (ok) return true
                 if (finished) return rangeVerified(globalOffset, end)
                 lock.wait(minOf(250L, (deadline - System.currentTimeMillis()).coerceAtLeast(1L)))
             }
             return rangeVerified(globalOffset, end)
         }
+    }
+
+    /** 纯内存模式：目标区间必须仍在缓存里（被淘汰则视为未就绪，触发重新下载）。 */
+    private fun rangeCached(start: Long, endExclusive: Long): Boolean {
+        if (endExclusive <= start) return true
+        val from = plan.pieceForOffset(start)
+        val to = plan.pieceForOffset(endExclusive - 1)
+        synchronized(lock) {
+            for (i in from..to) if (streamCache[i] == null) return false
+        }
+        return true
     }
 
     private fun rangeVerified(start: Long, endExclusive: Long): Boolean {
@@ -507,14 +573,14 @@ internal class PieceDownloader(
     }
 
     private fun acceptPiece(index: Int, data: ByteArray, size: Int) {
-        writePiece(index, data)
+        if (streamingOnly) cachePiece(index, data) else writePiece(index, data)
         var shouldPersist = false
         synchronized(lock) {
             verified.set(index)
             downloadedBytes += size.toLong()
             verifyCounter++
             if (verifyCounter % 16 == 0 || selectedPieces.all { verified.get(it) }) shouldPersist = true
-            if (selectedPieces.all { verified.get(it) }) {
+            if (!streamingOnly && selectedPieces.all { verified.get(it) }) {
                 finished = true
                 currentSpeed = 0L
             }
@@ -716,6 +782,7 @@ internal class PieceDownloader(
     fun readVerified(file: PlanFile, localOffset: Long, length: Int): ByteArray? {
         val global = file.offset + localOffset
         if (!synchronized(lock) { rangeVerified(global, global + length) }) return null
+        if (streamingOnly) return readFromCache(global, length)
         val raf = synchronized(rafCache) {
             rafCache.getOrPut(file.index) {
                 val target = File(saveDir, if (plan.files.size == 1) file.name else file.path)
