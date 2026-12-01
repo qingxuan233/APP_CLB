@@ -234,6 +234,21 @@ class MainViewModel(
 
     fun setSearchQuery(q: String) { _searchQuery.value = q }
 
+    /** 一键起播：解析 → 自动选最大视频 → 只下该文件 → 直接进播放器。 */
+    fun quickPlay(magnet: String) {
+        viewModelScope.launch {
+            _busy.value = true
+            _resolveProgress.value = "正在准备边下边播…"
+            when (val r = controller.quickPlay(magnet) { msg -> _resolveProgress.value = msg }) {
+                is PlaybackPrepareResult.Ready ->
+                    _events.tryEmit(UiEvent.LaunchPlayer(r.target, settings.value.defaultPlaybackSpeed))
+                is PlaybackPrepareResult.Error -> _errorText.value = r.message
+            }
+            _resolveProgress.value = null
+            _busy.value = false
+        }
+    }
+
     /** 点击搜索结果时构造带 dn 的磁力链接（便于解析后显示片名）。 */
     fun magnetFor(result: com.teaching.magnetplayer.search.MagnetSearchResult): String = searchRepo.magnetOf(result)
 

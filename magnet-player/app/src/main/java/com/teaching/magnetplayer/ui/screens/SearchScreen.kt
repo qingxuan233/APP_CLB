@@ -100,6 +100,7 @@ fun SearchScreen(vm: MainViewModel) {
             items(results, key = { it.infoHash + it.provider }) { result ->
                 SearchResultCard(
                     result = result,
+                    onPlay = { vm.quickPlay(vm.magnetFor(result)) },
                     onOpen = { vm.previewMagnet(vm.magnetFor(result)) },
                     onCopy = { clipboard.setText(AnnotatedString(vm.magnetFor(result))) },
                 )
@@ -111,6 +112,7 @@ fun SearchScreen(vm: MainViewModel) {
 @Composable
 private fun SearchResultCard(
     result: MagnetSearchResult,
+    onPlay: () -> Unit,
     onOpen: () -> Unit,
     onCopy: () -> Unit,
 ) {
@@ -139,8 +141,11 @@ private fun SearchResultCard(
                     Text("复制")
                 }
                 TextButton(onClick = onOpen) {
+                    Text("选片")
+                }
+                TextButton(onClick = onPlay) {
                     Icon(Icons.Rounded.PlayArrow, contentDescription = null, modifier = Modifier.padding(end = 4.dp))
-                    Text("解析")
+                    Text("播放")
                 }
             }
         }

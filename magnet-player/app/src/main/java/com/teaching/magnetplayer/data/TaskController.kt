@@ -277,6 +277,31 @@ class TaskController(
             }
         }
 
+    /**
+     * 一键起播（参考 webtorrent 的 "play immediately"）：
+     * 解析磁力 → 自动挑最大视频文件 → 只下该文件 → 播放头设到文件起点 → 直接进入播放器。
+     */
+    suspend fun quickPlay(
+        magnet: String,
+        progress: ((String) -> Unit)? = null,
+    ): PlaybackPrepareResult = withContext(Dispatchers.IO) {
+        val preview = previewMagnet(magnet, progress).getOrElse {
+            return@withContext PlaybackPrepareResult.Error(it.message ?: "磁力解析失败")
+        }
+        val primary = preview.meta.files
+            .filter { TorrentParser.isPlayableMedia(it.name) }
+            .maxByOrNull { it.size }
+            ?: return@withContext PlaybackPrepareResult.Error("该种子没有可播放的视频文件")
+        val created = createTorrentTask(preview, intArrayOf(primary.index)).getOrElse {
+            return@withContext PlaybackPrepareResult.Error(it.message ?: "创建任务失败")
+        }
+        // 预热：立刻把播放头对准该文件，避免从第 0 片白下
+        engineById(created.engine).prioritizeSubTask(created.engineTaskId, primary.index)
+        val entity = repo.findTask(created.id) ?: created
+        val files = repo.listTaskFiles(entity.id)
+        preparePlayback(entity, files.firstOrNull { it.fileIndex == primary.index })
+    }
+
     /** 迅雷专用链接：直接创建下载任务（无需二次解析）。 */
     suspend fun createLinkTask(rawLink: String): Result<TaskEntity> = withContext(Dispatchers.IO) {
         try {
