@@ -465,8 +465,12 @@ class TaskController(
         }
     }
 
-    suspend fun remove(task: TaskEntity) = withContext(Dispatchers.IO) {
-        engineById(task.engine).remove(task.engineTaskId, task.saveDir)
+    /** 删除任务；deleteFiles=true 时同时删除已下载文件（对齐 qBittorrent 的两种删除语义）。 */
+    suspend fun remove(task: TaskEntity, deleteFiles: Boolean = false) = withContext(Dispatchers.IO) {
+        engineById(task.engine).remove(task.engineTaskId, if (deleteFiles) task.saveDir else null)
+        if (deleteFiles && task.saveDir.isNotBlank()) {
+            runCatching { File(task.saveDir).deleteRecursively() }
+        }
         repo.deleteTask(task.id)
     }
 

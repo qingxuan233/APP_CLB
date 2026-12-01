@@ -212,6 +212,21 @@ internal class PieceDownloader(
     /** 当前播放位置（torrent 全局字节偏移）。 */
     @Volatile var playheadOffset: Long = 0L; private set
 
+    /** 限速（字节/秒），0 表示不限速。 */
+    @Volatile
+    private var limitBytesPerSec: Long = 0
+
+    fun setSpeedLimit(bytesPerSec: Long) {
+        limitBytesPerSec = bytesPerSec
+    }
+
+    private fun throttle(bytes: Int) {
+        val limit = limitBytesPerSec
+        if (limit <= 0L || bytes <= 0) return
+        val needMs = bytes.toLong() * 1000L / limit
+        if (needMs > 0L) runCatching { Thread.sleep(minOf(needMs, 2000L)) }
+    }
+
     private val selectedPieces: List<Int> by lazy {
         val list = mutableListOf<Int>()
         if (selectedIndexes.isEmpty()) {
@@ -506,6 +521,7 @@ internal class PieceDownloader(
             lock.notifyAll()
         }
         if (shouldPersist) persistState()
+        throttle(size)
     }
 
     // ==================== 分块并行 ====================

@@ -128,8 +128,10 @@ class PureEngine(private val context: Context) : TorrentEngine {
                 ?: return@withContext Result.failure(IllegalArgumentException("磁力链接缺少有效的 infoHash"))
             val infoHash = hexToBytes(hashHex)
 
-            progress?.invoke("内置内核：正在通过 Tracker / DHT 寻找 Peer…")
-            val info = MagnetMetadata.resolve(infoHash, parsed.trackers, 90_000L) { msg -> progress?.invoke(msg) }
+            // 无 tracker 的磁力（只有 btih）必须补公共 tracker，否则只能靠 DHT
+            val effectiveTrackers = com.teaching.magnetplayer.p2p.PublicTrackers.merge(parsed.trackers)
+            progress?.invoke("内置内核：正在通过 Tracker / DHT 寻找 Peer（${effectiveTrackers.size} 个 tracker）…")
+            val info = MagnetMetadata.resolve(infoHash, effectiveTrackers, 90_000L) { msg -> progress?.invoke(msg) }
                 ?: return@withContext Result.failure(
                     IllegalStateException("90 秒内未获取种子元数据：Tracker 与 DHT 均无可用 Peer（可能无人做种或网络阻断）")
                 )
@@ -140,8 +142,8 @@ class PureEngine(private val context: Context) : TorrentEngine {
             val target = File(dir, "$hashHex.torrent")
             // 写入完整 torrent（含 announce-list）：重启后仍能找到 peer
             target.writeBytes(PlanParser.buildTorrent(info, parsed.trackers))
-            trackerCache[hashHex] = parsed.trackers
-            peerCache[hashHex] = MagnetMetadata.gatherPeers(infoHash, parsed.trackers, 8_000L)
+            trackerCache[hashHex] = effectiveTrackers
+            peerCache[hashHex] = MagnetMetadata.gatherPeers(infoHash, effectiveTrackers, 8_000L)
             trace("resolveMagnet OK: ${plan.files.size} files, peers=${peerCache[hashHex]?.size}")
             Result.success(TorrentResolveResult(meta = toMeta(plan), torrentPath = target.absolutePath, displayName = plan.name))
         } catch (t: Throwable) {
@@ -161,6 +163,7 @@ class PureEngine(private val context: Context) : TorrentEngine {
             val downloader = PieceDownloader(plan, dir, selected) { refreshPeers(hashHex, plan) }
             val taskId = taskSeq.incrementAndGet()
             runtimes[taskId] = Runtime(plan, downloader, dir)
+            downloader.setSpeedLimit(speedLimitBytesPerSec)
             downloader.start()
             streamServer.ensureStarted()
             trace("addTorrent taskId=$taskId files=${selected.size}/${plan.files.size} stream=ready")
@@ -178,7 +181,7 @@ class PureEngine(private val context: Context) : TorrentEngine {
             val dir = File(saveDir).apply { mkdirs() }
             val hashHex = plan.infoHash.joinToString("") { String.format("%02X", it) }
             val trackers = PlanParser.trackersFrom(file)
-            if (trackers.isNotEmpty()) trackerCache[hashHex] = trackers
+            trackerCache[hashHex] = com.teaching.magnetplayer.p2p.PublicTrackers.merge(trackers)
             val downloader = PieceDownloader(plan, dir, selected) { refreshPeers(hashHex, plan) }
             runtimes[taskId] = Runtime(plan, downloader, dir)
             downloader.start()
@@ -264,7 +267,14 @@ class PureEngine(private val context: Context) : TorrentEngine {
         rt.downloader.start()
     }
 
-    override fun setSpeedLimit(downloadKiB: Int) = Unit
+    @Volatile
+    private var speedLimitBytesPerSec: Long = 0L
+
+    override fun setSpeedLimit(downloadKiB: Int) {
+        speedLimitBytesPerSec = downloadKiB.toLong().coerceAtLeast(0L) * 1024L
+        runtimes.values.forEach { it.downloader.setSpeedLimit(speedLimitBytesPerSec) }
+        trace("speedLimit = ${if (downloadKiB <= 0) "不限速" else "${downloadKiB} KiB/s"}")
+    }
 
     override fun pause(taskId: Long) {
         runtimes[taskId]?.downloader?.stop()

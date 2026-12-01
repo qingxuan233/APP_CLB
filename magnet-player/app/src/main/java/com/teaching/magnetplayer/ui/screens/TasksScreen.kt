@@ -136,15 +136,21 @@ fun TasksScreen(
         AlertDialog(
             onDismissRequest = { pendingDelete = null },
             title = { Text("删除任务") },
-            text = { Text("确定要删除“${target.name}”及其已下载文件吗？") },
+            text = { Text("“${target.name}”：只移除任务记录，还是把已下载的文件一并删除？") },
             confirmButton = {
                 TextButton(onClick = {
-                    vm.remove(target)
+                    vm.removeWithFiles(target)
                     pendingDelete = null
-                }) { Text("删除") }
+                }) { Text("任务和文件") }
             },
             dismissButton = {
-                TextButton(onClick = { pendingDelete = null }) { Text("取消") }
+                Row {
+                    TextButton(onClick = {
+                        vm.remove(target)
+                        pendingDelete = null
+                    }) { Text("仅任务") }
+                    TextButton(onClick = { pendingDelete = null }) { Text("取消") }
+                }
             },
         )
     }

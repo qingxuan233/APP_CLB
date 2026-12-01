@@ -342,6 +342,10 @@ class MainViewModel(
     fun resume(task: TaskEntity) { viewModelScope.launch { controller.resume(task) } }
     fun pauseAll() { viewModelScope.launch { controller.pauseAll() } }
     fun resumeAll() { viewModelScope.launch { controller.resumeAll() } }
+    fun removeWithFiles(task: TaskEntity) {
+        viewModelScope.launch { controller.remove(task, deleteFiles = true) }
+    }
+
     fun remove(task: TaskEntity) {
         viewModelScope.launch {
             if (_detailTaskId.value == task.id) _detailTaskId.value = null
