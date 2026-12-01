@@ -33,6 +33,14 @@
 
 - 修复：`DefaultLoadErrorHandlingPolicy(10)` + 起播自动重试 4 次 + 诊断面板（URL/错误码）。
 
+## P9. 边下边播为什么必须“播放头优先 + 就绪等待”
+
+- 反例：顺序从第 0 片下载时，用户点开第 2 集（文件偏移在几 GB 处），播放器 Range 请求的字节要等整部片下完才可用 → 表现为“一直转圈”。
+- 参考实现：webtorrent / libtorrent 的 streaming 模式都以“当前播放位置”为调度中心，而不是从头顺下。
+- 本工程做法：`PieceDownloader.setPlayhead()` 把调度中心移到播放位置；`awaitReady()` 由 HTTP 服务阻塞等待目标区间落盘；
+  `RangeStreamServer` 返回 `Content-Length = 文件总长` 并支持 `Range`，播放器 seek 时服务端回调 `seek()` 重新定向下载。
+- 注意：服务端在 20s 内拿不到数据会断开连接，播放器按 `DefaultLoadErrorHandlingPolicy` 重试；此时应检查是否真的找到了 peer。
+
 ## P8. 内置开源 BT 内核：磁力必须“先拿到 info 字典”
 
 - 现象：只带 `xt=urn:btih:`、没有 `tr=` 的磁力（例如

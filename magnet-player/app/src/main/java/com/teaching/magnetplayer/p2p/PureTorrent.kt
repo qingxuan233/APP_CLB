@@ -3,6 +3,7 @@ package com.teaching.magnetplayer.p2p
 import com.teaching.magnetplayer.util.TorrentParser
 import java.io.File
 import java.io.RandomAccessFile
+import java.util.BitSet
 
 data class PlanFile(
     val index: Int,
@@ -26,8 +27,11 @@ data class TorrentPlan(
 
     fun pieceSize(index: Int): Int {
         val start = index.toLong() * pieceLength
-        return (totalLength - start).coerceAtMost(pieceLength.toLong()).toInt()
+        return (totalLength - start).coerceAtMost(pieceLength.toLong()).coerceAtLeast(0L).toInt()
     }
+
+    fun pieceForOffset(globalOffset: Long): Int =
+        (globalOffset / pieceLength).toInt().coerceIn(0, (pieceCount - 1).coerceAtLeast(0))
 
     fun filesCovering(pieceIndex: Int): List<IntRange> {
         val start = pieceIndex.toLong() * pieceLength
@@ -50,7 +54,7 @@ object PlanParser {
 
     fun fromInfoBytes(info: ByteArray): TorrentPlan? {
         val decoded = TorrentParser.Bencode.decode(info) as? Map<*, *> ?: return null
-        val name = (decoded["name.utf-8"] ?: decoded["name"]) as? ByteArray ?: return null
+        val nameBytes = (decoded["name.utf-8"] ?: decoded["name"]) as? ByteArray ?: return null
         val pieceLength = (decoded["piece length"] as? Number)?.toInt() ?: return null
         val pieces = decoded["pieces"] as? ByteArray ?: return null
         if (pieceLength <= 0 || pieces.isEmpty()) return null
@@ -72,13 +76,14 @@ object PlanParser {
             files = tmp
         } else {
             val len = (decoded["length"] as? Number)?.toLong() ?: return null
-            files = listOf(PlanFile(0, String(name, Charsets.UTF_8), String(name, Charsets.UTF_8), len, 0L))
+            val name = String(nameBytes, Charsets.UTF_8)
+            files = listOf(PlanFile(0, name, name, len, 0L))
         }
         if (files.isEmpty()) return null
 
         return TorrentPlan(
             infoHash = sha1(info),
-            name = String(name, Charsets.UTF_8),
+            name = String(nameBytes, Charsets.UTF_8),
             pieceLength = pieceLength,
             pieces = pieces,
             files = files,
@@ -86,12 +91,10 @@ object PlanParser {
         )
     }
 
-    /** 读取 .torrent（完整）或已缓存的 info 字典字节。 */
     fun fromFile(file: File): TorrentPlan? {
         val bytes = runCatching { file.readBytes() }.getOrNull() ?: return null
         val decoded = TorrentParser.Bencode.decode(bytes) as? Map<*, *>
         if (decoded != null && decoded.containsKey("info")) {
-            val info = decoded["info"] as? Map<*, *> ?: return null
             val range = findInfoRange(bytes) ?: return null
             return fromInfoBytes(bytes.copyOfRange(range.first, range.last + 1))
         }
@@ -130,101 +133,179 @@ object PlanParser {
     }
 }
 
-/** 顺序下载器：按 piece 索引递增请求，校验 SHA-1 后落盘。 */
+/**
+ * 边下边播下载器：
+ * 1. **播放头优先**：以当前播放位置为中心，先取播放头所在 piece，再取前方读取窗口；
+ * 2. **多连接并行**：N 个 worker 各自持有一个 peer 连接，从共享优先队列取下一片；
+ * 3. **就绪等待**：流服务可用 [awaitReady] 阻塞等待目标字节区间落盘（参考 webtorrent / libtorrent 的 streaming 模式）。
+ */
 internal class PieceDownloader(
-    private val plan: TorrentPlan,
-    private val saveDir: File,
+    val plan: TorrentPlan,
+    val saveDir: File,
     private val selectedIndexes: Set<Int>,
     private val peers: () -> List<PeerAddr>,
 ) {
 
-    @Volatile
-    private var running = false
-    private val files = HashMap<Int, RandomAccessFile>()
-    private val verified = HashMap<Int, Boolean>()
-
-    @Volatile
-    var downloadedBytes: Long = 0L
-        private set
-
-    @Volatile
-    var currentSpeed: Long = 0L
-
-    @Volatile
-    var lastError: String? = null
-
-    @Volatile
-    var finished = false
-
-    val pieceTargets: List<Int> by lazy {
-        plan.files.filter { it.index in selectedIndexes }.map { file ->
-            val first = (file.offset / plan.pieceLength).toInt()
-            val last = ((file.offset + file.length - 1) / plan.pieceLength).toInt()
-            first..last
-        }.flatMap { it.toList() }.distinct().sorted()
+    companion object {
+        const val WORKERS = 3
+        private const val BLOCK = 16 * 1024
+        private const val READ_AHEAD_PIECES = 24
     }
 
+    private val lock = Object()
+    private val verified = BitSet(plan.pieceCount)
+    private val inFlight = BitSet(plan.pieceCount)
+    private val rafCache = HashMap<Int, RandomAccessFile>()
+
+    @Volatile private var running = false
+    @Volatile var downloadedBytes: Long = 0L; private set
+    @Volatile var currentSpeed: Long = 0L; private set
+    @Volatile var finished = false; private set
+    @Volatile var lastError: String? = null
+
+    /** 当前播放位置（torrent 全局字节偏移）。 */
+    @Volatile var playheadOffset: Long = 0L; private set
+
+    private val selectedPieces: List<Int> by lazy {
+        val list = mutableListOf<Int>()
+        if (selectedIndexes.isEmpty()) {
+            for (i in 0 until plan.pieceCount) list += i
+        } else {
+            val covered = HashSet<Int>()
+            plan.files.filter { it.index in selectedIndexes }.forEach { f ->
+                val first = (f.offset / plan.pieceLength).toInt()
+                val last = ((f.offset + f.length - 1) / plan.pieceLength).toInt()
+                for (i in first..last) if (covered.add(i)) list += i
+            }
+        }
+        list.sorted()
+    }
+
+    val pieceTargets: List<Int> get() = selectedPieces
+
     fun start() {
-        if (running) return
-        running = true
-        Thread({ loop() }, "pure-bt-downloader").apply { isDaemon = true }.start()
+        synchronized(lock) {
+            if (running) return
+            running = true
+        }
+        repeat(WORKERS) { n ->
+            Thread({ workerLoop(n) }, "bt-worker-$n").apply { isDaemon = true }.start()
+        }
     }
 
     fun stop() {
-        running = false
-        synchronized(files) {
-            files.values.forEach { runCatching { it.close() } }
-            files.clear()
+        synchronized(lock) {
+            running = false
+            lock.notifyAll()
+        }
+        synchronized(rafCache) {
+            rafCache.values.forEach { runCatching { it.close() } }
+            rafCache.clear()
         }
     }
 
-    private fun loop() {
-        var speedWindowStart = System.currentTimeMillis()
-        var speedWindowBytes = 0L
-        while (running) {
-            val list = peers()
-            if (list.isEmpty()) {
-                Thread.sleep(3000)
-                continue
+    /** 播放器 seek 时调用：立即把调度中心移到新的播放位置。 */
+    fun setPlayhead(globalOffset: Long) {
+        playheadOffset = globalOffset.coerceAtLeast(0L)
+        synchronized(lock) { lock.notifyAll() }
+    }
+
+    fun isPieceVerified(index: Int): Boolean = synchronized(lock) { verified.get(index) }
+
+    fun fileToGlobal(file: PlanFile, localOffset: Long): Long = file.offset + localOffset
+
+    /**
+     * 等待 torrent 全局区间 [globalOffset, globalOffset+length) 全部落盘。
+     * 返回 false 表示超时（通常是还没找到 peer 或下载速度过低）。
+     */
+    fun awaitReady(globalOffset: Long, length: Long, timeoutMs: Long): Boolean {
+        if (length <= 0L) return true
+        val end = globalOffset + length
+        val deadline = System.currentTimeMillis() + timeoutMs
+        synchronized(lock) {
+            while (System.currentTimeMillis() < deadline) {
+                if (rangeVerified(globalOffset, end)) return true
+                if (finished) return rangeVerified(globalOffset, end)
+                lock.wait(minOf(250L, (deadline - System.currentTimeMillis()).coerceAtLeast(1L)))
             }
-            for (pieceIndex in pieceTargets) {
-                if (!running) break
-                if (verified[pieceIndex] == true) continue
-                val ok = downloadPiece(pieceIndex, list)
-                if (!ok) continue
-                speedWindowBytes += plan.pieceSize(pieceIndex).toLong()
+            return rangeVerified(globalOffset, end)
+        }
+    }
+
+    private fun rangeVerified(start: Long, endExclusive: Long): Boolean {
+        if (endExclusive <= start) return true
+        val from = plan.pieceForOffset(start)
+        val to = plan.pieceForOffset(endExclusive - 1)
+        for (i in from..to) if (!verified.get(i)) return false
+        return true
+    }
+
+    private fun nextPiece(): Int? = synchronized(lock) {
+        if (!running) return null
+        val head = plan.pieceForOffset(playheadOffset)
+        if (isCandidate(head)) return head
+        for (i in head until minOf(head + READ_AHEAD_PIECES, plan.pieceCount)) {
+            if (isCandidate(i)) return i
+        }
+        for (i in head downTo 0) if (isCandidate(i)) return i
+        for (i in head until plan.pieceCount) if (isCandidate(i)) return i
+        null
+    }
+
+    private fun isCandidate(index: Int): Boolean {
+        if (index !in selectedPieces) return false
+        if (verified.get(index)) return false
+        if (inFlight.get(index)) return false
+        inFlight.set(index)
+        return true
+    }
+
+    private fun workerLoop(id: Int) {
+        var windowStart = System.currentTimeMillis()
+        var windowBytes = 0L
+        while (true) {
+            synchronized(lock) { if (!running) return }
+            val piece = nextPiece() ?: break
+            val available = peers()
+            var ok = false
+            for (peer in available.shuffled().take(8)) {
+                if (downloadPiece(peer, piece)) { ok = true; break }
+            }
+            synchronized(lock) {
+                inFlight.clear(piece)
+                if (!ok) lock.notifyAll()
+            }
+            if (ok) {
+                windowBytes += plan.pieceSize(piece).toLong()
                 val now = System.currentTimeMillis()
-                if (now - speedWindowStart >= 1000) {
-                    currentSpeed = speedWindowBytes * 1000 / (now - speedWindowStart)
-                    speedWindowStart = now
-                    speedWindowBytes = 0L
+                if (now - windowStart >= 1000) {
+                    currentSpeed = windowBytes * 1000 / (now - windowStart)
+                    windowStart = now
+                    windowBytes = 0L
                 }
             }
-            if (pieceTargets.all { verified[it] == true }) {
-                finished = true
-                currentSpeed = 0
-                running = false
-                break
-            }
-            Thread.sleep(500)
         }
     }
 
-    private fun downloadPiece(index: Int, peers: List<PeerAddr>): Boolean {
+    private fun downloadPiece(peer: PeerAddr, index: Int): Boolean {
         val size = plan.pieceSize(index)
         val expected = plan.pieces.copyOfRange(index * 20, index * 20 + 20)
-        for (peer in peers.shuffled().take(12)) {
-            if (!running) return false
-            val data = runCatching { fetchPiece(peer, index, size) }.getOrNull() ?: continue
-            if (data.size != size) continue
-            val digest = sha1(data)
-            if (!digest.contentEquals(expected)) continue
-            writePiece(index, data)
-            verified[index] = true
+        val data = runCatching { fetchPiece(peer, index, size) }.getOrNull() ?: return false
+        if (data.size != size) return false
+        if (!sha1(data).contentEquals(expected)) return false
+        writePiece(index, data)
+        synchronized(lock) {
+            verified.set(index)
             downloadedBytes += size.toLong()
-            return true
+            if (selectedPieces.all { verified.get(it) }) {
+                finished = true
+                currentSpeed = 0L
+                lock.notifyAll()
+            } else {
+                lock.notifyAll()
+            }
         }
-        return false
+        return true
     }
 
     private fun fetchPiece(peer: PeerAddr, index: Int, size: Int): ByteArray? {
@@ -237,10 +318,10 @@ internal class PieceDownloader(
             val started = System.currentTimeMillis()
             while (offset < size) {
                 if (System.currentTimeMillis() - started > 20_000L) return null
-                val blockLen = minOf(16384, size - offset)
+                val blockLen = minOf(BLOCK, size - offset)
                 wire.sendRequest(index, offset, blockLen)
                 var attempts = 0
-                while (attempts++ < 6) {
+                while (attempts++ < 8) {
                     val msg = wire.readMessage() ?: return null
                     if (msg.id != 7) continue
                     val pieceIndex = readIntBE(msg.payload, 0)
@@ -248,18 +329,11 @@ internal class PieceDownloader(
                     if (pieceIndex != index) continue
                     val dataLen = msg.payload.size - 8
                     if (begin < offset || begin + dataLen > size) continue
-                    val src = 8
-                    if (begin == offset) {
-                        System.arraycopy(msg.payload, src, out, offset, dataLen)
-                        offset += dataLen
+                    val delta = offset - begin
+                    if (delta < dataLen) {
+                        System.arraycopy(msg.payload, 8 + delta, out, offset, dataLen - delta)
+                        offset += dataLen - delta
                         break
-                    } else {
-                        val delta = offset - begin
-                        if (delta < dataLen) {
-                            System.arraycopy(msg.payload, src + delta, out, offset, dataLen - delta)
-                            offset += dataLen - delta
-                            break
-                        }
                     }
                 }
             }
@@ -272,9 +346,8 @@ internal class PieceDownloader(
             ((b[off + 2].toInt() and 0xFF) shl 8) or (b[off + 3].toInt() and 0xFF)
 
     private fun writePiece(index: Int, data: ByteArray) {
-        val pieceStart = index.toLong() * plan.pieceLength
         var remaining = data
-        var globalOffset = pieceStart
+        var globalOffset = index.toLong() * plan.pieceLength
         for (file in plan.files) {
             if (remaining.isEmpty()) break
             val fileStart = file.offset
@@ -283,17 +356,45 @@ internal class PieceDownloader(
             val localStart = (globalOffset - fileStart).toInt().coerceAtLeast(0)
             val take = minOf(remaining.size.toLong(), file.length - localStart).toInt()
             if (take <= 0) continue
-            val raf = synchronized(files) {
-                files.getOrPut(file.index) {
+            val raf = synchronized(rafCache) {
+                rafCache.getOrPut(file.index) {
                     val target = File(saveDir, if (plan.files.size == 1) file.name else file.path)
                     target.parentFile?.mkdirs()
                     RandomAccessFile(target, "rw")
                 }
             }
-            raf.seek(localStart.toLong())
-            raf.write(remaining, 0, take)
+            runCatching {
+                raf.seek(localStart.toLong())
+                raf.write(remaining, 0, take)
+            }.onFailure { lastError = it.message }
             remaining = remaining.copyOfRange(take, remaining.size)
             globalOffset += take
         }
+    }
+
+    /** 只读读取已校验数据（供流服务使用），未就绪返回 null。 */
+    fun readVerified(file: PlanFile, localOffset: Long, length: Int): ByteArray? {
+        val global = file.offset + localOffset
+        if (!synchronized(lock) { rangeVerified(global, global + length) }) return null
+        val raf = synchronized(rafCache) {
+            rafCache.getOrPut(file.index) {
+                val target = File(saveDir, if (plan.files.size == 1) file.name else file.path)
+                target.parentFile?.mkdirs()
+                RandomAccessFile(target, "rw")
+            }
+        }
+        return runCatching {
+            val buf = ByteArray(length)
+            synchronized(raf) {
+                raf.seek(localOffset)
+                var read = 0
+                while (read < length) {
+                    val n = raf.read(buf, read, length - read)
+                    if (n <= 0) break
+                    read += n
+                }
+            }
+            buf
+        }.getOrNull()
     }
 }

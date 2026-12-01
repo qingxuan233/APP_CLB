@@ -3,8 +3,11 @@ package com.teaching.magnetplayer.engine
 import android.content.Context
 import com.teaching.magnetplayer.p2p.MagnetMetadata
 import com.teaching.magnetplayer.p2p.PeerAddr
-import com.teaching.magnetplayer.p2p.PlanParser
 import com.teaching.magnetplayer.p2p.PieceDownloader
+import com.teaching.magnetplayer.p2p.PlanFile
+import com.teaching.magnetplayer.p2p.PlanParser
+import com.teaching.magnetplayer.p2p.RangeStreamServer
+import com.teaching.magnetplayer.p2p.TorrentPlan
 import com.teaching.magnetplayer.util.TorrentParser
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -16,12 +19,8 @@ import java.util.concurrent.ConcurrentHashMap
 import java.util.concurrent.atomic.AtomicLong
 
 /**
- * 内置开源 BT 内核：不依赖任何闭源 SDK 与原生库，覆盖全部 ABI。
- *
- * 能力边界（如实说明）：
- * - 磁力元数据：Tracker + DHT + ut_metadata(BEP-9) 获取，并以 SHA-1 校验 infoHash；
- * - 下载：按 piece 顺序串行请求、逐片 SHA-1 校验后落盘（单连接，速度不追求极致）；
- * - 播放：下载完成后由播放器直接读取本地文件（不做边下边播）。
+ * 内置开源 BT 内核：Tracker + DHT 解析磁力，按播放头优先级顺序下载，
+ * 通过本机 HTTP 206 服务实现**边下边播**（不依赖迅雷 SDK 与原生库，覆盖全部 ABI）。
  */
 class PureEngine(private val context: Context) : TorrentEngine {
 
@@ -31,16 +30,34 @@ class PureEngine(private val context: Context) : TorrentEngine {
     private val _telemetry = MutableStateFlow(buildTelemetry())
     override val telemetry: StateFlow<EngineTelemetry> = _telemetry.asStateFlow()
 
-    private val nextTaskId = AtomicLong(1000L)
+    private val taskSeq = AtomicLong(1000L)
     private val runtimes = ConcurrentHashMap<Long, Runtime>()
     private val peerCache = ConcurrentHashMap<String, List<PeerAddr>>()
+    private val lastPeerFetch = ConcurrentHashMap<String, Long>()
     private val trackerCache = ConcurrentHashMap<String, List<String>>()
     private val traces = ArrayDeque<String>()
 
     private class Runtime(
-        val plan: com.teaching.magnetplayer.p2p.TorrentPlan,
+        val plan: TorrentPlan,
         val downloader: PieceDownloader,
+        val saveDir: File,
     )
+
+    private val streamServer = RangeStreamServer { taskId, fileIndex ->
+        val rt = runtimes[taskId] ?: return@RangeStreamServer null
+        val file = rt.plan.files.firstOrNull { it.index == fileIndex } ?: return@RangeStreamServer null
+        object : RangeStreamServer.StreamSource {
+            override val length: Long = file.length
+            override fun read(offset: Long, length: Int): ByteArray? {
+                val global = rt.downloader.fileToGlobal(file, offset)
+                if (!rt.downloader.awaitReady(global, length.toLong(), 20_000L)) return null
+                return rt.downloader.readVerified(file, offset, length)
+            }
+            override fun seek(offset: Long) {
+                rt.downloader.setPlayhead(rt.downloader.fileToGlobal(file, offset.coerceAtLeast(0L)))
+            }
+        }
+    }
 
     private fun trace(line: String) {
         synchronized(traces) {
@@ -55,7 +72,7 @@ class PureEngine(private val context: Context) : TorrentEngine {
         return EngineTelemetry(
             engineId = id,
             engineName = displayName,
-            sdkVersion = "builtin-bt/1.0",
+            sdkVersion = "builtin-bt/1.1(streaming)",
             nativeAvailable = true,
             dexAvailable = true,
             initialized = true,
@@ -70,20 +87,18 @@ class PureEngine(private val context: Context) : TorrentEngine {
     override suspend fun init(): Boolean = true
 
     override suspend fun selfCheck(): List<SelfCheckItem> = listOf(
-        SelfCheckItem("内置 BT 内核（全 ABI）", true, "无需原生库，可替代迅雷 SDK"),
-        SelfCheckItem("磁力元数据（BEP-9）", true, "Tracker + DHT 获取 info 字典并校验 SHA-1"),
-        SelfCheckItem("顺序下载与校验", true, "逐 piece SHA-1 校验后落盘"),
-        SelfCheckItem("边下边播", false, "当前版本需下载完成后播放"),
+        SelfCheckItem("内置 BT 内核（全 ABI）", true, "无需原生库"),
+        SelfCheckItem("磁力元数据（BEP-9）", true, "Tracker + DHT + ut_metadata，SHA-1 校验"),
+        SelfCheckItem("播放头优先调度", true, "按播放位置优先下载前方 24 片"),
+        SelfCheckItem("边下边播（HTTP 206）", true, "本机流服务，未就绪时阻塞等待"),
     )
-
-    // ==================== 元数据解析 ====================
 
     override suspend fun resolveTorrent(torrentPath: String): TorrentMeta? = withContext(Dispatchers.IO) {
         val plan = PlanParser.fromFile(File(torrentPath)) ?: return@withContext null
         toMeta(plan)
     }
 
-    private fun toMeta(plan: com.teaching.magnetplayer.p2p.TorrentPlan): TorrentMeta = TorrentMeta(
+    private fun toMeta(plan: TorrentPlan): TorrentMeta = TorrentMeta(
         infoHash = plan.infoHash.joinToString("") { String.format("%02X", it) },
         name = plan.name,
         multiFile = plan.files.size > 1,
@@ -111,12 +126,10 @@ class PureEngine(private val context: Context) : TorrentEngine {
             val infoHash = hexToBytes(hashHex)
 
             progress?.invoke("内置内核：正在通过 Tracker / DHT 寻找 Peer…")
-            val info = MagnetMetadata.resolve(infoHash, parsed.trackers, 90_000L) { msg ->
-                progress?.invoke(msg)
-            } ?: return@withContext Result.failure(
-                IllegalStateException("未能在 90 秒内获取种子元数据：Tracker 与 DHT 均无可用 Peer（可能无人做种或网络阻断 UDP/HTTP）")
-            )
-
+            val info = MagnetMetadata.resolve(infoHash, parsed.trackers, 90_000L) { msg -> progress?.invoke(msg) }
+                ?: return@withContext Result.failure(
+                    IllegalStateException("90 秒内未获取种子元数据：Tracker 与 DHT 均无可用 Peer（可能无人做种或网络阻断）")
+                )
             val plan = PlanParser.fromInfoBytes(info)
                 ?: return@withContext Result.failure(IllegalStateException("种子元数据结构无效"))
 
@@ -124,25 +137,16 @@ class PureEngine(private val context: Context) : TorrentEngine {
             val target = File(dir, "$hashHex.torrent")
             target.writeBytes(info)
             trackerCache[hashHex] = parsed.trackers
-
-            trace("resolveMagnet OK: ${plan.files.size} files, hash=$hashHex")
-            Result.success(
-                TorrentResolveResult(
-                    meta = toMeta(plan),
-                    torrentPath = target.absolutePath,
-                    displayName = plan.name,
-                )
-            )
+            peerCache[hashHex] = MagnetMetadata.gatherPeers(infoHash, parsed.trackers, 8_000L)
+            trace("resolveMagnet OK: ${plan.files.size} files, peers=${peerCache[hashHex]?.size}")
+            Result.success(TorrentResolveResult(meta = toMeta(plan), torrentPath = target.absolutePath, displayName = plan.name))
         } catch (t: Throwable) {
             trace("resolveMagnet ERR: ${t.javaClass.simpleName}: ${t.message.orEmpty()}")
             Result.failure(t)
         }
     }
 
-    private fun hexToBytes(hex: String): ByteArray =
-        ByteArray(hex.length / 2) { hex.substring(it * 2, it * 2 + 2).toInt(16).toByte() }
-
-    // ==================== 任务 ====================
+    private fun hexToBytes(hex: String): ByteArray = ByteArray(hex.length / 2) { hex.substring(it * 2, it * 2 + 2).toInt(16).toByte() }
 
     override suspend fun addTorrent(torrentPath: String, saveDir: String, fileIndexes: IntArray?): Long =
         withContext(Dispatchers.IO) {
@@ -151,10 +155,11 @@ class PureEngine(private val context: Context) : TorrentEngine {
             val dir = File(saveDir).apply { mkdirs() }
             val hashHex = plan.infoHash.joinToString("") { String.format("%02X", it) }
             val downloader = PieceDownloader(plan, dir, selected) { refreshPeers(hashHex, plan) }
-            val taskId = nextTaskId.incrementAndGet()
-            runtimes[taskId] = Runtime(plan, downloader)
+            val taskId = taskSeq.incrementAndGet()
+            runtimes[taskId] = Runtime(plan, downloader, dir)
             downloader.start()
-            trace("addTorrent taskId=$taskId selected=${selected.size}/${plan.files.size}")
+            streamServer.ensureStarted()
+            trace("addTorrent taskId=$taskId files=${selected.size}/${plan.files.size} stream=ready")
             taskId
         }
 
@@ -162,27 +167,25 @@ class PureEngine(private val context: Context) : TorrentEngine {
 
     override suspend fun addThunder(thunderUrl: String, saveDir: String, fileName: String?): Long = -1L
 
-    private fun refreshPeers(hashHex: String, plan: com.teaching.magnetplayer.p2p.TorrentPlan): List<PeerAddr> {
-        val cached = peerCache[hashHex]
-        if (!cached.isNullOrEmpty() && System.currentTimeMillis() - lastPeerFetch[hashHex].let { it ?: 0L } < 60_000L) {
-            return cached
-        }
-        val trackers = trackerCache[hashHex].orEmpty()
-        val fresh = runCatching { MagnetMetadata.gatherPeers(plan.infoHash, trackers, 20_000L) }.getOrDefault(emptyList())
+    private fun refreshPeers(hashHex: String, plan: TorrentPlan): List<PeerAddr> {
+        val cached = peerCache[hashHex].orEmpty()
+        val last = lastPeerFetch[hashHex] ?: 0L
+        if (System.currentTimeMillis() - last < 45_000L) return cached
+        val fresh = runCatching { MagnetMetadata.gatherPeers(plan.infoHash, trackerCache[hashHex].orEmpty(), 10_000L) }
+            .getOrDefault(emptyList())
+        // 无论成功与否都记录时间，避免 worker 反复触发 DHT 查询（参考 libtorrent 的 peer 重连节流）
+        lastPeerFetch[hashHex] = System.currentTimeMillis()
         if (fresh.isNotEmpty()) {
             peerCache[hashHex] = fresh
-            lastPeerFetch[hashHex] = System.currentTimeMillis()
             trace("peer refill $hashHex -> ${fresh.size}")
         }
-        return fresh
+        return fresh.ifEmpty { cached }
     }
-
-    private val lastPeerFetch = ConcurrentHashMap<String, Long>()
 
     override fun snapshot(taskId: Long): TaskSnapshot {
         val rt = runtimes[taskId] ?: return TaskSnapshot(taskId, TaskState.UNKNOWN, 0, 0, 0, -1)
         val d = rt.downloader
-        val total = rt.plan.files.filter { it.index in selectedFor(taskId) }.sumOf { it.length }
+        val total = rt.plan.files.filter { it.index in selectedFilesOf(rt) }.sumOf { it.length }
         val state = when {
             d.finished -> TaskState.SUCCESS
             d.lastError != null -> TaskState.FAILED
@@ -198,26 +201,44 @@ class PureEngine(private val context: Context) : TorrentEngine {
         )
     }
 
-    private fun selectedFor(taskId: Long): Set<Int> {
-        val rt = runtimes[taskId] ?: return emptySet()
-        return rt.downloader.pieceTargets.map { idx ->
-            rt.plan.files.firstOrNull { f ->
-                val pieceStart = idx.toLong() * rt.plan.pieceLength
-                f.offset <= pieceStart + rt.plan.pieceLength - 1 && f.offset + f.length - 1 >= pieceStart
-            }?.index
-        }.filterNotNull().toSet()
+    private fun selectedFilesOf(rt: Runtime): Set<Int> {
+        val pieces = rt.downloader.pieceTargets
+        if (pieces.isEmpty()) return rt.plan.files.map { it.index }.toSet()
+        return rt.plan.files.filter { f ->
+            val first = (f.offset / rt.plan.pieceLength).toInt()
+            val last = ((f.offset + f.length - 1) / rt.plan.pieceLength).toInt()
+            pieces.any { it in first..last }
+        }.map { it.index }.toSet()
     }
 
     override fun subFiles(taskId: Long): List<TorrentFileEntry> {
         val rt = runtimes[taskId] ?: return emptyList()
-        return rt.plan.files.map { f ->
-            TorrentFileEntry(index = f.index, name = f.name, size = f.length, subPath = f.path.substringBeforeLast('/', ""))
+        return rt.plan.files.map {
+            TorrentFileEntry(index = it.index, name = it.name, size = it.length, subPath = it.path.substringBeforeLast('/', ""))
         }
     }
 
-    override fun localUrl(filePath: String): String? = null
+    /** 把本地文件路径映射到某个任务的具体文件，返回边下边播地址。 */
+    override fun localUrl(filePath: String): String? {
+        val normalized = runCatching { File(filePath).absolutePath }.getOrDefault(filePath)
+        for ((taskId, rt) in runtimes) {
+            val file = rt.plan.files.firstOrNull { f ->
+                val candidate = File(rt.saveDir, if (rt.plan.files.size == 1) f.name else f.path)
+                runCatching { candidate.absolutePath }.getOrDefault(candidate.path) == normalized || candidate.name == File(normalized).name
+            } ?: continue
+            val url = streamServer.streamUrl(taskId, file.index)
+            trace("localUrl -> $url (${file.name})")
+            return url
+        }
+        return null
+    }
 
-    override fun prioritizeSubTask(taskId: Long, fileIndex: Int) = Unit
+    override fun prioritizeSubTask(taskId: Long, fileIndex: Int) {
+        val rt = runtimes[taskId] ?: return
+        val file = rt.plan.files.firstOrNull { it.index == fileIndex } ?: return
+        rt.downloader.setPlayhead(file.offset)
+        rt.downloader.start()
+    }
 
     override fun setSpeedLimit(downloadKiB: Int) = Unit
 
@@ -232,5 +253,6 @@ class PureEngine(private val context: Context) : TorrentEngine {
     override fun remove(taskId: Long, saveDir: String?) {
         runtimes.remove(taskId)?.downloader?.stop()
     }
+
     companion object { const val ID = "pure" }
 }
