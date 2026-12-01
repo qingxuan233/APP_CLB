@@ -120,6 +120,9 @@ interface TorrentEngine {
     /** 逐项自检：ABI / 原生库 / dex / 初始化 / 接口探针，返回可直接展示的结果列表。 */
     suspend fun selfCheck(): List<SelfCheckItem> = emptyList()
 
+    /** 进程重启后按既有任务重建（磁盘已有数据应复用，不得重下）。返回是否恢复成功。 */
+    suspend fun restore(taskId: Long, torrentPath: String, saveDir: String, fileIndexes: IntArray?): Boolean = false
+
     /** 解析本地 .torrent 文件（SAF 导入场景）。 */
     suspend fun resolveTorrent(torrentPath: String): TorrentMeta?
 

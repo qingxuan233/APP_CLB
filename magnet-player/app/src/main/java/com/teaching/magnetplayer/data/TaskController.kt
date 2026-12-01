@@ -75,6 +75,11 @@ class TaskController(
                 engineHolder.current().setSpeedLimit(s.maxDownloadSpeedKiB)
             }
         }
+        // 冷启动时重建未完成任务（复用磁盘已有分片）
+        scope.launch {
+            runCatching { kotlinx.coroutines.delay(1200L) }
+            runCatching { restoreRuntimeTasks() }
+        }
     }
 
     private fun engine(): TorrentEngine = engineHolder.current()
@@ -330,6 +335,35 @@ class TaskController(
         } catch (t: Throwable) {
             PlaybackPrepareResult.Error("无法打开本地视频：${t.message.orEmpty()}")
         }
+    }
+
+    /**
+     * 进程重启后重建未完成任务（目前针对内置 BT 内核）：
+     * 复用已有 torrent 与保存目录，磁盘上已校验的分片不会被重下。
+     */
+    suspend fun restoreRuntimeTasks() = withContext(Dispatchers.IO) {
+        val pure = engineHolder.pureEngine
+        val restorable = repo.allTasks().filter { task ->
+            task.engine == "pure" && task.torrentPath.isNotBlank() &&
+                task.state != TaskState.SUCCESS.name && task.state != TaskState.FAILED.name
+        }
+        var restored = 0
+        restorable.forEach { task ->
+            val files = repo.listTaskFiles(task.id)
+            val indexes = files.filter { it.isSelected }.map { it.fileIndex }.toIntArray()
+            val ok = pure.restore(
+                taskId = task.engineTaskId,
+                torrentPath = task.torrentPath,
+                saveDir = task.saveDir,
+                fileIndexes = indexes.takeIf { it.isNotEmpty() },
+            )
+            if (ok) {
+                restored++
+                repo.updateState(task.id, TaskState.RUNNING.name)
+            }
+        }
+        if (restored > 0) startService()
+        restored
     }
 
     /** 引擎自检（供设置页与排障使用）。 */

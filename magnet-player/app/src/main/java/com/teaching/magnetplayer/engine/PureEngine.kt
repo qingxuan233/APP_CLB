@@ -135,7 +135,8 @@ class PureEngine(private val context: Context) : TorrentEngine {
 
             val dir = File(metaDir).apply { mkdirs() }
             val target = File(dir, "$hashHex.torrent")
-            target.writeBytes(info)
+            // 写入完整 torrent（含 announce-list）：重启后仍能找到 peer
+            target.writeBytes(PlanParser.buildTorrent(info, parsed.trackers))
             trackerCache[hashHex] = parsed.trackers
             peerCache[hashHex] = MagnetMetadata.gatherPeers(infoHash, parsed.trackers, 8_000L)
             trace("resolveMagnet OK: ${plan.files.size} files, peers=${peerCache[hashHex]?.size}")
@@ -161,6 +162,26 @@ class PureEngine(private val context: Context) : TorrentEngine {
             streamServer.ensureStarted()
             trace("addTorrent taskId=$taskId files=${selected.size}/${plan.files.size} stream=ready")
             taskId
+        }
+
+    /** 进程重启后重建任务：按已有 torrent 与保存目录恢复，磁盘数据由 verifyFromDisk 复用。 */
+    override suspend fun restore(taskId: Long, torrentPath: String, saveDir: String, fileIndexes: IntArray?): Boolean =
+        withContext(Dispatchers.IO) {
+            if (runtimes.containsKey(taskId)) return@withContext true
+            val file = File(torrentPath)
+            if (!file.exists()) return@withContext false
+            val plan = PlanParser.fromFile(file) ?: return@withContext false
+            val selected = fileIndexes?.filter { it >= 0 }?.toSet() ?: plan.files.map { it.index }.toSet()
+            val dir = File(saveDir).apply { mkdirs() }
+            val hashHex = plan.infoHash.joinToString("") { String.format("%02X", it) }
+            val trackers = PlanParser.trackersFrom(file)
+            if (trackers.isNotEmpty()) trackerCache[hashHex] = trackers
+            val downloader = PieceDownloader(plan, dir, selected) { refreshPeers(hashHex, plan) }
+            runtimes[taskId] = Runtime(plan, downloader, dir)
+            downloader.start()
+            streamServer.ensureStarted()
+            trace("restore taskId=$taskId files=${selected.size}/${plan.files.size} trackers=${trackers.size}")
+            true
         }
 
     override suspend fun addMagnet(magnet: String, saveDir: String, fileName: String?): Long = -1L

@@ -42,6 +42,22 @@ class ResumeVerifyTest {
     }
 
     @Test
+    fun buildsAndReadsBackTorrentWithTrackers() {
+        val payload = byteArrayOf(1, 2, 3, 4, 5, 6, 7, 8)
+        val info = infoWithRealHashes(4, payload, "movie.bin")
+        val trackers = listOf("http://tr.example.com/announce", "udp://tr2.example.com:1337")
+        val torrent = PlanParser.buildTorrent(info, trackers)
+        val file = File(tmp.newFolder("torrent"), "meta.torrent")
+        file.writeBytes(torrent)
+
+        val plan = PlanParser.fromFile(file)
+        assertTrue(plan != null)
+        assertEquals(8, plan!!.totalLength.toInt())
+        assertEquals(2, plan.pieceCount)
+        assertEquals(trackers, PlanParser.trackersFrom(file))
+    }
+
+    @Test
     fun marksCompletePiecesAsVerifiedFromDisk() {
         val saveDir = tmp.newFolder("data")
         val payload = byteArrayOf(1, 2, 3, 4, 5, 6, 7, 8)

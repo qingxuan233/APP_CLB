@@ -91,6 +91,49 @@ object PlanParser {
         )
     }
 
+    /** 把 info 字典 + tracker 列表组装成完整 .torrent，便于重启后恢复任务与 peer 发现。 */
+    fun buildTorrent(info: ByteArray, trackers: List<String>): ByteArray {
+        val bos = java.io.ByteArrayOutputStream()
+        bos.write("d".toByteArray())
+        val first = trackers.firstOrNull()
+        if (first != null) {
+            bos.write("8:announce".toByteArray())
+            bos.write(first.length.toString().toByteArray())
+            bos.write(":".toByteArray())
+            bos.write(first.toByteArray())
+        }
+        if (trackers.isNotEmpty()) {
+            bos.write("13:announce-list".toByteArray())
+            bos.write("l".toByteArray())
+            trackers.forEach { t ->
+                bos.write("l".toByteArray())
+                bos.write(t.length.toString().toByteArray())
+                bos.write(":".toByteArray())
+                bos.write(t.toByteArray())
+                bos.write("e".toByteArray())
+            }
+            bos.write("e".toByteArray())
+        }
+        bos.write("4:info".toByteArray())
+        bos.write(info)
+        bos.write("e".toByteArray())
+        return bos.toByteArray()
+    }
+
+    /** 从完整 .torrent 中读取 tracker 列表（用于重启后继续找 peer）。 */
+    fun trackersFrom(file: File): List<String> {
+        val bytes = runCatching { file.readBytes() }.getOrNull() ?: return emptyList()
+        val decoded = TorrentParser.Bencode.decode(bytes) as? Map<*, *> ?: return emptyList()
+        val out = mutableListOf<String>()
+        (decoded["announce"] as? ByteArray)?.let { out += String(it, Charsets.UTF_8) }
+        (decoded["announce-list"] as? List<*>)?.forEach { tier ->
+            (tier as? List<*>)?.forEach { tr ->
+                (tr as? ByteArray)?.let { out += String(it, Charsets.UTF_8) }
+            }
+        }
+        return out.filter { it.startsWith("http", true) || it.startsWith("udp", true) }.distinct()
+    }
+
     fun fromFile(file: File): TorrentPlan? {
         val bytes = runCatching { file.readBytes() }.getOrNull() ?: return null
         val decoded = TorrentParser.Bencode.decode(bytes) as? Map<*, *>
