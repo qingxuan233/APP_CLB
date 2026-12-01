@@ -321,19 +321,20 @@ private fun PlayerScreen(
     val audioManager = remember { context.getSystemService(Context.AUDIO_SERVICE) as AudioManager }
     val activity = context as? ComponentActivity
     val ui = rememberPlayerUiState()
+    LaunchedEffect(Unit) {
+        ui.isPlaying = player.isPlaying
+        ui.isBuffering = player.playbackState == Player.STATE_BUFFERING
+        ui.playbackSpeed = initialSpeed
+    }
 
     var showControls by remember { mutableStateOf(true) }
     var locked by remember { mutableStateOf(false) }
-    var isPlaying by remember { mutableStateOf(player.isPlaying) }
-    var isBuffering by remember { mutableStateOf(player.playbackState == Player.STATE_BUFFERING) }
     var errorMsg by remember { mutableStateOf<String?>(null) }
     var retryAttempt by remember { mutableIntStateOf(0) }
     var retryingStream by remember { mutableStateOf(false) }
     var showDiag by remember { mutableStateOf(false) }
 
 
-    var playbackSpeed by remember { mutableFloatStateOf(initialSpeed) }
-    var isLongPressBoost by remember { mutableStateOf(false) }
     var resizeIndex by remember { mutableIntStateOf(0) }
     var tracks by remember { mutableStateOf(player.currentTracks) }
 
@@ -344,9 +345,9 @@ private fun PlayerScreen(
 
     DisposableEffect(player) {
         val listener = object : Player.Listener {
-            override fun onIsPlayingChanged(playing: Boolean) { isPlaying = playing }
+            override fun onIsPlayingChanged(playing: Boolean) { ui.isPlaying = playing }
             override fun onPlaybackStateChanged(state: Int) {
-                isBuffering = state == Player.STATE_BUFFERING
+                ui.isBuffering = state == Player.STATE_BUFFERING
                 if (state == Player.STATE_READY) {
                     errorMsg = null
                     retryingStream = false
@@ -392,8 +393,8 @@ private fun PlayerScreen(
         }
     }
 
-    LaunchedEffect(showControls, isPlaying, locked) {
-        if (showControls && isPlaying && !locked) {
+    LaunchedEffect(showControls, ui.isPlaying, locked) {
+        if (showControls && ui.isPlaying && !locked) {
             delay(3500L)
             showControls = false
         }
@@ -462,9 +463,9 @@ private fun PlayerScreen(
                                 try {
                                     tryAwaitRelease()
                                 } finally {
-                                    if (isLongPressBoost) {
-                                        isLongPressBoost = false
-                                        player.setPlaybackSpeed(playbackSpeed)
+                                    if (ui.isLongPressBoost) {
+                                        ui.isLongPressBoost = false
+                                        player.setPlaybackSpeed(ui.playbackSpeed)
                                         if (!wasPlaying) player.pause()
                                     }
                                 }
@@ -493,7 +494,7 @@ private fun PlayerScreen(
                             },
                             onLongPress = {
                                 if (locked) return@detectTapGestures
-                                isLongPressBoost = true
+                                ui.isLongPressBoost = true
                                 player.setPlaybackSpeed(2.0f)
                             },
                         )
@@ -569,7 +570,7 @@ private fun PlayerScreen(
             )
         }
 
-        if ((isBuffering || retryingStream) && errorMsg == null) {
+        if ((ui.isBuffering || retryingStream) && errorMsg == null) {
             Column(
                 modifier = Modifier.align(Alignment.Center),
                 horizontalAlignment = Alignment.CenterHorizontally,
@@ -587,7 +588,7 @@ private fun PlayerScreen(
         }
 
         PlayerGestureOverlay(
-            isLongPressBoost = isLongPressBoost,
+            isLongPressBoost = ui.isLongPressBoost,
             gestureBadge = gestureBadge,
             contentModifier = Modifier.fillMaxSize().statusBarsPadding(),
         )
@@ -637,10 +638,10 @@ private fun PlayerScreen(
                     PlayerHudOverlay(
                         title = title,
                         liveTask = liveTask,
-                        isPlaying = isPlaying,
+                        isPlaying = ui.isPlaying,
                         currentPos = if (ui.isDraggingSeek) ui.dragSeekPos else ui.currentPos,
                         duration = ui.duration,
-                        playbackSpeed = playbackSpeed,
+                        playbackSpeed = ui.playbackSpeed,
                         resizeLabel = ResizePreset.entries[resizeIndex].label,
                         onBack = onBack,
                         onLock = { locked = true },
@@ -679,7 +680,7 @@ private fun PlayerScreen(
                             modifier = Modifier
                                 .fillMaxWidth()
                                 .clickable {
-                                    playbackSpeed = spd
+                                    ui.playbackSpeed = spd
                                     player.setPlaybackSpeed(spd)
                                     showSpeedDialog = false
                                 }
@@ -689,8 +690,8 @@ private fun PlayerScreen(
                             Text(
                                 "${spd}x",
                                 style = MaterialTheme.typography.bodyLarge,
-                                fontWeight = if (spd == playbackSpeed) FontWeight.Bold else FontWeight.Normal,
-                                color = if (spd == playbackSpeed) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface,
+                                fontWeight = if (spd == ui.playbackSpeed) FontWeight.Bold else FontWeight.Normal,
+                                color = if (spd == ui.playbackSpeed) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface,
                             )
                         }
                     }

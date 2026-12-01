@@ -2,6 +2,7 @@ package com.teaching.magnetplayer.ui.player
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -20,6 +21,12 @@ class PlayerUiState {
     var duration by mutableLongStateOf(0L)
     var isDraggingSeek by mutableStateOf(false)
     var dragSeekPos by mutableLongStateOf(0L)
+
+    // 第二批（播放状态类）
+    var isPlaying by mutableStateOf(false)
+    var isBuffering by mutableStateOf(false)
+    var playbackSpeed by mutableFloatStateOf(1.0f)
+    var isLongPressBoost by mutableStateOf(false)
 }
 
 @Composable

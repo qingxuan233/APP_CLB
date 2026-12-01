@@ -44,7 +44,7 @@ tracks / gestureBadge / showSpeedDialog / showTrackDialog / viewportSize
 | 4a | 手势**反馈层**（倍速提示 + 亮度/音量徽标）独立成 `PlayerGestureBadge.kt` | 同上 | ✅ 完成（v2.34.0） |
 | 4b | 手势**输入层**（tap/双击/长按/拖拽）独立 | 同上 + 真机验证亮度/音量/长按倍速 | 需先完成第 5 步（否则参数爆炸） |
 | 5a | 抽 `PlayerUiState` 第一批（进度类：currentPos/duration/isDraggingSeek/dragSeekPos） | 同上 | ✅ 完成（v2.35.0） |
-| 5b | 第二批：播放状态类（isPlaying/isBuffering/playbackSpeed/isLongPressBoost） | 同上 | ⏳ |
+| 5b | 第二批：播放状态类（isPlaying/isBuffering/playbackSpeed/isLongPressBoost） | 同上 | ✅ 完成（v2.36.0） |
 | 5c | 第三批：UI 类（showControls/locked/showDiag/showSpeedDialog/…） | 同上 | ⏳ |
 | 5 | 完成状态收敛后，`PlayerScreen` 只做编排 | 同上 + 真机全流程回归 | ⏳ |
 
