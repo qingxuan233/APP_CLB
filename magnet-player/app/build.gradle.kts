@@ -13,16 +13,18 @@ android {
         applicationId = "com.teaching.magnetplayer"
         minSdk = 23
         targetSdk = 35
-        versionCode = 10
-        versionName = "2.7.0"
+        versionCode = 11
+        versionName = "2.7.1"
         // 迅雷 P2P SDK 仅有 armeabi-v7a 原生库，此处如实声明
         ndk { abiFilters += listOf("armeabi-v7a") }
     }
 
     buildTypes {
         release {
-            isMinifyEnabled = true
-            isShrinkResources = true
+            // -PnoMinify 用于产出「可读堆栈」的诊断包，功能等同正式包但类名不混淆
+            val noMinify = (project.findProperty("noMinify") as String?)?.toBoolean() ?: false
+            isMinifyEnabled = !noMinify
+            isShrinkResources = !noMinify
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
         }
     }
