@@ -177,19 +177,37 @@ class TaskController(
                 return@withContext Result.failure(IllegalStateException(eng.telemetry.value.lastInitError ?: "下载内核初始化失败"))
             }
 
+            fun toPreview(r: com.teaching.magnetplayer.engine.TorrentResolveResult) = TorrentPreview(
+                tempFile = File(r.torrentPath),
+                displayName = r.displayName,
+                meta = r.meta,
+                infoHash = r.meta.infoHash ?: parsed.infoHash,
+            )
+
             val resolved = eng.resolveMagnet(link, torrentMetaDir().absolutePath, progress)
             resolved.fold(
-                onSuccess = { r ->
-                    Result.success(
-                        TorrentPreview(
-                            tempFile = File(r.torrentPath),
-                            displayName = r.displayName,
-                            meta = r.meta,
-                            infoHash = r.meta.infoHash ?: parsed.infoHash,
+                onSuccess = { r -> Result.success(toPreview(r)) },
+                onFailure = { first ->
+                    // AUTO 模式下自动换另一个内核重试：迅雷内核擅长私网/热门资源，内置内核擅长公网 DHT
+                    val alt = if (eng.id == "xunlei") engineHolder.pureEngine else engineHolder.xunleiEngine
+                    if (engineHolder.mode.value == EngineMode.AUTO && alt.isAvailable() && alt.id != eng.id) {
+                        progress?.invoke("${eng.displayName} 未成功，改用 ${alt.displayName} 重试…")
+                        val second = runCatching {
+                            if (alt.init()) alt.resolveMagnet(link, torrentMetaDir().absolutePath, progress)
+                            else Result.failure(IllegalStateException(alt.telemetry.value.lastInitError ?: "内核初始化失败"))
+                        }.getOrElse { Result.failure(it) }
+                        second.fold(
+                            onSuccess = { r -> Result.success(toPreview(r)) },
+                            onFailure = { e2 ->
+                                Result.failure(
+                                    IllegalStateException("${eng.displayName}：" + (first.message ?: "") + "\n" + "${alt.displayName}：" + (e2.message ?: ""))
+                                )
+                            },
                         )
-                    )
+                    } else {
+                        Result.failure(first)
+                    }
                 },
-                onFailure = { e -> Result.failure(e) },
             )
         } catch (t: Throwable) {
             Result.failure(t)

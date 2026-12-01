@@ -329,9 +329,12 @@ class XunleiEngine(private val context: Context) : TorrentEngine {
                 ?: return@withContext Result.failure(IllegalArgumentException("磁力链接缺少有效的 btih infoHash"))
 
             val dir = File(metaDir).apply { mkdirs() }
-            val metaName = "$hash.torrent"
+            // 与原版一致：先让 SDK 自己算出种子文件名，再交给 addMagentTask
+            val sdkFileName = (invokeHelper("getFileName", parsed.original) as? String)?.takeIf { it.isNotBlank() }
+            val metaName = sdkFileName ?: "$hash.torrent"
             val metaFile = File(dir, metaName)
             if (metaFile.exists()) metaFile.delete()
+            dir.listFiles()?.filter { it.isFile && it.extension.equals("torrent", true) }?.forEach { it.delete() }
 
             progress?.invoke("正在通过 DHT / Tracker 获取种子元数据…")
             val taskId = (invokeHelper("addMagentTask", parsed.original, ensureTrailingSlash(dir.absolutePath), metaName) as? Number)?.toLong() ?: -1L
@@ -389,9 +392,24 @@ class XunleiEngine(private val context: Context) : TorrentEngine {
             val meta = resolved
             val torrentPath = resolvedPath
             if (meta == null || torrentPath == null) {
+                // 保底：有些资源 SDK 已把 .torrent 落盘但任务状态没到 SUCCESS，最后扫一遍目录
+                val scanned = dir.listFiles()
+                    ?.filter { it.isFile && it.extension.equals("torrent", true) && it.length() > 0 }
+                    ?.maxByOrNull { it.lastModified() }
+                val scannedMeta = scanned?.let { buildMetaFromTorrentFile(it.absolutePath) }
+                if (scannedMeta != null && scanned != null) {
+                    recordTrace("resolveMagnet 回退扫描成功: ${scanned.name}")
+                    return@withContext Result.success(
+                        TorrentResolveResult(
+                            meta = scannedMeta,
+                            torrentPath = scanned.absolutePath,
+                            displayName = scannedMeta.name ?: hash.take(12),
+                        )
+                    )
+                }
                 val reason = when {
-                    lastError != 0 -> "获取种子失败（错误码 $lastError），可能资源无人做种或网络受限"
-                    else -> "获取种子超时（${META_TIMEOUT_MS / 1000}s），请检查网络后重试"
+                    lastError != 0 -> "获取种子失败（错误码 $lastError，最后状态 ${lastStatus.label}）"
+                    else -> "获取种子超时（${META_TIMEOUT_MS / 1000} 秒，最后状态 ${lastStatus.label}）：可能是无人做种、端口被封或网络受限"
                 }
                 recordTrace("resolveMagnet 失败: $reason")
                 return@withContext Result.failure(IllegalStateException(reason))
@@ -525,7 +543,7 @@ class XunleiEngine(private val context: Context) : TorrentEngine {
     companion object {
         private const val TAG = "XunleiEngine"
         private const val MAX_TRACES = 30
-        private const val META_TIMEOUT_MS = 75_000L
+        private const val META_TIMEOUT_MS = 150_000L
         private const val POLL_INTERVAL_MS = 700L
         private val SILENT_TRACE_METHODS = setOf("getTaskInfo", "getBtSubTaskInfo")
         const val SDK_DEX_ASSET = "xunlei-sdk.dex"

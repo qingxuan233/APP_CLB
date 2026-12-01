@@ -89,6 +89,8 @@ fun HomeScreen(
     val history by vm.history.collectAsStateWithLifecycle()
     val busy by vm.busy.collectAsStateWithLifecycle()
     val resolveProgress by vm.resolveProgress.collectAsStateWithLifecycle()
+    val engineName by vm.engineName.collectAsStateWithLifecycle()
+    val errorText by vm.errorText.collectAsStateWithLifecycle()
     val clipboardCandidate by vm.clipboardCandidate.collectAsStateWithLifecycle()
     val clipboard = LocalClipboardManager.current
 
@@ -180,6 +182,24 @@ fun HomeScreen(
             }
         }
 
+        if (errorText != null) {
+            item {
+                androidx.compose.material3.AlertDialog(
+                    onDismissRequest = { vm.dismissError() },
+                    title = { Text("解析失败") },
+                    text = { Text(errorText ?: "", style = MaterialTheme.typography.bodySmall) },
+                    confirmButton = {
+                        androidx.compose.material3.TextButton(onClick = {
+                            clipboard.setText(androidx.compose.ui.text.AnnotatedString(errorText ?: ""))
+                        }) { Text("复制") }
+                    },
+                    dismissButton = {
+                        androidx.compose.material3.TextButton(onClick = { vm.dismissError() }) { Text("关闭") }
+                    },
+                )
+            }
+        }
+
         // 主输入卡片（面向一般用户的简洁操作流）
         item {
             ElevatedCard(shape = RoundedCornerShape(20.dp)) {
@@ -248,6 +268,13 @@ fun HomeScreen(
                     AssistChip(
                         onClick = { vm.runSelfCheck() },
                         label = { Text("引擎自检") },
+                    )
+                }
+                item {
+                    AssistChip(
+                        onClick = { },
+                        enabled = false,
+                        label = { Text("内核：$engineName") },
                     )
                 }
                 items(QUICK_SAMPLES) { sample ->

@@ -31,6 +31,7 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.flowOf
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 
@@ -192,6 +193,17 @@ class MainViewModel(
         }
     }
 
+    /** 当前生效内核名称（用于首页标识 + 排障）。 */
+    val engineName: StateFlow<String> = controller.activeEngine
+        .map { it.displayName }
+        .stateIn(viewModelScope, SharingStarted.Eagerly, controller.activeEngine.value.displayName)
+
+    /** 长文本错误（可复制），用于替代 Toast 展示真正的失败原因。 */
+    private val _errorText = MutableStateFlow<String?>(null)
+    val errorText: StateFlow<String?> = _errorText.asStateFlow()
+
+    fun dismissError() { _errorText.value = null }
+
     private val _selfCheck = MutableStateFlow<List<com.teaching.magnetplayer.engine.SelfCheckItem>?>(null)
     val selfCheck: StateFlow<List<com.teaching.magnetplayer.engine.SelfCheckItem>?> = _selfCheck.asStateFlow()
 
@@ -225,7 +237,9 @@ class MainViewModel(
                     _events.tryEmit(UiEvent.Toast("已识别种子：${preview.meta.files.size} 个文件"))
                 }
                 .onFailure { e ->
-                    _events.tryEmit(UiEvent.Toast(e.message ?: "磁力解析失败"))
+                    val msg = e.message ?: "磁力解析失败"
+                    if (msg.length > 60) _errorText.value = msg
+                    else _events.tryEmit(UiEvent.Toast(msg))
                 }
             _resolveProgress.value = null
             _busy.value = false

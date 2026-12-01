@@ -36,8 +36,19 @@ public class DelegatingPackageManager extends PackageManager {
     @Override
     public android.content.pm.PackageInfo getPackageInfo(java.lang.String p0,int p1) throws android.content.pm.PackageManager.NameNotFoundException {
         // SDK 也可能通过 getPackageInfo(伪装包名) 探测；同样重定向到真实包，避免 NameNotFoundException。
+        // 关键：AppKey 就在 metaData 里，这里必须和 getApplicationInfo 一样注入，否则 SDK 取不到 AppKey。
         String target = SdkSpoof.SPOOFED_PACKAGE.equals(p0) ? realPackage : p0;
-        return base.getPackageInfo(target, p1);
+        android.content.pm.PackageInfo info = base.getPackageInfo(target, p1);
+        if (info != null) {
+            if (info.applicationInfo == null) {
+                info.applicationInfo = base.getApplicationInfo(target, 0);
+            }
+            if (info.applicationInfo.metaData == null) {
+                info.applicationInfo.metaData = new Bundle();
+            }
+            info.applicationInfo.metaData.putString(SdkSpoof.KEY_NAME, SdkSpoof.APP_KEY);
+        }
+        return info;
     }
     @Override
     public android.content.pm.PackageInfo getPackageInfo(android.content.pm.VersionedPackage p0,int p1) throws android.content.pm.PackageManager.NameNotFoundException {
