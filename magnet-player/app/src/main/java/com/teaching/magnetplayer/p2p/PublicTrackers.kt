@@ -21,6 +21,12 @@ object PublicTrackers {
     private val HTTP_TRACKERS = listOf(
         "https://tracker.tamersunion.org:443/announce",
         "https://tracker.nanoha.org/announce",
+        "udp://tracker.openbittorrent.com:6969/announce",
+        "udp://tracker.bitsearch.to:1337/announce",
+        "https://tracker.7rozen.com/announce",
+        "udp://t1.leeching.tools:443/announce",
+        "udp://tracker.zerobytes.xyz:1337/announce",
+        "https://tracker.highdefsource.org/announce",
     )
 
     val all: List<String> get() = UDP_TRACKERS + HTTP_TRACKERS

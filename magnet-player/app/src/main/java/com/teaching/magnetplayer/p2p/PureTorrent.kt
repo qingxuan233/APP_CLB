@@ -23,6 +23,8 @@ data class TorrentPlan(
     val pieces: ByteArray,
     val files: List<PlanFile>,
     val raw: ByteArray,
+    /** BEP-19 web seed 地址（来自种子根字典的 url-list，可能为空）。 */
+    val urlList: List<String> = emptyList(),
 ) {
     val pieceCount: Int get() = pieces.size / 20
     val totalLength: Long = files.lastOrNull()?.let { it.offset + it.length } ?: 0L
@@ -141,7 +143,20 @@ object PlanParser {
         val decoded = TorrentParser.Bencode.decode(bytes) as? Map<*, *>
         if (decoded != null && decoded.containsKey("info")) {
             val range = findInfoRange(bytes) ?: return null
-            return fromInfoBytes(bytes.copyOfRange(range.first, range.last + 1))
+            val plan = fromInfoBytes(bytes.copyOfRange(range.first, range.last + 1)) ?: return null
+            // url-list 在 torrent 根字典（不是 info 内），单独解析后附加
+            val urls = mutableListOf<String>()
+            when (val raw = decoded["url-list"]) {
+                is ByteArray -> urls += String(raw, Charsets.UTF_8)
+                is String -> urls += raw
+                is List<*> -> raw.forEach { item ->
+                    when (item) {
+                        is ByteArray -> urls += String(item, Charsets.UTF_8)
+                        is String -> urls += item
+                    }
+                }
+            }
+            return if (urls.isEmpty()) plan else plan.copy(urlList = urls)
         }
         return fromInfoBytes(bytes)
     }
@@ -544,6 +559,8 @@ internal class PieceDownloader(
 
     // ==================== Peer 调度 ====================
 
+    private val webSeed = WebSeedFetcher(plan)
+
     private val peerFailures = ConcurrentHashMap<String, Int>()
     private val peerFailedAt = ConcurrentHashMap<String, Long>()
 
@@ -567,6 +584,14 @@ internal class PieceDownloader(
     private fun downloadPieceAny(candidates: List<PeerAddr>, index: Int): Boolean {
         val size = plan.pieceSize(index)
         val expected = plan.pieces.copyOfRange(index * 20, index * 20 + 20)
+        // 先试 Web Seed：自带 CDN 的种子可绕开找 peer 的漫长过程
+        if (webSeed.available()) {
+            val fromSeed = runCatching { webSeed.fetchPiece(index, size) }.getOrNull()
+            if (fromSeed != null && fromSeed.size == size && sha1(fromSeed).contentEquals(expected)) {
+                acceptPiece(index, fromSeed, size)
+                return true
+            }
+        }
         if (candidates.size >= 2) {
             val multi = runCatching { fetchPieceMulti(candidates.take(PEER_FANOUT), index, size) }.getOrNull()
             if (multi != null && multi.size == size && sha1(multi).contentEquals(expected)) {
