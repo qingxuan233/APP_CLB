@@ -30,7 +30,9 @@ tracks / gestureBadge / showSpeedDialog / showTrackDialog / viewportSize
 | ④ 搬手势层 | ⚠️ 较高 | `pointerInput` 与 `viewportSize`/`locked`/`playbackSpeed` 强耦合 |
 | ⑤ 抽 `PlayerUiState` | ⚠️ 较高 | 20 个状态需整体迁移，且需处理 `remember` 与 Listener 回写 |
 
-**结论**：先做 ①②（零状态风险），再做 ③④，最后 ⑤。每步都单独构建 + 单测 + 出包，失败即回滚到上一步。
+**结论**：先做 ①②（零状态风险），再做 ③，然后 ⑤（状态容器），最后 ④b（手势输入层）。
+调整原因（v2.34.0 实测）：手势输入层直接读写 20 个 `remember` 状态（亮度/音量/拖拽/倍速/控制栏显隐），
+不先收敛状态就无法在不引入大量回调参数的前提下搬运，强行搬运会显著提高回归风险。
 
 ## 3. 执行计划
 
@@ -39,8 +41,9 @@ tracks / gestureBadge / showSpeedDialog / showTrackDialog / viewportSize
 | 1 | `PlayerHudOverlay` 搬到 `ui/player/PlayerHud.kt`（改为 `internal`） | 编译 + 24 项单测 + 出包 | ✅ 完成（v2.32.0） |
 | 2 | `TrackPickerDialog` 搬到 `ui/player/TrackPickerDialog.kt` | 同上 | ✅ 完成（v2.32.0） |
 | 3 | 控制层从 HUD 中独立成 `PlayerControlLayer.kt`，HUD 只保留顶栏 | 同上 + 真机验证播放控件 | ✅ 完成（v2.33.0） |
-| 4 | 手势层独立成 `PlayerGestureLayer.kt` | 同上 + 真机验证亮度/音量/长按倍速 | 下一轮 |
-| 5 | 抽 `PlayerUiState`，`PlayerScreen` 只做编排 | 同上 + 真机全流程回归 | 最后 |
+| 4a | 手势**反馈层**（倍速提示 + 亮度/音量徽标）独立成 `PlayerGestureBadge.kt` | 同上 | ✅ 完成（v2.34.0） |
+| 4b | 手势**输入层**（tap/双击/长按/拖拽）独立 | 同上 + 真机验证亮度/音量/长按倍速 | 需先完成第 5 步（否则参数爆炸） |
+| 5 | 抽 `PlayerUiState`，`PlayerScreen` 只做编排 | 同上 + 真机全流程回归 | **提前到 4b 之前**（4b 依赖它） |
 
 ## 4. 风险与回滚
 

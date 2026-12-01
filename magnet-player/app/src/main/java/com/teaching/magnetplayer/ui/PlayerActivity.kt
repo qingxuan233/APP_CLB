@@ -107,6 +107,7 @@ import androidx.media3.ui.AspectRatioFrameLayout
 import androidx.media3.ui.PlayerView
 import com.teaching.magnetplayer.App
 import com.teaching.magnetplayer.data.TaskEntity
+import com.teaching.magnetplayer.ui.player.PlayerGestureOverlay
 import com.teaching.magnetplayer.ui.player.PlayerHudOverlay
 import com.teaching.magnetplayer.ui.player.TrackPickerDialog
 import com.teaching.magnetplayer.engine.TaskState
@@ -587,40 +588,11 @@ private fun PlayerScreen(
             }
         }
 
-        if (isLongPressBoost) {
-            Surface(
-                color = Color.Black.copy(alpha = 0.72f),
-                shape = RoundedCornerShape(999.dp),
-                modifier = Modifier.align(Alignment.TopCenter).statusBarsPadding().padding(top = 56.dp),
-            ) {
-                Row(modifier = Modifier.padding(horizontal = 14.dp, vertical = 6.dp), verticalAlignment = Alignment.CenterVertically) {
-                    Icon(Icons.Rounded.FastForward, contentDescription = null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(18.dp))
-                    Spacer(modifier = Modifier.width(6.dp))
-                    Text("2.0x 倍速快进中", color = Color.White, style = MaterialTheme.typography.labelLarge)
-                }
-            }
-        }
-
-        gestureBadge?.let { badge ->
-            Surface(
-                color = Color.Black.copy(alpha = 0.72f),
-                shape = RoundedCornerShape(12.dp),
-                modifier = Modifier.align(Alignment.Center),
-            ) {
-                Row(modifier = Modifier.padding(horizontal = 16.dp, vertical = 10.dp), verticalAlignment = Alignment.CenterVertically) {
-                    val icon = when {
-                        badge.startsWith("亮度") -> Icons.Rounded.BrightnessHigh
-                        badge.startsWith("音量") -> Icons.AutoMirrored.Rounded.VolumeUp
-                        else -> null
-                    }
-                    if (icon != null) {
-                        Icon(icon, contentDescription = null, tint = Color.White, modifier = Modifier.size(18.dp))
-                        Spacer(modifier = Modifier.width(8.dp))
-                    }
-                    Text(badge, color = Color.White, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Medium)
-                }
-            }
-        }
+        PlayerGestureOverlay(
+            isLongPressBoost = isLongPressBoost,
+            gestureBadge = gestureBadge,
+            contentModifier = Modifier.fillMaxSize().statusBarsPadding(),
+        )
 
         errorMsg?.let { err ->
             Surface(
