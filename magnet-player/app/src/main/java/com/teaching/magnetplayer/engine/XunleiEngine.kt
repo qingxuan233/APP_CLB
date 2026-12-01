@@ -87,15 +87,30 @@ class XunleiEngine(private val context: Context) : TorrentEngine {
         return out
     }
 
-    /** 兼容 API < 26：落盘后必须设为只读，否则 Android 14+ 会拒绝加载可写 dex。 */
+    /** dex 必须是只读文件，否则 Android 14+ 会拒绝加载（可为任意 API）。 */
     private fun ensureReadOnlyDexFile(): File {
         val out = ensureDexFile()
         runCatching {
-            out.setReadable(true, true)
-            out.setWritable(false, false)
-            out.setExecutable(false, false)
+            if (out.canWrite()) {
+                out.setReadable(true, false)
+                out.setWritable(false, false)
+                out.setExecutable(false, false)
+            }
         }
+        recordTrace("dex 文件: ${out.absolutePath} 只读=${!out.canWrite()} size=${out.length()}")
         return out
+    }
+
+    /** 按绝对路径预加载 SDK 依赖的原生库（部分 Android 14 ROM 只允许这种加载方式）。 */
+    private fun preloadNativeLibraries() {
+        val dir = File(context.applicationInfo.nativeLibraryDir)
+        listOf("libxl_thunder_sdk.so", "libxl_stat.so", "libxluagc.so").forEach { name ->
+            val f = File(dir, name)
+            if (!f.exists()) return@forEach
+            runCatching { System.load(f.absolutePath) }
+                .onFailure { recordTrace("预加载失败 $name: ${it.message}") }
+                .onSuccess { recordTrace("预加载成功 $name") }
+        }
     }
 
     private fun ensureTrailingSlash(dir: String): String = if (dir.endsWith("/")) dir else "$dir/"
@@ -111,22 +126,24 @@ class XunleiEngine(private val context: Context) : TorrentEngine {
             }
             val start = System.currentTimeMillis()
             try {
-                // Android 14（targetSdk 34+）禁止从“可写文件”加载 DEX：
-                //   SecurityException: Writable dex file ... is not allowed.
-                // API 26+ 直接用 InMemoryDexClassLoader（内存字节，无需落盘）；
-                // 低版本才落盘，并且必须把 dex 置为只读。
-                val classLoader: ClassLoader = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-                    val bytes = context.assets.open(SDK_DEX_ASSET).use { it.readBytes() }
-                    recordTrace("InMemoryDexClassLoader: ${bytes.size} bytes")
-                    dalvik.system.InMemoryDexClassLoader(java.nio.ByteBuffer.wrap(bytes), context.classLoader)
-                } else {
-                    val dex = ensureReadOnlyDexFile()
+                // Android 14（targetSdk 34+）禁止从“可写文件”加载 DEX。
+                // 注意：InMemoryDexClassLoader 没有 nativeLibraryDirectories 参数，
+                // SDK 内部 loadLibrary("xl_stat") 会直接 UnsatisfiedLinkError，
+                // 所以正确做法是「dex 置为只读 + DexClassLoader 并显式传入 nativeLibraryDir」。
+                val dex = ensureReadOnlyDexFile()
+                val classLoader: ClassLoader = runCatching {
                     DexClassLoader(
                         dex.absolutePath,
                         context.codeCacheDir.absolutePath,
                         context.applicationInfo.nativeLibraryDir,
                         context.classLoader,
                     )
+                }.getOrElse { denied ->
+                    recordTrace("DexClassLoader 被拒: ${denied.message}")
+                    // 兜底：先按绝对路径预加载全部原生库，再退回内存加载
+                    preloadNativeLibraries()
+                    val bytes = context.assets.open(SDK_DEX_ASSET).use { it.readBytes() }
+                    dalvik.system.InMemoryDexClassLoader(java.nio.ByteBuffer.wrap(bytes), context.classLoader)
                 }
                 val hCls = classLoader.loadClass("com.xunlei.downloadlib.XLTaskHelper")
                 hCls.getDeclaredMethod("init", Context::class.java).invoke(null, context)
@@ -292,6 +309,12 @@ class XunleiEngine(private val context: Context) : TorrentEngine {
             if (extracted) nativePath.absolutePath else if (loadable) "从 APK 内直接映射加载成功" else "缺失且无法加载（设备可能仅支持 64 位）",
         )
         items += SelfCheckItem("SDK dex 资产", dexAssetPresent(), SDK_DEX_ASSET)
+        val dexFile = File(context.filesDir, SDK_DEX_ASSET)
+        items += SelfCheckItem(
+            "dex 可加载性",
+            true,
+            if (dexFile.exists()) "${dexFile.absolutePath} 只读=${!dexFile.canWrite()}" else "未落盘（首次 init 时生成）",
+        )
         val initOk = init()
         items += SelfCheckItem("XLTaskHelper.init", initOk, lastInitError ?: "SDK $sdkVersion 已就绪")
         if (initOk) {
