@@ -133,6 +133,60 @@ class NyaaProvider(
     }
 }
 
+/** SolidTorrents：公开 JSON API，直接给 infohash / size / seeders，是最干净的一路。 */
+class SolidTorrentsProvider : MagnetSearchProvider {
+    override val id = "solidtorrents"
+    override val displayName = "SolidTorrents"
+
+    override suspend fun search(query: String, limit: Int): List<MagnetSearchResult> = withContext(Dispatchers.IO) {
+        val body = SearchHttp.get("https://solidtorrents.net/api/v1/search?q=${query.urlEncoded()}&sort=seeders", 15_000)
+        if (body.isBlank() || !body.trimStart().startsWith("{")) return@withContext emptyList()
+        runCatching {
+            val root = org.json.JSONObject(body)
+            val arr = root.optJSONArray("results") ?: return@runCatching emptyList()
+            (0 until minOf(arr.length(), limit)).mapNotNull { i ->
+                val o = arr.optJSONObject(i) ?: return@mapNotNull null
+                val hash = o.optString("infohash").uppercase()
+                if (hash.length != 40) return@mapNotNull null
+                val title = o.optString("title").takeIf { it.isNotBlank() } ?: return@mapNotNull null
+                MagnetSearchResult(
+                    title = title,
+                    infoHash = hash,
+                    sizeBytes = o.optLong("size", 0L),
+                    seeders = o.optInt("seeders", 0),
+                    provider = displayName,
+                )
+            }
+        }.getOrDefault(emptyList())
+    }
+}
+
+/** TokyoTosho：RSS 全量源，条目描述里带 magnet；按关键词本地过滤。 */
+class TokyoToshoProvider : MagnetSearchProvider {
+    override val id = "tokyotosho"
+    override val displayName = "TokyoTosho"
+
+    override suspend fun search(query: String, limit: Int): List<MagnetSearchResult> = withContext(Dispatchers.IO) {
+        val xml = SearchHttp.get("https://www.tokyotosho.info/rss.php?filter=1", 18_000)
+        if (xml.isBlank()) return@withContext emptyList()
+        val tokens = query.lowercase().split(' ', '-', '_').filter { it.length >= 3 }
+        Regex("<item>(.*?)</item>", setOf(RegexOption.DOT_MATCHES_ALL))
+            .findAll(xml)
+            .mapNotNull { match ->
+                val item = match.groupValues[1]
+                val title = Regex("<title>(.*?)</title>", setOf(RegexOption.DOT_MATCHES_ALL))
+                    .find(item)?.groupValues?.get(1)?.let(::stripCdata) ?: return@mapNotNull null
+                if (tokens.isNotEmpty() && tokens.none { title.lowercase().contains(it) }) return@mapNotNull null
+                val rawHash = Regex("magnet:\\?xt=urn:btih:([0-9a-zA-Z]{32,40})").find(item)
+                    ?.groupValues?.get(1) ?: return@mapNotNull null
+                val hash = TorrentParser.normalizeInfoHash(rawHash) ?: return@mapNotNull null
+                MagnetSearchResult(title = title, infoHash = hash, sizeBytes = 0L, seeders = 0, provider = displayName)
+            }
+            .take(limit)
+            .toList()
+    }
+}
+
 /** 动漫花园：CN 可达，RSS 描述里直接带 magnet（常为 Base32 哈希）。 */
 class DmhyProvider : MagnetSearchProvider {
     override val id = "dmhy"
@@ -256,6 +310,8 @@ class MagnetSearchRepository(private val providers: List<MagnetSearchProvider>) 
             val providers = mutableListOf<MagnetSearchProvider>()
             providers += NyaaProvider("https://sukebei.nyaa.si", "Sukebei")
             providers += DmhyProvider()
+            providers += SolidTorrentsProvider()
+            providers += TokyoToshoProvider()
             providers += MikanProvider()
             providers += NyaaProvider()
             providers += ApibayProvider()

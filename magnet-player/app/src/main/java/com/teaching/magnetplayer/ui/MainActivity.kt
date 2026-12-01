@@ -224,10 +224,10 @@ private fun MagnetAppShell(
                         icon = {
                             if (dest == NavDest.TASKS && activeCount > 0) {
                                 BadgedBox(badge = { Badge { Text(activeCount.toString()) } }) {
-                                    Icon(dest.icon, contentDescription = dest.label)
+                                    Icon(dest.icon, contentDescription = dest.label, modifier = Modifier.size(22.dp))
                                 }
                             } else {
-                                Icon(dest.icon, contentDescription = dest.label)
+                                Icon(dest.icon, contentDescription = dest.label, modifier = Modifier.size(22.dp))
                             }
                         },
                     )

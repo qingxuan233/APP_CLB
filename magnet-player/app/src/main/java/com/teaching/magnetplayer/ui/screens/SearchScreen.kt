@@ -182,6 +182,8 @@ private fun SearchResultCard(
                     "${result.provider} · ${Format.size(result.sizeBytes)} · 做种 ${result.seeders}",
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
                     modifier = Modifier.weight(1f),
                 )
                 TextButton(onClick = onCopy) {

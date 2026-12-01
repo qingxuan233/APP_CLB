@@ -205,6 +205,8 @@ private fun TaskCard(
                     }) + (if (task.storageMode == "MEMORY") "内存流 · " else "") + if (state == TaskState.RUNNING) "${Format.speed(task.speed)} · 剩余 $eta" else Format.relativeTime(task.createdAt),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
                 )
             }
 
