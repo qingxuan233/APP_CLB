@@ -22,6 +22,7 @@ import androidx.compose.material.icons.rounded.Download
 import androidx.compose.material.icons.rounded.History
 import androidx.compose.material.icons.rounded.Home
 import androidx.compose.material.icons.rounded.Science
+import androidx.compose.material.icons.rounded.Search
 import androidx.compose.material.icons.rounded.Settings
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Badge
@@ -58,6 +59,7 @@ import com.teaching.magnetplayer.ui.components.TaskDetailSheet
 import com.teaching.magnetplayer.ui.components.TorrentPreviewSheet
 import com.teaching.magnetplayer.ui.screens.HistoryScreen
 import com.teaching.magnetplayer.ui.screens.HomeScreen
+import com.teaching.magnetplayer.ui.screens.SearchScreen
 import com.teaching.magnetplayer.ui.screens.LabInspectorDialog
 import com.teaching.magnetplayer.ui.screens.SettingsScreen
 import com.teaching.magnetplayer.ui.screens.TasksScreen
@@ -150,6 +152,7 @@ class MainActivity : ComponentActivity() {
 
 private enum class NavDest(val label: String, val icon: ImageVector) {
     HOME("首页", Icons.Rounded.Home),
+    SEARCH("搜索", Icons.Rounded.Search),
     TASKS("任务", Icons.Rounded.Download),
     HISTORY("记录", Icons.Rounded.History),
     SETTINGS("设置", Icons.Rounded.Settings),
@@ -240,7 +243,9 @@ private fun MagnetAppShell(
                     onIncomingConsumed = onIncomingConsumed,
                     onNavigateTasks = { selectedIndex = NavDest.TASKS.ordinal },
                 )
-                NavDest.TASKS -> TasksScreen(
+                NavDest.SEARCH -> SearchScreen(vm = vm)
+
+            NavDest.TASKS -> TasksScreen(
                     vm = vm,
                     onNavigateHome = { selectedIndex = NavDest.HOME.ordinal },
                 )

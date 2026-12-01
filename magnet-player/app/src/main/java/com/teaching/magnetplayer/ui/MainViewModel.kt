@@ -215,6 +215,50 @@ class MainViewModel(
     val errorText: StateFlow<String?> = _errorText.asStateFlow()
 
     fun dismissError() { _errorText.value = null }
+
+    // ==================== 磁力搜索 ====================
+
+    private val searchRepo = com.teaching.magnetplayer.search.MagnetSearchRepository.default()
+
+    private val _searchQuery = MutableStateFlow("")
+    val searchQuery: StateFlow<String> = _searchQuery.asStateFlow()
+
+    private val _searchResults = MutableStateFlow<List<com.teaching.magnetplayer.search.MagnetSearchResult>>(emptyList())
+    val searchResults: StateFlow<List<com.teaching.magnetplayer.search.MagnetSearchResult>> = _searchResults.asStateFlow()
+
+    private val _searching = MutableStateFlow(false)
+    val searching: StateFlow<Boolean> = _searching.asStateFlow()
+
+    private val _searchInfo = MutableStateFlow<String?>(null)
+    val searchInfo: StateFlow<String?> = _searchInfo.asStateFlow()
+
+    fun setSearchQuery(q: String) { _searchQuery.value = q }
+
+    /** 点击搜索结果时构造带 dn 的磁力链接（便于解析后显示片名）。 */
+    fun magnetFor(result: com.teaching.magnetplayer.search.MagnetSearchResult): String = searchRepo.magnetOf(result)
+
+    fun runSearch() {
+        val q = _searchQuery.value.trim()
+        if (q.isEmpty() || _searching.value) return
+        viewModelScope.launch {
+            _searching.value = true
+            _searchInfo.value = null
+            val outcome = runCatching { searchRepo.search(q) }.getOrDefault(
+                com.teaching.magnetplayer.search.SearchOutcome(emptyList(), emptyList())
+            )
+            _searchResults.value = outcome.results
+            _searchInfo.value = buildString {
+                append("共 ${outcome.results.size} 条结果")
+                if (outcome.failedProviders.isNotEmpty()) {
+                    append("；无响应：")
+                    append(outcome.failedProviders.joinToString("、"))
+                    append("（可能被网络屏蔽）")
+                }
+            }
+            if (outcome.results.isEmpty()) _events.tryEmit(UiEvent.Toast("没有搜索到结果"))
+            _searching.value = false
+        }
+    }
     fun dismissSelfCheck() { _selfCheck.value = null }
 
     private val _selfCheck = MutableStateFlow<List<com.teaching.magnetplayer.engine.SelfCheckItem>?>(null)
