@@ -318,6 +318,12 @@ fun HomeScreen(
                             Text("本地视频", maxLines = 1)
                         }
                     }
+                    OutlinedButton(
+                        enabled = !busy && linkInput.trim().startsWith("magnet:"),
+                        onClick = { vm.quickPlay(linkInput.trim()) },
+                        modifier = Modifier.fillMaxWidth().height(44.dp),
+                        shape = RoundedCornerShape(12.dp),
+                    ) { Text("不占存储播放（内存流 · 自动选最大的视频）", maxLines = 1, overflow = TextOverflow.Ellipsis) }
                 }
             }
         }

@@ -349,10 +349,15 @@ class MainViewModel(
 
     fun dismissTorrentPreview() { _torrentPreview.value = null }
 
-    fun confirmCreateTorrent(preview: TorrentPreview, selectedIndexes: IntArray, autoPlay: Boolean) {
+    fun confirmCreateTorrent(
+        preview: TorrentPreview,
+        selectedIndexes: IntArray,
+        autoPlay: Boolean,
+        streamingOnly: Boolean = false,
+    ) {
         viewModelScope.launch {
             _busy.value = true
-            controller.createTorrentTask(preview, selectedIndexes)
+            controller.createTorrentTask(preview, selectedIndexes, streamingOnly)
                 .onSuccess { task ->
                     _torrentPreview.value = null
                     _events.tryEmit(UiEvent.Toast("已创建任务：${task.name}"))

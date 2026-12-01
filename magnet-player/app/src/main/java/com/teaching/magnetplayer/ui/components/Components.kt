@@ -191,6 +191,8 @@ fun TorrentPreviewSheet(
     preview: TorrentPreview,
     onDismiss: () -> Unit,
     onConfirm: (IntArray, Boolean) -> Unit,
+    /** 不落盘播放：只下选中文件到内存窗口，边下边播，退出即释放。 */
+    onMemoryPlay: (IntArray) -> Unit,
 ) {
     val selected = remember(preview) {
         mutableStateMapOf<Int, Boolean>().apply {
@@ -261,15 +263,20 @@ fun TorrentPreviewSheet(
                     onClick = { onConfirm(selectedList.map { it.index }.toIntArray(), false) },
                     modifier = Modifier.weight(1f),
                 ) { Text("加入下载") }
-                Button(
+                OutlinedButton(
                     enabled = selectedList.isNotEmpty(),
                     onClick = { onConfirm(selectedList.map { it.index }.toIntArray(), true) },
                     modifier = Modifier.weight(1f),
-                ) {
-                    Icon(Icons.Rounded.PlayArrow, contentDescription = null, modifier = Modifier.size(18.dp))
-                    Spacer(modifier = Modifier.width(4.dp))
-                    Text("立即播放")
-                }
+                ) { Text("边下边播") }
+            }
+            Button(
+                enabled = selectedList.isNotEmpty(),
+                onClick = { onMemoryPlay(selectedList.map { it.index }.toIntArray()) },
+                modifier = Modifier.fillMaxWidth(),
+            ) {
+                Icon(Icons.Rounded.PlayArrow, contentDescription = null, modifier = Modifier.size(18.dp))
+                Spacer(modifier = Modifier.width(6.dp))
+                Text("不占存储播放（内存流）")
             }
         }
     }

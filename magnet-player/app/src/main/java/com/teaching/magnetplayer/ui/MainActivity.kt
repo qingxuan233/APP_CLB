@@ -281,6 +281,9 @@ private fun MagnetAppShell(
             preview = preview,
             onDismiss = { vm.dismissTorrentPreview() },
             onConfirm = { indexes, autoPlay -> vm.confirmCreateTorrent(preview, indexes, autoPlay) },
+            onMemoryPlay = { indexes ->
+                vm.confirmCreateTorrent(preview, indexes, autoPlay = true, streamingOnly = true)
+            },
         )
     }
 
