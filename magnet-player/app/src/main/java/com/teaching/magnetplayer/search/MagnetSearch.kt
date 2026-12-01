@@ -318,20 +318,32 @@ class TorznabProvider(private val baseUrl: String, private val apiKey: String) :
 
 class MagnetSearchRepository(private val providers: List<MagnetSearchProvider>) {
 
-    suspend fun search(query: String, limitPerProvider: Int = 25): SearchOutcome = coroutineScope {
+    /**
+     * 聚合搜索。
+     *
+     * 召回优化：编号类关键词（如 IPZZ-958 / SSIS-001）在不同站点写法不同，
+     * 这里额外跑「去连字符」与「大写」变体，命中率明显高于单次查询；
+     * 变体最多 2 个，避免请求量翻倍过多。
+     */
+    suspend fun search(query: String, limitPerProvider: Int = 30): SearchOutcome = coroutineScope {
         val trimmed = query.trim()
         if (trimmed.isEmpty()) return@coroutineScope SearchOutcome(emptyList())
-        val outcomes = providers.map { provider ->
-            async {
-                runCatching { provider.search(trimmed, limitPerProvider) }
-                    .fold(onSuccess = { provider.displayName to it }, onFailure = { provider.displayName to emptyList() })
+        val variants = queryVariants(trimmed)
+        val outcomes = providers.flatMap { provider ->
+            variants.map { variant ->
+                async {
+                    val hits: List<MagnetSearchResult> = runCatching {
+                        provider.search(variant, limitPerProvider)
+                    }.getOrDefault(emptyList())
+                    provider.displayName to hits
+                }
             }
         }.awaitAll()
 
-        val failed = mutableListOf<String>()
         val merged = LinkedHashMap<String, MagnetSearchResult>()
+        val providerHits = HashMap<String, Int>()
         outcomes.forEach { (name, list) ->
-            if (list.isEmpty()) failed += name
+            providerHits[name] = (providerHits[name] ?: 0) + list.size
             list.forEach { r ->
                 val key = r.infoHash.uppercase()
                 if (key.length != 40) return@forEach
@@ -339,7 +351,26 @@ class MagnetSearchRepository(private val providers: List<MagnetSearchProvider>) 
                 if (exist == null || exist.seeders < r.seeders) merged[key] = r
             }
         }
-        SearchOutcome(merged.values.sortedByDescending { it.seeders }, failed)
+        val failed = providers.map { it.displayName }.filter { (providerHits[it] ?: 0) == 0 }
+        SearchOutcome(
+            merged.values.sortedWith(compareByDescending<MagnetSearchResult> { it.seeders }.thenByDescending { it.sizeBytes }),
+            failed,
+        )
+    }
+
+    /** 编号类查询的写法变体（最多 2 个，含原查询）。 */
+    private fun queryVariants(query: String): List<String> {
+        val out = LinkedHashSet<String>()
+        out += query
+        val looksLikeCode = query.any { it.isDigit() } && query.length <= 26 && !query.contains(' ')
+        if (looksLikeCode) {
+            if (query.contains('-')) {
+                out += query.replace("-", "")
+            } else if (query.none { it.isLetter() && it.isLowerCase() }) {
+                out += query.uppercase()
+            }
+        }
+        return out.map { it }.distinctBy { it.lowercase() }.take(2)
     }
 
     fun magnetOf(result: MagnetSearchResult): String {
