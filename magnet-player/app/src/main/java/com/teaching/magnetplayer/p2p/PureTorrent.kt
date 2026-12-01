@@ -188,8 +188,124 @@ internal class PieceDownloader(
             if (running) return
             running = true
         }
-        repeat(WORKERS) { n ->
-            Thread({ workerLoop(n) }, "bt-worker-$n").apply { isDaemon = true }.start()
+        Thread({
+            // 先做断点续传校验，再起下载 worker（参考 libtorrent 的 fastresume 流程）
+            runCatching { verifyFromDisk() }
+            synchronized(lock) { lock.notifyAll() }
+            repeat(WORKERS) { n ->
+                Thread({ workerLoop(n) }, "bt-worker-$n").apply { isDaemon = true }.start()
+            }
+        }, "bt-resume").apply { isDaemon = true }.start()
+    }
+
+    /** 读取磁盘已有数据，逐片校验 SHA-1；命中即视为已下载（断点续传）。 */
+    internal fun verifyFromDisk() {
+        val state = loadStateBits()
+        var hits = 0
+        for (index in selectedPieces) {
+            if (state?.get(index) == true && pieceOnDisk(index)) {
+                synchronized(lock) {
+                    verified.set(index)
+                    downloadedBytes += plan.pieceSize(index).toLong()
+                }
+                hits++
+                continue
+            }
+            if (!pieceOnDisk(index)) continue
+            val data = readGlobal(index.toLong() * plan.pieceLength, plan.pieceSize(index)) ?: continue
+            val expected = plan.pieces.copyOfRange(index * 20, index * 20 + 20)
+            if (data.size == plan.pieceSize(index) && sha1(data).contentEquals(expected)) {
+                synchronized(lock) {
+                    verified.set(index)
+                    downloadedBytes += plan.pieceSize(index).toLong()
+                }
+                hits++
+            }
+        }
+        if (hits > 0) traceResume(hits)
+        synchronized(lock) {
+            if (selectedPieces.all { verified.get(it) }) finished = true
+        }
+        persistState()
+    }
+
+    private fun traceResume(hits: Int) {
+        lastError = null
+        resumeHits = hits
+    }
+
+    @Volatile var resumeHits: Int = 0; private set
+    private var verifyCounter = 0
+
+    private fun stateFile(): File = File(saveDir, ".fastresume")
+
+    private fun loadStateBits(): BitSet? {
+        val f = stateFile()
+        if (!f.exists()) return null
+        return runCatching {
+            val text = f.readText().trim()
+            val parts = text.split('|')
+            if (parts.size != 2) return null
+            if (parts[0] != plan.infoHash.joinToString("") { String.format("%02X", it) }) return null
+            val bytes = parts[1].chunked(2).map { it.toInt(16).toByte() }.toByteArray()
+            BitSet.valueOf(bytes)
+        }.getOrNull()
+    }
+
+    private fun persistState() {
+        runCatching {
+            val bitBytes = synchronized(lock) { verified.toByteArray() }
+            val hex = bitBytes.joinToString("") { String.format("%02X", it) }
+            val hash = plan.infoHash.joinToString("") { String.format("%02X", it) }
+            stateFile().writeText(hash + "|" + hex)
+        }
+    }
+
+    /** 读取 torrent 全局区间（跨文件拼装），数据不存在返回 null。 */
+    private fun readGlobal(globalOffset: Long, length: Int): ByteArray? {
+        val out = ByteArray(length)
+        var filled = 0
+        var cursor = globalOffset
+        for (file in plan.files) {
+            if (filled >= length) break
+            val fileStart = file.offset
+            val fileEnd = file.offset + file.length
+            if (cursor >= fileEnd || cursor + (length - filled) <= fileStart) continue
+            val localStart = (cursor - fileStart).toInt().coerceAtLeast(0)
+            val take = minOf((length - filled).toLong(), file.length - localStart).toInt()
+            if (take <= 0) continue
+            val target = File(saveDir, if (plan.files.size == 1) file.name else file.path)
+            if (!target.exists()) return null
+            val raf = synchronized(rafCache) {
+                rafCache.getOrPut(file.index) { RandomAccessFile(target, "rw") }
+            }
+            runCatching {
+                synchronized(raf) {
+                    raf.seek(localStart.toLong())
+                    var read = 0
+                    while (read < take) {
+                        val n = raf.read(out, filled + read, take - read)
+                        if (n <= 0) return null
+                        read += n
+                    }
+                }
+            }.getOrElse { return null }
+            filled += take
+            cursor += take
+        }
+        return if (filled == length) out else null
+    }
+
+    private fun pieceOnDisk(index: Int): Boolean {
+        val start = index.toLong() * plan.pieceLength
+        val size = plan.pieceSize(index)
+        // 该片覆盖的每个文件都必须存在，且对应片段已写入（用文件长度是否覆盖到片尾粗判）
+        return plan.files.any { f ->
+            val overlapStart = maxOf(f.offset, start)
+            val overlapEnd = minOf(f.offset + f.length, start + size)
+            if (overlapEnd <= overlapStart) return@any false
+            val target = File(saveDir, if (plan.files.size == 1) f.name else f.path)
+            target.exists() && target.length() >= (overlapEnd - f.offset)
         }
     }
 
@@ -294,17 +410,19 @@ internal class PieceDownloader(
         if (data.size != size) return false
         if (!sha1(data).contentEquals(expected)) return false
         writePiece(index, data)
+        var shouldPersist = false
         synchronized(lock) {
             verified.set(index)
             downloadedBytes += size.toLong()
+            verifyCounter++
+            if (verifyCounter % 16 == 0 || selectedPieces.all { verified.get(it) }) shouldPersist = true
             if (selectedPieces.all { verified.get(it) }) {
                 finished = true
                 currentSpeed = 0L
-                lock.notifyAll()
-            } else {
-                lock.notifyAll()
             }
+            lock.notifyAll()
         }
+        if (shouldPersist) persistState()
         return true
     }
 
@@ -319,22 +437,49 @@ internal class PieceDownloader(
             while (offset < size) {
                 if (System.currentTimeMillis() - started > 20_000L) return null
                 val blockLen = minOf(BLOCK, size - offset)
-                wire.sendRequest(index, offset, blockLen)
-                var attempts = 0
-                while (attempts++ < 8) {
+                // 先等 unchoke：多数客户端在 choke 状态下会丢弃 request
+                var unchoked = false
+                val chokeStart = System.currentTimeMillis()
+                while (!unchoked && System.currentTimeMillis() - chokeStart < 8000L) {
+                    val msg = wire.readMessage() ?: return null
+                    if (msg.id == 1) unchoked = true
+                }
+                if (!unchoked) return null
+
+                // 流水线请求：一次预发多个块，减少往返时延
+                val pipeline = 8
+                var nextRequest = 0
+                val pending = HashSet<Int>()
+                fun pump() {
+                    while (pending.size < pipeline && nextRequest < size) {
+                        val len = minOf(BLOCK, size - nextRequest)
+                        wire.sendRequest(index, nextRequest, len)
+                        pending.add(nextRequest)
+                        nextRequest += len
+                    }
+                }
+                pump()
+                val deadline = System.currentTimeMillis() + 20_000L
+                while (offset < size && System.currentTimeMillis() < deadline) {
                     val msg = wire.readMessage() ?: return null
                     if (msg.id != 7) continue
                     val pieceIndex = readIntBE(msg.payload, 0)
                     val begin = readIntBE(msg.payload, 4)
                     if (pieceIndex != index) continue
                     val dataLen = msg.payload.size - 8
-                    if (begin < offset || begin + dataLen > size) continue
-                    val delta = offset - begin
-                    if (delta < dataLen) {
-                        System.arraycopy(msg.payload, 8 + delta, out, offset, dataLen - delta)
-                        offset += dataLen - delta
-                        break
+                    if (begin < 0 || begin + dataLen > size) continue
+                    pending.remove(begin)
+                    if (begin >= offset) {
+                        System.arraycopy(msg.payload, 8, out, begin, dataLen)
+                        offset = maxOf(offset, begin + dataLen)
+                    } else {
+                        val delta = offset - begin
+                        if (delta < dataLen) {
+                            System.arraycopy(msg.payload, 8 + delta, out, offset, dataLen - delta)
+                            offset += dataLen - delta
+                        }
                     }
+                    pump()
                 }
             }
             return out
