@@ -13,8 +13,8 @@ android {
         applicationId = "com.teaching.magnetplayer"
         minSdk = 23
         targetSdk = 35
-        versionCode = 2
-        versionName = "2.1.0"
+        versionCode = 10
+        versionName = "2.7.0"
         // 迅雷 P2P SDK 仅有 armeabi-v7a 原生库，此处如实声明
         ndk { abiFilters += listOf("armeabi-v7a") }
     }

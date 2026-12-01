@@ -4,6 +4,8 @@ import com.teaching.magnetplayer.util.TorrentParser
 import java.io.File
 import java.io.RandomAccessFile
 import java.util.BitSet
+import java.util.concurrent.ConcurrentHashMap
+import java.util.concurrent.atomic.AtomicInteger
 
 data class PlanFile(
     val index: Int,
@@ -192,6 +194,7 @@ internal class PieceDownloader(
     companion object {
         const val WORKERS = 3
         private const val BLOCK = 16 * 1024
+        private const val PEER_FANOUT = 2
         private const val READ_AHEAD_PIECES = 24
     }
 
@@ -425,11 +428,8 @@ internal class PieceDownloader(
         while (true) {
             synchronized(lock) { if (!running) return }
             val piece = nextPiece() ?: break
-            val available = peers()
-            var ok = false
-            for (peer in available.shuffled().take(8)) {
-                if (downloadPiece(peer, piece)) { ok = true; break }
-            }
+            val available = usablePeers(peers())
+            val ok = downloadPieceAny(available, piece)
             synchronized(lock) {
                 inFlight.clear(piece)
                 if (!ok) lock.notifyAll()
@@ -446,12 +446,52 @@ internal class PieceDownloader(
         }
     }
 
-    private fun downloadPiece(peer: PeerAddr, index: Int): Boolean {
+    // ==================== Peer 调度 ====================
+
+    private val peerFailures = ConcurrentHashMap<String, Int>()
+    private val peerFailedAt = ConcurrentHashMap<String, Long>()
+
+    /** 过滤近期连续失败的 peer，避免反复撞死节点（参考 libtorrent 的 peer 惩罚机制）。 */
+    private fun usablePeers(all: List<PeerAddr>): List<PeerAddr> = all.filter { p ->
+        val fails = peerFailures[p.toString()] ?: 0
+        val at = peerFailedAt[p.toString()] ?: 0L
+        fails < 3 || System.currentTimeMillis() - at > 300_000L
+    }
+
+    private fun markPeerFailure(peer: PeerAddr) {
+        peerFailures[peer.toString()] = (peerFailures[peer.toString()] ?: 0) + 1
+        peerFailedAt[peer.toString()] = System.currentTimeMillis()
+    }
+
+    private fun markPeerSuccess(peer: PeerAddr) {
+        peerFailures.remove(peer.toString())
+    }
+
+    /** 同片多 peer 分块并行 → 单片单 peer 回退。 */
+    private fun downloadPieceAny(candidates: List<PeerAddr>, index: Int): Boolean {
         val size = plan.pieceSize(index)
         val expected = plan.pieces.copyOfRange(index * 20, index * 20 + 20)
-        val data = runCatching { fetchPiece(peer, index, size) }.getOrNull() ?: return false
-        if (data.size != size) return false
-        if (!sha1(data).contentEquals(expected)) return false
+        if (candidates.size >= 2) {
+            val multi = runCatching { fetchPieceMulti(candidates.take(PEER_FANOUT), index, size) }.getOrNull()
+            if (multi != null && multi.size == size && sha1(multi).contentEquals(expected)) {
+                acceptPiece(index, multi, size)
+                return true
+            }
+        }
+        for (peer in candidates.shuffled().take(8)) {
+            val data = runCatching { fetchPiece(peer, index, size) }.getOrNull()
+            if (data == null || data.size != size || !sha1(data).contentEquals(expected)) {
+                markPeerFailure(peer)
+                continue
+            }
+            markPeerSuccess(peer)
+            acceptPiece(index, data, size)
+            return true
+        }
+        return false
+    }
+
+    private fun acceptPiece(index: Int, data: ByteArray, size: Int) {
         writePiece(index, data)
         var shouldPersist = false
         synchronized(lock) {
@@ -466,7 +506,103 @@ internal class PieceDownloader(
             lock.notifyAll()
         }
         if (shouldPersist) persistState()
-        return true
+    }
+
+    // ==================== 分块并行 ====================
+
+    internal fun splitBlocks(size: Int): List<Int> {
+        if (size <= 0) return emptyList()
+        val out = ArrayList<Int>((size + BLOCK - 1) / BLOCK)
+        var offset = 0
+        while (offset < size) {
+            out += offset
+            offset += BLOCK
+        }
+        return out
+    }
+
+    internal fun assembleBlocks(size: Int, blocks: Map<Int, ByteArray>): ByteArray? {
+        if (size <= 0) return null
+        val out = ByteArray(size)
+        var offset = 0
+        while (offset < size) {
+            val block = blocks[offset] ?: return null
+            val expect = minOf(BLOCK, size - offset)
+            if (block.size < expect) return null
+            System.arraycopy(block, 0, out, offset, expect)
+            offset += expect
+        }
+        return out
+    }
+
+    /**
+     * 同片多 peer：把一片拆成 16KB 块，轮流分给多个 peer 并发拉取，
+     * 全部到齐后交给调用方做 SHA-1 校验（与 qBittorrent / libtorrent 的 parallel piece download 同思路）。
+     */
+    private fun fetchPieceMulti(peers: List<PeerAddr>, index: Int, size: Int): ByteArray? {
+        val blocks = splitBlocks(size)
+        if (blocks.isEmpty()) return null
+        val results = ConcurrentHashMap<Int, ByteArray>()
+        val remaining = AtomicInteger(blocks.size)
+        val wires = ConcurrentHashMap<String, BtWire>()
+        val deadline = System.currentTimeMillis() + 20_000L
+
+        val threads = peers.mapIndexed { peerIndex, peer ->
+            Thread({
+                var wire: BtWire? = null
+                try {
+                    wire = BtWire(peer, plan.infoHash)
+                    if (!wire.connect(6000) || !wire.handshake()) return@Thread
+                    wires[peer.toString()] = wire
+                    wire.sendInterested()
+                    var unchoked = false
+                    val start = System.currentTimeMillis()
+                    while (!unchoked && System.currentTimeMillis() - start < 8000L) {
+                        val msg = wire.readMessage() ?: return@Thread
+                        if (msg.id == 1) unchoked = true
+                    }
+                    if (!unchoked) return@Thread
+
+                    val assigned = blocks.filterIndexed { i, _ -> i % peers.size == peerIndex }
+                    var cursor = 0
+                    val pending = HashSet<Int>()
+                    fun pump() {
+                        while (pending.size < 4 && cursor < assigned.size) {
+                            val off = assigned[cursor]
+                            val len = minOf(BLOCK, size - off)
+                            wire.sendRequest(index, off, len)
+                            pending.add(off)
+                            cursor++
+                        }
+                    }
+                    pump()
+                    while (pending.isNotEmpty() && System.currentTimeMillis() < deadline) {
+                        val msg = wire.readMessage() ?: break
+                        if (msg.id != 7) continue
+                        if (readIntBE(msg.payload, 0) != index) continue
+                        val begin = readIntBE(msg.payload, 4)
+                        val len = msg.payload.size - 8
+                        if (begin < 0 || begin + len > size || len <= 0) continue
+                        val chunk = msg.payload.copyOfRange(8, 8 + len)
+                        if (results.putIfAbsent(begin, chunk) == null) {
+                            remaining.decrementAndGet()
+                            pending.remove(begin)
+                            pump()
+                        }
+                    }
+                } catch (_: Throwable) {
+                } finally {
+                    runCatching { wire?.close() }
+                }
+            }, "bt-piece-${index}-$peerIndex").apply { isDaemon = true; start() }
+        }
+        threads.forEach { runCatching { it.join(maxOf(1L, deadline - System.currentTimeMillis())) } }
+        wires.values.forEach { runCatching { it.close() } }
+        if (remaining.get() > 0) {
+            peers.forEach(::markPeerFailure)
+            return null
+        }
+        return assembleBlocks(size, results)
     }
 
     private fun fetchPiece(peer: PeerAddr, index: Int, size: Int): ByteArray? {
