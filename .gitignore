@@ -10,6 +10,8 @@ build/
 .cxx
 *.hprof
 *.log
+local.properties
+
 
 # 生成产物（通过 Releases 分发，不入库）
 *.apk
