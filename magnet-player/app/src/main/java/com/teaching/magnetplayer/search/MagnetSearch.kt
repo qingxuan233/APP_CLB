@@ -161,6 +161,51 @@ class SolidTorrentsProvider : MagnetSearchProvider {
     }
 }
 
+/**
+ * BTDig：DHT 索引站，页面直接给出 magnet。属于"尽力而为"的源：
+ * 站点有反爬/限速，解析失败时返回空列表，不阻塞其它源。
+ */
+class BtdigProvider : MagnetSearchProvider {
+    override val id = "btdig"
+    override val displayName = "BTDig"
+
+    override suspend fun search(query: String, limit: Int): List<MagnetSearchResult> = withContext(Dispatchers.IO) {
+        val html = SearchHttp.get("https://btdig.com/search?q=${query.urlEncoded()}&p=0", 18_000)
+        if (html.isBlank()) return@withContext emptyList()
+        runCatching { parse(html, limit) }.getOrDefault(emptyList())
+    }
+
+    private fun parse(html: String, limit: Int): List<MagnetSearchResult> {
+        val parts = html.split("magnet:?xt=urn:btih:")
+        if (parts.size < 2) return emptyList()
+        val out = ArrayList<MagnetSearchResult>()
+        for (i in 1 until parts.size) {
+            if (out.size >= limit) break
+            val rawHash = parts[i].take(40).filter { it.isLetterOrDigit() }
+            val hash = TorrentParser.normalizeInfoHash(rawHash) ?: continue
+            val context = parts[i - 1].takeLast(900)
+            val title = Regex("<a[^>]*>([^<]{8,200})</a>", setOf(RegexOption.DOT_MATCHES_ALL))
+                .findAll(context)
+                .map { it.groupValues[1].trim() }
+                .lastOrNull { it.isNotBlank() && !it.contains("BTDig") }
+                ?: continue
+            val size = Regex("([0-9]+(?:[.,][0-9]+)?)\\s*(TB|GB|MB|KB)", RegexOption.IGNORE_CASE)
+                .find(context)?.let { m ->
+                    val v = m.groupValues[1].replace(',', '.').toDoubleOrNull() ?: return@let null
+                    val unit = when (m.groupValues[2].uppercase()) {
+                        "TB" -> 1L shl 40
+                        "GB" -> 1L shl 30
+                        "MB" -> 1L shl 20
+                        else -> 1L shl 10
+                    }
+                    (v * unit).toLong()
+                } ?: 0L
+            out += MagnetSearchResult(title = title, infoHash = hash, sizeBytes = size, seeders = 0, provider = displayName)
+        }
+        return out
+    }
+}
+
 /** TokyoTosho：RSS 全量源，条目描述里带 magnet；按关键词本地过滤。 */
 class TokyoToshoProvider : MagnetSearchProvider {
     override val id = "tokyotosho"
@@ -311,6 +356,7 @@ class MagnetSearchRepository(private val providers: List<MagnetSearchProvider>) 
             providers += NyaaProvider("https://sukebei.nyaa.si", "Sukebei")
             providers += DmhyProvider()
             providers += SolidTorrentsProvider()
+            providers += BtdigProvider()
             providers += TokyoToshoProvider()
             providers += MikanProvider()
             providers += NyaaProvider()

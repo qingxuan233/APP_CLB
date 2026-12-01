@@ -46,7 +46,8 @@
 - ✅ P0-1 第一批：`TelemetryRecorder`（带宽采样 + CSV）抽离
 - ✅ P0-1 第二批：`PlaybackResolver`（本地播放 + 文件列表补拉 + 取流地址解析）抽离，删除两段死代码
 - ✅ P2-2 导航图标 22dp、任务/搜索条目单行省略；空状态文案已在 TasksScreen/HistoryScreen 中存在
-- ⏳ P0-1 第三批：`preparePlayback` 主体搬入 `PlaybackResolver`
+- ✅ P0-1 第三批（v2.21.0）：`preparePlayback` 主体（选文件/播放头/取流/观看记录）搬入 `PlaybackResolver`，控制器只剩一行委托；P0 全部完成
+- ✅ 搜索源新增 BTDig（HTML magnet 解析，尽力而为，失败不阻塞其它源）
 - ⏳ P1-1 `PlayerScreen` 状态收敛与分层
 - ⏳ P2-3 上传/做种（需真机联调）
 
