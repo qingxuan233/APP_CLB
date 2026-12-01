@@ -161,6 +161,59 @@ class SolidTorrentsProvider : MagnetSearchProvider {
     }
 }
 
+/** BT4G：RSS 里 <link> 本身就是 magnet，字段最干净，无爬虫风险。 */
+class Bt4gProvider : MagnetSearchProvider {
+    override val id = "bt4g"
+    override val displayName = "BT4G"
+
+    override suspend fun search(query: String, limit: Int): List<MagnetSearchResult> = withContext(Dispatchers.IO) {
+        val xml = SearchHttp.get("https://bt4gprx.com/search?q=${query.urlEncoded()}&page=rss", 15_000)
+        if (xml.isBlank()) return@withContext emptyList()
+        Regex("<item>(.*?)</item>", setOf(RegexOption.DOT_MATCHES_ALL))
+            .findAll(xml)
+            .mapNotNull { match ->
+                val item = match.groupValues[1]
+                val rawHash = Regex("urn:btih:([0-9a-zA-Z]{32,40})").find(item)?.groupValues?.get(1)
+                    ?: return@mapNotNull null
+                val hash = TorrentParser.normalizeInfoHash(rawHash) ?: return@mapNotNull null
+                val title = Regex("<title>(.*?)</title>", setOf(RegexOption.DOT_MATCHES_ALL))
+                    .find(item)?.groupValues?.get(1)?.let(::stripCdata) ?: return@mapNotNull null
+                val size = Regex("<size>([0-9]+)</size>").find(item)?.groupValues?.get(1)?.toLongOrNull() ?: 0L
+                MagnetSearchResult(title = title, infoHash = hash, sizeBytes = size, seeders = 0, provider = displayName)
+            }
+            .take(limit)
+            .toList()
+    }
+}
+
+/** Rutor：俄语区大站，搜索页直接带 magnet；HTML 解析按 magnet 锚点回溯标题。 */
+class RutorProvider : MagnetSearchProvider {
+    override val id = "rutor"
+    override val displayName = "Rutor"
+
+    override suspend fun search(query: String, limit: Int): List<MagnetSearchResult> = withContext(Dispatchers.IO) {
+        val html = SearchHttp.get("https://rutor.info/search/0/0/000/0/${query.urlEncoded()}", 18_000)
+        if (html.isBlank()) return@withContext emptyList()
+        runCatching {
+            val parts = html.split("magnet:?xt=urn:btih:")
+            if (parts.size < 2) return@runCatching emptyList<MagnetSearchResult>()
+            val out = ArrayList<MagnetSearchResult>()
+            for (i in 1 until parts.size) {
+                if (out.size >= limit) break
+                val rawHash = parts[i].take(40).filter { it.isLetterOrDigit() }
+                val hash = TorrentParser.normalizeInfoHash(rawHash) ?: continue
+                val context = parts[i - 1].takeLast(700)
+                val title = Regex(">([^<]{6,200})</a>")
+                    .findAll(context)
+                    .map { it.groupValues[1].trim() }
+                    .lastOrNull { it.isNotBlank() && !it.contains("rutor", ignoreCase = true) } ?: continue
+                out += MagnetSearchResult(title = title, infoHash = hash, sizeBytes = 0L, seeders = 0, provider = displayName)
+            }
+            out.toList()
+        }.getOrDefault(emptyList())
+    }
+}
+
 /**
  * BTDig：DHT 索引站，页面直接给出 magnet。属于"尽力而为"的源：
  * 站点有反爬/限速，解析失败时返回空列表，不阻塞其它源。
@@ -387,6 +440,8 @@ class MagnetSearchRepository(private val providers: List<MagnetSearchProvider>) 
             providers += NyaaProvider("https://sukebei.nyaa.si", "Sukebei")
             providers += DmhyProvider()
             providers += SolidTorrentsProvider()
+            providers += Bt4gProvider()
+            providers += RutorProvider()
             providers += BtdigProvider()
             providers += TokyoToshoProvider()
             providers += MikanProvider()
