@@ -223,7 +223,19 @@ class TaskController(
     ): Result<TaskEntity> =
         withContext(Dispatchers.IO) {
             try {
-                val eng = engine()
+                // 内存流模式只能由内置 BT 内核实现（迅雷 SDK 必然落盘）。
+                // 这里显式路由，避免 UI 标了“内存流”实际却在写闪存。
+                val eng = if (streamingOnly) {
+                    val pure = engineHolder.pureEngine
+                    if (!pure.isAvailable()) {
+                        return@withContext Result.failure(
+                            IllegalStateException("内存流播放需要内置 BT 内核，当前设备不可用；请改用「加入下载」")
+                        )
+                    }
+                    pure
+                } else {
+                    engine()
+                }
                 if (!eng.init()) {
                     return@withContext Result.failure(IllegalStateException(eng.telemetry.value.lastInitError ?: "下载内核初始化失败"))
                 }

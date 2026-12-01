@@ -12,7 +12,7 @@
 |---|---|
 | 第一次接手 | 本文件 → `docs/00-summary.md` |
 | 改构建 / 依赖 | `magnet-player/app/build.gradle.kts` + `gradle/libs.versions.toml` |
-| 改内核 / 播放链路 | `docs/adr/0001-engine-abstraction.md` + `docs/PIT-001-magnet-and-hyperos.md` |
+| 改内核 / 播放链路 | `docs/adr/0001-engine-abstraction.md` + `docs/adr/0002-storage-modes.md` + `docs/PIT-001-magnet-and-hyperos.md` |
 | 改界面 / 交互 | `docs/15-implementation-notes.md` §3 |
 | 查历史结论与证据 | `docs/10-apk-deconstruction.md`、`_analysis/report/` |
 | 需要架构全图 | `.archify/architecture-app-clb-20260718/app-clb-architecture.html` |
@@ -27,7 +27,7 @@
 | 命令 | 作用 | 期望结果 |
 |---|---|---|
 | `subst M: <仓库根>` | Windows 中文路径映射（Gradle 测试前置） | `M:\` 可访问 |
-| `gradle -p magnet-player :app:testDebugUnitTest` | 单元测试 | 14 项全部通过 |
+| `gradle -p magnet-player :app:testDebugUnitTest` | 单元测试 | 24 项全部通过 |
 | `gradle -p magnet-player :app:assembleDebug` | 调试构建 | BUILD SUCCESSFUL |
 | `gradle -p magnet-player :app:assembleRelease` | 发布构建（R8 + lintVital） | BUILD SUCCESSFUL |
 | `python scripts/check-docs.py` | 文档相对链接检查 | 无断链 |
@@ -63,6 +63,7 @@
 4. **ABI 现实**：原生库仅 `armeabi-v7a`；纯 64 位设备走 `MockEngine` 兜底，不得假装可用。
 5. **零广告/零 Google 服务/零境外远程配置**。
 6. **本地优先**：演示与兜底播放使用 `LocalStreamServer` + `assets/demo.mp4`，禁止依赖境外 CDN。
+7. **存储模式显式化**：`MEMORY`（纯内存边下边播）只能由内置内核承担，必须经 `TaskController` 单点路由；禁止在 UI 层直接假定模式（详见 `docs/adr/0002-storage-modes.md`）。
 
 ## 7. 层级结构（模块地图）
 
@@ -70,7 +71,7 @@
 magnet-player/app/src/main/java/com/teaching/magnetplayer/
 ├── App.kt / AppContainer.kt     宿主入口（SDK 伪装 + 广播兼容）、手工 DI
 ├── engine/                      内核抽象、迅雷桥接、演示内核、本地流、伪装
-├── data/                        Room v3 + DataStore + Repository + TaskController
+├── data/                        Room v4（迁移 1→2→3→4）+ DataStore + Repository + TaskController
 ├── service/DownloadService.kt   前台 dataService（进度回写、空闲自停）
 ├── ui/                          Compose 界面 + MainViewModel + PlayerActivity
 └── util/                        TorrentParser（bencode/磁力）、格式化

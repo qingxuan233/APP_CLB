@@ -426,10 +426,8 @@ class MagnetSearchRepository(private val providers: List<MagnetSearchProvider>) 
         return out.map { it }.distinctBy { it.lowercase() }.take(2)
     }
 
-    fun magnetOf(result: MagnetSearchResult): String {
-        val name = result.title.replace("\n", " ")
-        return "magnet:?xt=urn:btih:${result.infoHash}&dn=${name.urlEncoded()}"
-    }
+    /** 兼容旧调用点：统一走顶层 [magnetLinkOf]，避免两套拼接逻辑漂移。 */
+    fun magnetOf(result: MagnetSearchResult): String = magnetLinkOf(result)
 
     companion object {
         fun default(): MagnetSearchRepository = fromConfig("", "")
