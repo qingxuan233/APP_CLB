@@ -325,23 +325,13 @@ private fun PlayerScreen(
         ui.isPlaying = player.isPlaying
         ui.isBuffering = player.playbackState == Player.STATE_BUFFERING
         ui.playbackSpeed = initialSpeed
+        ui.tracks = player.currentTracks
+        ui.retryingStream = false
     }
 
-    var showControls by remember { mutableStateOf(true) }
-    var locked by remember { mutableStateOf(false) }
-    var errorMsg by remember { mutableStateOf<String?>(null) }
-    var retryAttempt by remember { mutableIntStateOf(0) }
-    var retryingStream by remember { mutableStateOf(false) }
-    var showDiag by remember { mutableStateOf(false) }
 
 
-    var resizeIndex by remember { mutableIntStateOf(0) }
-    var tracks by remember { mutableStateOf(player.currentTracks) }
 
-    var gestureBadge by remember { mutableStateOf<String?>(null) }
-    var showSpeedDialog by remember { mutableStateOf(false) }
-    var showTrackDialog by remember { mutableStateOf(false) }
-    var viewportSize by remember { mutableStateOf(IntSize.Zero) }
 
     DisposableEffect(player) {
         val listener = object : Player.Listener {
@@ -349,21 +339,21 @@ private fun PlayerScreen(
             override fun onPlaybackStateChanged(state: Int) {
                 ui.isBuffering = state == Player.STATE_BUFFERING
                 if (state == Player.STATE_READY) {
-                    errorMsg = null
-                    retryingStream = false
-                    retryAttempt = 0
+                    ui.errorMsg = null
+                    ui.retryingStream = false
+                    ui.retryAttempt = 0
                     ui.duration = player.duration.coerceAtLeast(0L)
                 }
             }
-            override fun onTracksChanged(newTracks: Tracks) { tracks = newTracks }
+            override fun onTracksChanged(newTracks: Tracks) { ui.tracks = newTracks }
             override fun onPlayerError(error: PlaybackException) {
                 val isLocalHttp = streamUrl.startsWith("http://127.0.0.1")
-                if (isLocalHttp && retryAttempt < 4) {
-                    retryAttempt++
-                    retryingStream = true
+                if (isLocalHttp && ui.retryAttempt < 4) {
+                    ui.retryAttempt++
+                    ui.retryingStream = true
                 } else {
-                    retryingStream = false
-                    errorMsg = "${error.errorCodeName}: ${error.cause?.message ?: error.localizedMessage ?: "无法解析媒体流"}"
+                    ui.retryingStream = false
+                    ui.errorMsg = "${error.errorCodeName}: ${error.cause?.message ?: error.localizedMessage ?: "无法解析媒体流"}"
                 }
             }
         }
@@ -371,8 +361,8 @@ private fun PlayerScreen(
         onDispose { player.removeListener(listener) }
     }
 
-    LaunchedEffect(retryingStream, retryAttempt) {
-        if (retryingStream) {
+    LaunchedEffect(ui.retryingStream, ui.retryAttempt) {
+        if (ui.retryingStream) {
             delay(1500L)
             player.prepare()
             player.play()
@@ -393,17 +383,17 @@ private fun PlayerScreen(
         }
     }
 
-    LaunchedEffect(showControls, ui.isPlaying, locked) {
-        if (showControls && ui.isPlaying && !locked) {
+    LaunchedEffect(ui.showControls, ui.isPlaying, ui.locked) {
+        if (ui.showControls && ui.isPlaying && !ui.locked) {
             delay(3500L)
-            showControls = false
+            ui.showControls = false
         }
     }
 
-    LaunchedEffect(gestureBadge) {
-        if (gestureBadge != null) {
+    LaunchedEffect(ui.gestureBadge) {
+        if (ui.gestureBadge != null) {
             delay(1000L)
-            gestureBadge = null
+            ui.gestureBadge = null
         }
     }
 
@@ -411,18 +401,18 @@ private fun PlayerScreen(
         modifier = Modifier
             .fillMaxSize()
             .background(Color.Black)
-            .onSizeChanged { viewportSize = it },
+            .onSizeChanged { ui.viewportSize = it },
     ) {
         AndroidView(
             factory = { ctx ->
                 PlayerView(ctx).apply {
                     this.player = player
                     useController = false
-                    resizeMode = ResizePreset.entries[resizeIndex].mode
+                    resizeMode = ResizePreset.entries[ui.resizeIndex].mode
                 }
             },
             update = { view ->
-                view.resizeMode = ResizePreset.entries[resizeIndex].mode
+                view.resizeMode = ResizePreset.entries[ui.resizeIndex].mode
             },
             modifier = Modifier.fillMaxSize(),
         )
@@ -456,7 +446,7 @@ private fun PlayerScreen(
             Box(
                 modifier = Modifier
                     .fillMaxSize()
-                    .pointerInput(locked) {
+                    .pointerInput(ui.locked) {
                         detectTapGestures(
                             onPress = {
                                 val wasPlaying = player.isPlaying
@@ -470,36 +460,36 @@ private fun PlayerScreen(
                                     }
                                 }
                             },
-                            onTap = { showControls = !showControls },
+                            onTap = { ui.showControls = !ui.showControls },
                             onDoubleTap = { offset ->
-                                if (locked) return@detectTapGestures
-                                val w = viewportSize.width.coerceAtLeast(1)
+                                if (ui.locked) return@detectTapGestures
+                                val w = ui.viewportSize.width.coerceAtLeast(1)
                                 when {
                                     offset.x < w * 0.33f -> {
                                         val target = (player.currentPosition - 10_000L).coerceAtLeast(0L)
                                         player.seekTo(target)
-                                        gestureBadge = "快退 10 秒"
+                                        ui.gestureBadge = "快退 10 秒"
                                     }
                                     offset.x > w * 0.67f -> {
                                         val max = player.duration.takeIf { it > 0 } ?: Long.MAX_VALUE
                                         val target = (player.currentPosition + 10_000L).coerceAtMost(max)
                                         player.seekTo(target)
-                                        gestureBadge = "快进 10 秒"
+                                        ui.gestureBadge = "快进 10 秒"
                                     }
                                     else -> {
                                         if (player.isPlaying) player.pause() else player.play()
-                                        gestureBadge = if (player.isPlaying) "继续播放" else "已暂停"
+                                        ui.gestureBadge = if (player.isPlaying) "继续播放" else "已暂停"
                                     }
                                 }
                             },
                             onLongPress = {
-                                if (locked) return@detectTapGestures
+                                if (ui.locked) return@detectTapGestures
                                 ui.isLongPressBoost = true
                                 player.setPlaybackSpeed(2.0f)
                             },
                         )
                     }
-                    .pointerInput(locked, ui.duration) {
+                    .pointerInput(ui.locked, ui.duration) {
                         var mode = 0
                         var startPos = 0L
                         var startBrightness = 0.5f
@@ -508,7 +498,7 @@ private fun PlayerScreen(
 
                         detectDragGestures(
                             onDragStart = {
-                                if (locked) return@detectDragGestures
+                                if (ui.locked) return@detectDragGestures
                                 mode = 0
                                 startPos = player.currentPosition.coerceAtLeast(0L)
                                 val lp = activity?.window?.attributes
@@ -516,10 +506,10 @@ private fun PlayerScreen(
                                 startVol = audioManager.getStreamVolume(AudioManager.STREAM_MUSIC)
                             },
                             onDrag = { change, dragAmount ->
-                                if (locked) return@detectDragGestures
+                                if (ui.locked) return@detectDragGestures
                                 change.consume()
-                                val w = viewportSize.width.coerceAtLeast(1).toFloat()
-                                val h = viewportSize.height.coerceAtLeast(1).toFloat()
+                                val w = ui.viewportSize.width.coerceAtLeast(1).toFloat()
+                                val h = ui.viewportSize.height.coerceAtLeast(1).toFloat()
                                 if (mode == 0) {
                                     mode = if (abs(dragAmount.x) > abs(dragAmount.y)) 1
                                     else if (change.position.x < w * 0.5f) 2 else 3
@@ -530,7 +520,7 @@ private fun PlayerScreen(
                                         val deltaMs = ((dragAmount.x / w) * 90_000L).toLong()
                                         val base = if (ui.dragSeekPos > 0L) ui.dragSeekPos else startPos
                                         ui.dragSeekPos = (base + deltaMs).coerceIn(0L, ui.duration)
-                                        gestureBadge = "${Format.duration(ui.dragSeekPos)} / ${Format.duration(ui.duration)}"
+                                        ui.gestureBadge = "${Format.duration(ui.dragSeekPos)} / ${Format.duration(ui.duration)}"
                                     }
                                     2 -> {
                                         startBrightness = (startBrightness - dragAmount.y / h).coerceIn(0.05f, 1.0f)
@@ -539,7 +529,7 @@ private fun PlayerScreen(
                                             lp.screenBrightness = startBrightness
                                             win.attributes = lp
                                         }
-                                        gestureBadge = "亮度 ${(startBrightness * 100).toInt()}%"
+                                        ui.gestureBadge = "亮度 ${(startBrightness * 100).toInt()}%"
                                     }
                                     3 -> {
                                         val deltaSteps = ((-dragAmount.y / h) * maxVol * 1.5f)
@@ -548,7 +538,7 @@ private fun PlayerScreen(
                                             startVol = nextVol
                                             audioManager.setStreamVolume(AudioManager.STREAM_MUSIC, nextVol, 0)
                                         }
-                                        gestureBadge = "音量 ${(nextVol * 100) / maxVol}%"
+                                        ui.gestureBadge = "音量 ${(nextVol * 100) / maxVol}%"
                                     }
                                 }
                             },
@@ -570,16 +560,16 @@ private fun PlayerScreen(
             )
         }
 
-        if ((ui.isBuffering || retryingStream) && errorMsg == null) {
+        if ((ui.isBuffering || ui.retryingStream) && ui.errorMsg == null) {
             Column(
                 modifier = Modifier.align(Alignment.Center),
                 horizontalAlignment = Alignment.CenterHorizontally,
                 verticalArrangement = Arrangement.spacedBy(10.dp),
             ) {
                 CircularProgressIndicator(color = Color.White)
-                if (retryingStream) {
+                if (ui.retryingStream) {
                     Text(
-                        "正在等待 P2P 缓冲头部数据（第 $retryAttempt/4 次）…",
+                        "正在等待 P2P 缓冲头部数据（第 $ui.retryAttempt/4 次）…",
                         color = Color.White,
                         style = MaterialTheme.typography.labelMedium,
                     )
@@ -589,11 +579,11 @@ private fun PlayerScreen(
 
         PlayerGestureOverlay(
             isLongPressBoost = ui.isLongPressBoost,
-            gestureBadge = gestureBadge,
+            gestureBadge = ui.gestureBadge,
             contentModifier = Modifier.fillMaxSize().statusBarsPadding(),
         )
 
-        errorMsg?.let { err ->
+        ui.errorMsg?.let { err ->
             Surface(
                 color = Color.Black.copy(alpha = 0.88f),
                 shape = RoundedCornerShape(16.dp),
@@ -602,16 +592,16 @@ private fun PlayerScreen(
                 Column(modifier = Modifier.padding(18.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     Text("视频暂时无法加载", color = Color.White, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold)
                     Text("可能是磁力节点尚在缓冲头部数据，或该媒体封装格式不受支持。", color = Color.White.copy(alpha = 0.75f), style = MaterialTheme.typography.bodySmall)
-                    if (showDiag) {
+                    if (ui.showDiag) {
                         Text("URL: $streamUrl\nERR: $err", color = Color(0xFF94A3B8), style = MaterialTheme.typography.labelSmall, fontFamily = FontFamily.Monospace)
                     }
                     Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                        TextButton(onClick = { showDiag = !showDiag }) {
-                            Text(if (showDiag) "隐藏详情" else "诊断详情")
+                        TextButton(onClick = { ui.showDiag = !ui.showDiag }) {
+                            Text(if (ui.showDiag) "隐藏详情" else "诊断详情")
                         }
                         TextButton(onClick = {
-                            errorMsg = null
-                            retryAttempt = 0
+                            ui.errorMsg = null
+                            ui.retryAttempt = 0
                             player.prepare()
                             player.play()
                         }) { Text("重试播放") }
@@ -621,15 +611,15 @@ private fun PlayerScreen(
         }
 
         if (!isInPip) {
-            AnimatedVisibility(visible = showControls, enter = fadeIn(), exit = fadeOut()) {
-                if (locked) {
+            AnimatedVisibility(visible = ui.showControls, enter = fadeIn(), exit = fadeOut()) {
+                if (ui.locked) {
                     Box(modifier = Modifier.fillMaxSize().padding(24.dp)) {
                         Surface(
                             color = Color.Black.copy(alpha = 0.6f),
                             shape = CircleShape,
                             modifier = Modifier.align(Alignment.CenterStart),
                         ) {
-                            IconButton(onClick = { locked = false }) {
+                            IconButton(onClick = { ui.locked = false }) {
                                 Icon(Icons.Rounded.Lock, contentDescription = "解锁屏幕", tint = Color.White)
                             }
                         }
@@ -642,9 +632,9 @@ private fun PlayerScreen(
                         currentPos = if (ui.isDraggingSeek) ui.dragSeekPos else ui.currentPos,
                         duration = ui.duration,
                         playbackSpeed = ui.playbackSpeed,
-                        resizeLabel = ResizePreset.entries[resizeIndex].label,
+                        resizeLabel = ResizePreset.entries[ui.resizeIndex].label,
                         onBack = onBack,
-                        onLock = { locked = true },
+                        onLock = { ui.locked = true },
                         onTogglePlay = { if (player.isPlaying) player.pause() else player.play() },
                         onSeekBy = { delta ->
                             val max = ui.duration.takeIf { it > 0 } ?: Long.MAX_VALUE
@@ -658,9 +648,9 @@ private fun PlayerScreen(
                             player.seekTo(ui.dragSeekPos)
                             ui.isDraggingSeek = false
                         },
-                        onCycleResize = { resizeIndex = (resizeIndex + 1) % ResizePreset.entries.size },
-                        onOpenSpeed = { showSpeedDialog = true },
-                        onOpenTracks = { showTrackDialog = true },
+                        onCycleResize = { ui.resizeIndex = (ui.resizeIndex + 1) % ResizePreset.entries.size },
+                        onOpenSpeed = { ui.showSpeedDialog = true },
+                        onOpenTracks = { ui.showTrackDialog = true },
                         onToggleOrientation = onToggleOrientation,
                         onEnterPip = onEnterPip,
                     )
@@ -669,9 +659,9 @@ private fun PlayerScreen(
         }
     }
 
-    if (showSpeedDialog) {
+    if (ui.showSpeedDialog) {
         AlertDialog(
-            onDismissRequest = { showSpeedDialog = false },
+            onDismissRequest = { ui.showSpeedDialog = false },
             title = { Text("播放倍速") },
             text = {
                 Column {
@@ -682,7 +672,7 @@ private fun PlayerScreen(
                                 .clickable {
                                     ui.playbackSpeed = spd
                                     player.setPlaybackSpeed(spd)
-                                    showSpeedDialog = false
+                                    ui.showSpeedDialog = false
                                 }
                                 .padding(vertical = 10.dp, horizontal = 8.dp),
                             verticalAlignment = Alignment.CenterVertically,
@@ -697,29 +687,29 @@ private fun PlayerScreen(
                     }
                 }
             },
-            confirmButton = { TextButton(onClick = { showSpeedDialog = false }) { Text("关闭") } },
+            confirmButton = { TextButton(onClick = { ui.showSpeedDialog = false }) { Text("关闭") } },
         )
     }
 
-    if (showTrackDialog) {
+    if (ui.showTrackDialog) {
         TrackPickerDialog(
-            tracks = tracks,
+            tracks = ui.tracks,
             onSelectTrack = { group, index ->
                 player.trackSelectionParameters = player.trackSelectionParameters
                     .buildUpon()
                     .setTrackTypeDisabled(group.type, false)
                     .setOverrideForType(TrackSelectionOverride(group.mediaTrackGroup, index))
                     .build()
-                showTrackDialog = false
+                ui.showTrackDialog = false
             },
             onDisableSubtitles = {
                 player.trackSelectionParameters = player.trackSelectionParameters
                     .buildUpon()
                     .setTrackTypeDisabled(C.TRACK_TYPE_TEXT, true)
                     .build()
-                showTrackDialog = false
+                ui.showTrackDialog = false
             },
-            onDismiss = { showTrackDialog = false },
+            onDismiss = { ui.showTrackDialog = false },
         )
     }
 }
