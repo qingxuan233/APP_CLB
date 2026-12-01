@@ -1,0 +1,87 @@
+{
+  "schema_version": 1,
+  "repository": {
+    "revision": null,
+    "baseRevision": "232f519c8ee3a81660b751fc14753166530f0e91",
+    "sourceKind": "working-tree",
+    "root": ".",
+    "url": "git@github.com:qingxuan233/APP_CLB.git",
+    "language": "py",
+    "adapter": "pyright-parser@1.1.414/python-3.14",
+    "adapterRevision": 17,
+    "snapshotId": "33238d92c838374f243cb466731d529ce71051aa902c735402b9bc9273c2e197"
+  },
+  "grouping": {
+    "depth": 2,
+    "packageBoundaries": true,
+    "groups": []
+  },
+  "excluded": {
+    "roles": [
+      "generated",
+      "test"
+    ],
+    "files": 0
+  },
+  "modules": [
+    {
+      "id": "module-_analysis-scripts",
+      "label": "_analysis/scripts",
+      "path": "_analysis/scripts",
+      "files": 35,
+      "loc": 961,
+      "fanIn": 0,
+      "fanOut": 0,
+      "instability": null,
+      "entry": [
+        "_analysis/scripts/check_zip.py",
+        "_analysis/scripts/clean_refs.py",
+        "_analysis/scripts/extract_gradle.py"
+      ]
+    }
+  ],
+  "fileModules": {
+    "_analysis/scripts/check_zip.py": "module-_analysis-scripts",
+    "_analysis/scripts/clean_refs.py": "module-_analysis-scripts",
+    "_analysis/scripts/extract_gradle.py": "module-_analysis-scripts",
+    "_analysis/scripts/extract_jadx.py": "module-_analysis-scripts",
+    "_analysis/scripts/extract_sdk.py": "module-_analysis-scripts",
+    "_analysis/scripts/find_sdk_packages.py": "module-_analysis-scripts",
+    "_analysis/scripts/inspect_sdk_zips.py": "module-_analysis-scripts",
+    "_analysis/scripts/prepare_app_assets.py": "module-_analysis-scripts",
+    "_analysis/scripts/probe_arsc.py": "module-_analysis-scripts",
+    "_analysis/scripts/probe_code.py": "module-_analysis-scripts",
+    "_analysis/scripts/probe_const.py": "module-_analysis-scripts",
+    "_analysis/scripts/probe_dad.py": "module-_analysis-scripts",
+    "_analysis/scripts/probe_dex.py": "module-_analysis-scripts",
+    "_analysis/scripts/probe_insns.py": "module-_analysis-scripts",
+    "_analysis/scripts/probe_native.py": "module-_analysis-scripts",
+    "_analysis/scripts/probe_signature.py": "module-_analysis-scripts",
+    "_analysis/scripts/probe_xmlids.py": "module-_analysis-scripts",
+    "_analysis/scripts/stage10_resstrings.py": "module-_analysis-scripts",
+    "_analysis/scripts/stage11_refs.py": "module-_analysis-scripts",
+    "_analysis/scripts/stage11b_refs.py": "module-_analysis-scripts",
+    "_analysis/scripts/stage1_zip.py": "module-_analysis-scripts",
+    "_analysis/scripts/stage2_manifest.py": "module-_analysis-scripts",
+    "_analysis/scripts/stage3_dex.py": "module-_analysis-scripts",
+    "_analysis/scripts/stage4_axml.py": "module-_analysis-scripts",
+    "_analysis/scripts/stage5_classes.py": "module-_analysis-scripts",
+    "_analysis/scripts/stage6_outline.py": "module-_analysis-scripts",
+    "_analysis/scripts/stage7_tree.py": "module-_analysis-scripts",
+    "_analysis/scripts/stage8_resxml.py": "module-_analysis-scripts",
+    "_analysis/scripts/stage9_strings.py": "module-_analysis-scripts",
+    "_analysis/scripts/verify_new_apk.py": "module-_analysis-scripts",
+    "_analysis/scripts/verify_rebuilt.py": "module-_analysis-scripts",
+    "_analysis/scripts/verify_release_apk.py": "module-_analysis-scripts",
+    "_analysis/scripts/verify_release_contents.py": "module-_analysis-scripts",
+    "_analysis/scripts/verify_v21_apk.py": "module-_analysis-scripts",
+    "_analysis/scripts/verify_v22_apk.py": "module-_analysis-scripts"
+  },
+  "edges": [],
+  "unresolved": {
+    "external": 143,
+    "outside": 0,
+    "unknown": 0,
+    "opaque": 0
+  }
+}

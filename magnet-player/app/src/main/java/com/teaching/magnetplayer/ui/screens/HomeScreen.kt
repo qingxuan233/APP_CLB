@@ -26,6 +26,7 @@ import androidx.compose.material.icons.rounded.Clear
 import androidx.compose.material.icons.rounded.ContentPaste
 import androidx.compose.material.icons.rounded.FolderOpen
 import androidx.compose.material.icons.rounded.PlayArrow
+import androidx.compose.material.icons.rounded.Search
 import androidx.compose.material.icons.rounded.PlayCircleOutline
 import androidx.compose.material.icons.rounded.Speed
 import androidx.compose.material3.AssistChip
@@ -86,6 +87,7 @@ fun HomeScreen(
     val tasks by vm.tasks.collectAsStateWithLifecycle()
     val history by vm.history.collectAsStateWithLifecycle()
     val busy by vm.busy.collectAsStateWithLifecycle()
+    val resolveProgress by vm.resolveProgress.collectAsStateWithLifecycle()
     val clipboardCandidate by vm.clipboardCandidate.collectAsStateWithLifecycle()
     val clipboard = LocalClipboardManager.current
 
@@ -144,7 +146,34 @@ fun HomeScreen(
             }
         }
 
-        // 2. 主输入卡片（面向一般用户的简洁操作流）
+        // 解析进度（磁力元数据获取阶段）
+        item {
+            AnimatedVisibility(visible = resolveProgress != null) {
+                Card(
+                    colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.tertiaryContainer),
+                    shape = RoundedCornerShape(14.dp),
+                ) {
+                    Row(
+                        modifier = Modifier.fillMaxWidth().padding(14.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(12.dp),
+                    ) {
+                        androidx.compose.material3.CircularProgressIndicator(
+                            modifier = Modifier.size(20.dp),
+                            color = MaterialTheme.colorScheme.onTertiaryContainer,
+                            strokeWidth = 2.dp,
+                        )
+                        Text(
+                            resolveProgress ?: "",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onTertiaryContainer,
+                        )
+                    }
+                }
+            }
+        }
+
+        // 主输入卡片（面向一般用户的简洁操作流）
         item {
             ElevatedCard(shape = RoundedCornerShape(20.dp)) {
                 Column(modifier = Modifier.fillMaxWidth().padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -173,12 +202,12 @@ fun HomeScreen(
                     Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         Button(
                             enabled = !busy && linkInput.isNotBlank(),
-                            onClick = { vm.createLinkTask(linkInput, autoPlay = true) },
+                            onClick = { vm.createLinkTask(linkInput) },
                             modifier = Modifier.weight(1f),
                         ) {
-                            Icon(Icons.Rounded.PlayArrow, contentDescription = null, modifier = Modifier.size(18.dp))
+                            Icon(Icons.Rounded.Search, contentDescription = null, modifier = Modifier.size(18.dp))
                             Spacer(modifier = Modifier.width(4.dp))
-                            Text("边下边播")
+                            Text("解析磁力")
                         }
                         FilledTonalButton(
                             enabled = !busy && linkInput.isNotBlank(),

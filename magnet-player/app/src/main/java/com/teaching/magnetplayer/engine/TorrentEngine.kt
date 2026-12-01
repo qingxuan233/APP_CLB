@@ -39,6 +39,7 @@ data class TorrentFileEntry(
     val downloaded: Long = 0L,
     val state: TaskState = TaskState.IDLE,
     val isSelected: Boolean = true,
+    /** 种子内的相对子路径（多文件种子可能位于子目录）。 */
     val subPath: String = "",
     val playUrl: String? = null,
 )
@@ -49,6 +50,13 @@ data class TorrentMeta(
     val multiFile: Boolean,
     val baseFolder: String?,
     val files: List<TorrentFileEntry>,
+)
+
+/** 磁力/种子元数据解析结果（用于“先选文件再下载/播放”的预览流程）。 */
+data class TorrentResolveResult(
+    val meta: TorrentMeta,
+    val torrentPath: String,
+    val displayName: String,
 )
 
 data class TaskSnapshot(
@@ -101,13 +109,23 @@ interface TorrentEngine {
     fun isAvailable(): Boolean
     suspend fun init(): Boolean
 
+    /** 解析本地 .torrent 文件（SAF 导入场景）。 */
     suspend fun resolveTorrent(torrentPath: String): TorrentMeta?
+
+    /**
+     * 解析磁力链接的种子元数据（先下载 .torrent 再解析），
+     * 返回失败时给出可读原因，便于 UI 提示。
+     */
+    suspend fun resolveMagnet(magnet: String, metaDir: String, progress: ((String) -> Unit)? = null): Result<TorrentResolveResult>
+
     suspend fun addTorrent(torrentPath: String, saveDir: String, fileIndexes: IntArray?): Long
     suspend fun addMagnet(magnet: String, saveDir: String, fileName: String?): Long
     suspend fun addThunder(thunderUrl: String, saveDir: String, fileName: String?): Long
 
     fun snapshot(taskId: Long): TaskSnapshot
     fun subFiles(taskId: Long): List<TorrentFileEntry>
+
+    /** 取文件级本地流地址（边下边播）。filePath 必须是种子内文件的完整落盘路径。 */
     fun localUrl(filePath: String): String?
 
     /** 边下边播优先级：将当前正在播放的文件索引设为高优并触发 DCDN 加速。 */

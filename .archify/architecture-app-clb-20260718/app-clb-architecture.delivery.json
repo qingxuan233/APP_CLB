@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "d5a10c06-5969-4989-a4ca-7c12f6a72691",
+  "status": "current",
+  "command": "deliver",
+  "type": "architecture",
+  "input": "D:\\CODE\\磁力播\\.archify\\architecture-app-clb-20260718\\candidate.json",
+  "output": "D:\\CODE\\磁力播\\.archify\\architecture-app-clb-20260718\\app-clb-architecture.html",
+  "specification": {
+    "sha256": "c6e5b317212329c40210bc7b6b599925298b1bf19ca49d55e7de67bec0e6171f",
+    "bytes": 5783
+  },
+  "artifact": {
+    "sha256": "c368adc110332c471b6f18b5b52551cae8cdf92674df5f18b73da5e202390931",
+    "bytes": 949545
+  }
+}

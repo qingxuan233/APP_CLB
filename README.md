@@ -119,6 +119,20 @@ artifacts/release/           # 发布 APK
 
 ---
 
-## 8. 免责声明
+## 8. 工程规范与架构资产
+
+本项目按 [Agent-Harness v1.3](https://github.com/qingxuan233/Agent-Harness) 规范体系的裁剪版治理。
+
+| 资产 | 位置 |
+|---|---|
+| Agent 工作协议（权威顺序/边界/不变量） | [AGENTS.md](AGENTS.md) |
+| 文档索引与命名规范 | [docs/README.md](docs/README.md) |
+| 架构决策记录 | [docs/adr/0001-engine-abstraction.md](docs/adr/0001-engine-abstraction.md) |
+| 踩坑沉淀（磁力两段式 / HyperOS 4） | [docs/PIT-001-magnet-and-hyperos.md](docs/PIT-001-magnet-and-hyperos.md) |
+| 项目体系架构图（HTML） | [.archify/architecture-app-clb-20260718/app-clb-architecture.html](.archify/architecture-app-clb-20260718/app-clb-architecture.html) |
+| 代码分析工作台（HTML） | [.archify/code-analysis-app-clb-20261201-1755/analysis/repo.analysis.html](.archify/code-analysis-app-clb-20261201-1755/analysis/repo.analysis.html) |
+| 文档链接检查 | `python scripts/check-docs.py` |
+
+## 9. 免责声明
 
 本项目仅用于**教学演示与科研实验**，不用于任何商业分发。请遵守所在地区法律法规与软件许可协议，勿用于侵犯版权或未经授权的内容传播。

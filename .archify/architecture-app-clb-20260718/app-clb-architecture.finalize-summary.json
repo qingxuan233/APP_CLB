@@ -1,0 +1,249 @@
+{
+  "schemaVersion": 1,
+  "ok": true,
+  "command": "finalize",
+  "status": "pass",
+  "type": "architecture",
+  "quality": "showcase",
+  "specification": {
+    "path": "D:\\CODE\\磁力播\\.archify\\architecture-app-clb-20260718\\candidate.json",
+    "sha256": "c6e5b317212329c40210bc7b6b599925298b1bf19ca49d55e7de67bec0e6171f",
+    "bytes": 5783
+  },
+  "artifact": {
+    "path": "D:\\CODE\\磁力播\\.archify\\architecture-app-clb-20260718\\app-clb-architecture.html",
+    "sha256": "c368adc110332c471b6f18b5b52551cae8cdf92674df5f18b73da5e202390931",
+    "bytes": 949545
+  },
+  "gates": {
+    "validate": "pass",
+    "deliver": "pass",
+    "check": "pass",
+    "browser-check": "pass"
+  },
+  "diagnostics": [],
+  "diagnosticSummary": {
+    "total": 0,
+    "shown": 0,
+    "truncated": false
+  },
+  "evidence": {
+    "receipt": "D:\\CODE\\磁力播\\.archify\\architecture-app-clb-20260718\\app-clb-architecture.finalize.json",
+    "summaryReceipt": "D:\\CODE\\磁力播\\.archify\\architecture-app-clb-20260718\\app-clb-architecture.finalize-summary.json",
+    "browserCheckReceipt": "D:\\CODE\\磁力播\\.archify\\architecture-app-clb-20260718\\app-clb-architecture.browser-check.json"
+  },
+  "update": {
+    "status": "update_available",
+    "installedVersion": "3.3.0",
+    "availableVersion": "3.3.2",
+    "releaseNotes": "https://github.com/tt-a1i/archify/releases/tag/v3.3.2",
+    "severity": "normal",
+    "summary": "Includes archify-pr in default installs, adds offline in-page update notices with Agent prompts, speeds slow update checks, and polishes PR diagrams.",
+    "checkedAt": "2026-11-27T02:25:21.418Z",
+    "source": "cache",
+    "noticeRequired": true,
+    "noticeText": "Archify update: 3.3.0 → 3.3.2. A previous check at 2026-11-27T02:25:21.418Z found a newer release. Release notes: https://github.com/tt-a1i/archify/releases/tag/v3.3.2. Would you like me to update Archify?",
+    "eventKey": "archify@sha256:932d915f83fdbf44796cc6b20b085455a763491306e1b8dee92047e11dddc0ea"
+  },
+  "visualReview": "not-requested",
+  "durationMs": 4177,
+  "browserCheck": {
+    "requested": true,
+    "ran": true
+  },
+  "visualReviewRecommendation": {
+    "action": "inspect-route-readability",
+    "signals": {
+      "resolvedCrossovers": 4,
+      "routesOverSuggestedBends": 4,
+      "routesOverSuggestedStretch": 1
+    },
+    "reason": "Automated gates passed, but crossings or detours still need perceptual review before claiming visual quality.",
+    "affectedRoutes": {
+      "crossings": [
+        {
+          "left": {
+            "id": "ctl-svc",
+            "from": "controller",
+            "to": "svc",
+            "label": "跟踪",
+            "collectionIndex": 6,
+            "artifactIndex": 7
+          },
+          "right": {
+            "id": "xunlei-sdk",
+            "from": "xunlei",
+            "to": "sdk",
+            "label": "JNI",
+            "collectionIndex": 11,
+            "artifactIndex": 12
+          },
+          "point": [
+            484,
+            580
+          ]
+        },
+        {
+          "left": {
+            "id": "ctl-svc",
+            "from": "controller",
+            "to": "svc",
+            "label": "跟踪",
+            "collectionIndex": 6,
+            "artifactIndex": 7
+          },
+          "right": {
+            "id": "xunlei-sec",
+            "from": "xunlei",
+            "to": "sec",
+            "label": "伪装",
+            "collectionIndex": 12,
+            "artifactIndex": 13
+          },
+          "point": [
+            714,
+            320
+          ]
+        },
+        {
+          "left": {
+            "id": "eng-mock",
+            "from": "engine",
+            "to": "mock",
+            "label": "兜底",
+            "collectionIndex": 8,
+            "artifactIndex": 9
+          },
+          "right": {
+            "id": "xunlei-sec",
+            "from": "xunlei",
+            "to": "sec",
+            "label": "伪装",
+            "collectionIndex": 12,
+            "artifactIndex": 13
+          },
+          "point": [
+            482,
+            318
+          ]
+        },
+        {
+          "left": {
+            "id": "xunlei-sdk",
+            "from": "xunlei",
+            "to": "sdk",
+            "label": "JNI",
+            "collectionIndex": 11,
+            "artifactIndex": 12
+          },
+          "right": {
+            "id": "player-stream",
+            "from": "player",
+            "to": "stream",
+            "label": "拉流",
+            "collectionIndex": 14,
+            "artifactIndex": 15
+          },
+          "point": [
+            484,
+            504
+          ]
+        }
+      ],
+      "detours": [
+        {
+          "relationship": {
+            "id": "ctl-repo",
+            "from": "controller",
+            "to": "repo",
+            "label": "落库",
+            "collectionIndex": 5,
+            "artifactIndex": 6
+          },
+          "bends": 3,
+          "stretch": 1.117
+        },
+        {
+          "relationship": {
+            "id": "vm-ds",
+            "from": "vm",
+            "to": "ds",
+            "label": "设置",
+            "collectionIndex": 10,
+            "artifactIndex": 11
+          },
+          "bends": 4,
+          "stretch": 1.613,
+          "directCorridorBlockers": [
+            {
+              "id": "engine",
+              "label": "TorrentEngine",
+              "box": [
+                270,
+                160,
+                190,
+                60
+              ]
+            },
+            {
+              "id": "xunlei",
+              "label": "XunleiEngine",
+              "box": [
+                270,
+                290,
+                190,
+                60
+              ]
+            }
+          ]
+        },
+        {
+          "relationship": {
+            "id": "xunlei-sec",
+            "from": "xunlei",
+            "to": "sec",
+            "label": "伪装",
+            "collectionIndex": 12,
+            "artifactIndex": 13
+          },
+          "bends": 4,
+          "stretch": 1.244,
+          "directCorridorBlockers": [
+            {
+              "id": "mock",
+              "label": "MockEngine",
+              "box": [
+                500,
+                290,
+                190,
+                60
+              ]
+            }
+          ]
+        },
+        {
+          "relationship": {
+            "id": "player-stream",
+            "from": "player",
+            "to": "stream",
+            "label": "拉流",
+            "collectionIndex": 14,
+            "artifactIndex": 15
+          },
+          "bends": 3,
+          "stretch": 1.074
+        }
+      ],
+      "truncated": false
+    },
+    "hints": [
+      "controller → svc crosses xunlei → sdk: move the node of whichever is a branch, return, or second entrance to the other side of the main path, so that relationship runs through an empty corridor.",
+      "controller → svc crosses xunlei → sec: move the node of whichever is a branch, return, or second entrance to the other side of the main path, so that relationship runs through an empty corridor.",
+      "engine → mock crosses xunlei → sec: move the node of whichever is a branch, return, or second entrance to the other side of the main path, so that relationship runs through an empty corridor.",
+      "xunlei → sdk crosses player → stream: move the node of whichever is a branch, return, or second entrance to the other side of the main path, so that relationship runs through an empty corridor.",
+      "controller → repo needs 3 bends: move node controller or repo so they share a row or column with matching centers, or sit diagonally with a clear corner.",
+      "player → stream needs 3 bends: move node player or stream so they share a row or column with matching centers, or sit diagonally with a clear corner."
+    ],
+    "repair": "Trace these relationships at the desktop viewport. For Architecture, use references/architecture-layout-repair.md: reflow a blocked main path or tangled connected scene, and repair an isolated defect locally only when the surrounding composition is accepted. Preserve all semantic content and user-fixed geometry. Rerun finalize once after the edit."
+  }
+}

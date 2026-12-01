@@ -23,6 +23,8 @@ import androidx.compose.material.icons.rounded.BugReport
 import androidx.compose.material.icons.rounded.CheckCircle
 import androidx.compose.material.icons.rounded.ContentCopy
 import androidx.compose.material.icons.rounded.Description
+import androidx.compose.material.icons.rounded.FolderZip
+import androidx.compose.material.icons.rounded.Image
 import androidx.compose.material.icons.rounded.Download
 import androidx.compose.material.icons.rounded.ErrorOutline
 import androidx.compose.material.icons.rounded.HourglassTop
@@ -177,7 +179,10 @@ fun fileCategoryIcon(fileName: String): ImageVector = when (MagnetParser.mediaCa
     MediaCategory.VIDEO -> Icons.Rounded.Movie
     MediaCategory.AUDIO -> Icons.Rounded.AudioFile
     MediaCategory.SUBTITLE -> Icons.Rounded.Subtitles
-    MediaCategory.OTHER -> Icons.Rounded.Description
+    MediaCategory.IMAGE -> Icons.Rounded.Image
+    MediaCategory.ARCHIVE -> Icons.Rounded.FolderZip
+    MediaCategory.DOCUMENT -> Icons.Rounded.Description
+    else -> Icons.Rounded.Description
 }
 
 @OptIn(ExperimentalMaterial3Api::class)

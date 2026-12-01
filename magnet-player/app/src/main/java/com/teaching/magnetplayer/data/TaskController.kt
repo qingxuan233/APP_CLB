@@ -12,11 +12,10 @@ import com.teaching.magnetplayer.engine.TaskState
 import com.teaching.magnetplayer.engine.TorrentEngine
 import com.teaching.magnetplayer.engine.TorrentMeta
 import com.teaching.magnetplayer.service.DownloadService
-import com.teaching.magnetplayer.util.MagnetParser
+import com.teaching.magnetplayer.util.TorrentParser
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
-import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -25,12 +24,12 @@ import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.io.File
-import java.util.concurrent.ConcurrentHashMap
 
 data class TorrentPreview(
     val tempFile: File,
     val displayName: String,
     val meta: TorrentMeta,
+    val infoHash: String? = null,
 )
 
 data class PlaybackTarget(
@@ -62,7 +61,6 @@ class TaskController(
     private val settingsRepo: SettingsRepository,
 ) {
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
-    private val promotingTaskIds = ConcurrentHashMap.newKeySet<Long>()
 
     private val _bandwidthSamples = MutableStateFlow<List<BandwidthSample>>(emptyList())
     val bandwidthSamples: StateFlow<List<BandwidthSample>> = _bandwidthSamples.asStateFlow()
@@ -88,7 +86,7 @@ class TaskController(
     fun downloadDir(): File =
         (context.getExternalFilesDir("downloads") ?: File(context.filesDir, "downloads")).apply { mkdirs() }
 
-    private fun torrentMetaDir(): File =
+    fun torrentMetaDir(): File =
         File(context.externalCacheDir ?: context.cacheDir, "torrents").apply { mkdirs() }
 
     private fun sanitizeFolder(raw: String): String =
@@ -103,26 +101,44 @@ class TaskController(
         return !caps.hasCapability(NetworkCapabilities.NET_CAPABILITY_NOT_METERED)
     }
 
-    /** 先行解析 .torrent，供用户勾选子文件后再创建任务。 */
+    // ==================== 预览（先识别，再选择） ====================
+
+    /** SAF 导入 .torrent：先解析出文件列表供勾选。 */
     suspend fun previewTorrent(uri: Uri): Result<TorrentPreview> = withContext(Dispatchers.IO) {
         try {
             val target = File(torrentMetaDir(), "import_${System.currentTimeMillis()}.torrent")
             context.contentResolver.openInputStream(uri)?.use { input ->
                 target.outputStream().use { output -> input.copyTo(output) }
             } ?: return@withContext Result.failure(IllegalStateException("无法读取所选种子文件"))
+
             val eng = engine()
             if (!eng.init()) {
-                return@withContext Result.failure(
-                    IllegalStateException(eng.telemetry.value.lastInitError ?: "下载内核初始化失败")
-                )
+                return@withContext Result.failure(IllegalStateException(eng.telemetry.value.lastInitError ?: "下载内核初始化失败"))
             }
-            val meta = eng.resolveTorrent(target.absolutePath)
-                ?: return@withContext Result.failure(IllegalStateException("种子解析失败（文件损坏或格式无效）"))
+            val local = TorrentParser.parseTorrentBytes(target.readBytes())
+            val meta = eng.resolveTorrent(target.absolutePath) ?: local?.let { info ->
+                TorrentMeta(
+                    infoHash = info.infoHashHex,
+                    name = info.name,
+                    multiFile = info.multiFile,
+                    baseFolder = if (info.multiFile) info.name else null,
+                    files = info.files.map { f ->
+                        com.teaching.magnetplayer.engine.TorrentFileEntry(
+                            index = f.index,
+                            name = f.name,
+                            size = f.size,
+                            subPath = f.path.substringBeforeLast('/', ""),
+                        )
+                    },
+                )
+            } ?: return@withContext Result.failure(IllegalStateException("种子解析失败（文件损坏或格式无效）"))
+
             Result.success(
                 TorrentPreview(
                     tempFile = target,
                     displayName = meta.name ?: meta.baseFolder ?: target.nameWithoutExtension,
                     meta = meta,
+                    infoHash = meta.infoHash ?: local?.infoHashHex,
                 )
             )
         } catch (t: Throwable) {
@@ -130,14 +146,58 @@ class TaskController(
         }
     }
 
+    /**
+     * 磁力链接：先让内核把 .torrent 元数据下载并解析出来（不下载视频本体），
+     * 返回可用文件列表，由用户选择后再创建真正下载任务。这是“先识别种子、再选视频播放”的关键一步。
+     */
+    suspend fun previewMagnet(
+        magnet: String,
+        progress: ((String) -> Unit)? = null,
+    ): Result<TorrentPreview> = withContext(Dispatchers.IO) {
+        try {
+            val link = TorrentParser.extractLink(magnet) ?: magnet.trim()
+            if (!TorrentParser.isMagnet(link)) {
+                return@withContext Result.failure(IllegalArgumentException("不是合法的磁力链接，请检查 magnet:?xt=urn:btih:..."))
+            }
+            val parsed = TorrentParser.parseMagnet(link)
+                ?: return@withContext Result.failure(IllegalArgumentException("磁力链接格式无法识别"))
+            if (parsed.infoHash == null) {
+                return@withContext Result.failure(
+                    IllegalArgumentException("磁力链接缺少有效的 infoHash（需 40 位 Hex 或 32 位 Base32）")
+                )
+            }
+
+            val eng = engine()
+            if (!eng.init()) {
+                return@withContext Result.failure(IllegalStateException(eng.telemetry.value.lastInitError ?: "下载内核初始化失败"))
+            }
+
+            val resolved = eng.resolveMagnet(link, torrentMetaDir().absolutePath, progress)
+            resolved.fold(
+                onSuccess = { r ->
+                    Result.success(
+                        TorrentPreview(
+                            tempFile = File(r.torrentPath),
+                            displayName = r.displayName,
+                            meta = r.meta,
+                            infoHash = r.meta.infoHash ?: parsed.infoHash,
+                        )
+                    )
+                },
+                onFailure = { e -> Result.failure(e) },
+            )
+        } catch (t: Throwable) {
+            Result.failure(t)
+        }
+    }
+
+    /** 用户勾选文件后真正创建下载任务。 */
     suspend fun createTorrentTask(preview: TorrentPreview, selectedIndexes: IntArray): Result<TaskEntity> =
         withContext(Dispatchers.IO) {
             try {
                 val eng = engine()
                 if (!eng.init()) {
-                    return@withContext Result.failure(
-                        IllegalStateException(eng.telemetry.value.lastInitError ?: "下载内核初始化失败")
-                    )
+                    return@withContext Result.failure(IllegalStateException(eng.telemetry.value.lastInitError ?: "下载内核初始化失败"))
                 }
                 val folderName = sanitizeFolder(
                     preview.meta.baseFolder?.takeIf { preview.meta.multiFile && it.isNotBlank() }
@@ -152,23 +212,32 @@ class TaskController(
                 }
                 val engineTaskId = eng.addTorrent(preview.tempFile.absolutePath, taskSaveDir.absolutePath + "/", indexes)
                 if (engineTaskId <= 0) {
-                    return@withContext Result.failure(IllegalStateException("创建种子任务失败（taskId=$engineTaskId）"))
+                    return@withContext Result.failure(IllegalStateException("创建下载任务失败（taskId=$engineTaskId）"))
                 }
+
                 val selectedSet = indexes.toSet()
                 val selectedFiles = preview.meta.files.map { it.copy(isSelected = it.index in selectedSet) }
                 val totalSelectedSize = selectedFiles.filter { it.isSelected }.sumOf { it.size }
-                val primaryFile = selectedFiles.firstOrNull { it.isSelected && MagnetParser.isPlayableMedia(it.name) }
-                    ?: selectedFiles.firstOrNull { it.isSelected }
+                val primaryName = TorrentParser.pickPrimaryPlayable(
+                    selectedFiles.map { f ->
+                        com.teaching.magnetplayer.util.ParsedTorrentFile(
+                            index = f.index,
+                            path = f.subPath.ifBlank { f.name },
+                            name = f.name,
+                            size = f.size,
+                        )
+                    }
+                )?.name ?: selectedFiles.firstOrNull { it.isSelected }?.name ?: ""
 
                 val entity = TaskEntity(
                     engineTaskId = engineTaskId,
                     engine = eng.id,
-                    source = preview.tempFile.absolutePath,
+                    source = preview.infoHash?.let { "magnet:?xt=urn:btih:$it" } ?: preview.tempFile.absolutePath,
                     torrentPath = preview.tempFile.absolutePath,
                     stage = "BT",
-                    infoHash = preview.meta.infoHash.orEmpty(),
+                    infoHash = preview.infoHash.orEmpty(),
                     name = preview.displayName,
-                    fileName = primaryFile?.name.orEmpty(),
+                    fileName = primaryName,
                     saveDir = taskSaveDir.absolutePath,
                     state = TaskState.RUNNING.name,
                     downloaded = 0L,
@@ -185,11 +254,17 @@ class TaskController(
             }
         }
 
+    /** 迅雷专用链接：直接创建下载任务（无需二次解析）。 */
     suspend fun createLinkTask(rawLink: String): Result<TaskEntity> = withContext(Dispatchers.IO) {
         try {
-            val link = MagnetParser.extractLink(rawLink) ?: rawLink.trim()
-            if (!MagnetParser.isSupportedLink(link)) {
-                return@withContext Result.failure(IllegalArgumentException("请输入合法的 magnet:? 或 thunder:// 链接"))
+            val link = TorrentParser.extractLink(rawLink) ?: rawLink.trim()
+            if (TorrentParser.isMagnet(link)) {
+                return@withContext Result.failure(
+                    IllegalArgumentException("磁力链接请先解析元数据并选择文件")
+                )
+            }
+            if (!TorrentParser.isThunder(link)) {
+                return@withContext Result.failure(IllegalArgumentException("请输入合法的 thunder:// 链接，或使用磁力解析"))
             }
             val existing = repo.findTaskBySource(link)
             if (existing != null) {
@@ -198,28 +273,13 @@ class TaskController(
 
             val eng = engine()
             if (!eng.init()) {
-                return@withContext Result.failure(
-                    IllegalStateException(eng.telemetry.value.lastInitError ?: "下载内核初始化失败")
-                )
+                return@withContext Result.failure(IllegalStateException(eng.telemetry.value.lastInitError ?: "下载内核初始化失败"))
             }
-            val isThunder = MagnetParser.isThunder(link)
-            val isRealMagnet = !isThunder && eng.id != "mock"
-            val hash = MagnetParser.infoHash(link).orEmpty()
-            val displayName = if (isThunder) {
-                MagnetParser.decodeThunderUrl(link)?.substringAfterLast('/')?.takeIf { it.isNotBlank() } ?: "迅雷任务"
-            } else {
-                MagnetParser.displayName(link) ?: hash.take(16).takeIf { it.isNotBlank() }?.let { "磁力_$it" } ?: "磁力任务"
-            }
-
-            val metaDir = torrentMetaDir()
+            val decoded = TorrentParser.decodeThunderUrl(link)
+            val displayName = decoded?.substringAfterLast('/')?.takeIf { it.isNotBlank() } ?: "迅雷任务"
             val taskSaveDir = File(downloadDir(), sanitizeFolder(displayName)).apply { mkdirs() }
-            val metaFileName = if (hash.isNotBlank()) "$hash.torrent" else "magnet_${System.currentTimeMillis()}.torrent"
 
-            val engineTaskId = when {
-                isThunder -> eng.addThunder(link, taskSaveDir.absolutePath + "/", displayName)
-                isRealMagnet -> eng.addMagnet(link, metaDir.absolutePath + "/", metaFileName)
-                else -> eng.addMagnet(link, taskSaveDir.absolutePath + "/", displayName)
-            }
+            val engineTaskId = eng.addThunder(link, taskSaveDir.absolutePath + "/", displayName)
             if (engineTaskId <= 0) {
                 return@withContext Result.failure(IllegalStateException("创建任务失败（${eng.displayName}）"))
             }
@@ -228,26 +288,19 @@ class TaskController(
                 engineTaskId = engineTaskId,
                 engine = eng.id,
                 source = link,
-                torrentPath = if (isRealMagnet) File(metaDir, metaFileName).absolutePath else "",
-                stage = if (isRealMagnet) "MAGNET_META" else "BT",
-                infoHash = hash,
+                torrentPath = "",
+                stage = "BT",
+                infoHash = "",
                 name = displayName,
-                fileName = "",
+                fileName = displayName,
                 saveDir = taskSaveDir.absolutePath,
-                state = if (isRealMagnet) TaskState.RESOLVING.name else TaskState.RUNNING.name,
+                state = TaskState.RUNNING.name,
                 downloaded = 0L,
                 total = 0L,
                 speed = 0L,
                 createdAt = System.currentTimeMillis(),
             )
             val id = repo.insertTask(entity)
-
-            if (isRealMagnet) {
-                launchMagnetPromotion(id)
-            } else {
-                val sub = eng.subFiles(engineTaskId)
-                if (sub.isNotEmpty()) repo.upsertFiles(id, sub)
-            }
             startService()
             Result.success(entity.copy(id = id))
         } catch (t: Throwable) {
@@ -255,85 +308,8 @@ class TaskController(
         }
     }
 
-    private fun launchMagnetPromotion(taskId: Long) {
-        if (!promotingTaskIds.add(taskId)) return
-        scope.launch {
-            try {
-                for (attempt in 0 until 120) {
-                    val task = repo.findTask(taskId) ?: break
-                    if (task.stage != "MAGNET_META") break
-                    if (tryPromoteMagnetTask(task)) break
-                    delay(500L)
-                }
-            } finally {
-                promotingTaskIds.remove(taskId)
-            }
-        }
-    }
+    // ==================== 进度跟踪 ====================
 
-    /**
-     * 迅雷磁力两段式核心逻辑（复刻原版 g/n.smali & f/f.smali）：
-     * 1. 等待 addMagentTask 将 .torrent 下载至缓存目录（mTaskStatus == TASK_SUCCESS）；
-     * 2. 用 getTorrentInfo 解析 .torrent 得到真实子文件列表；
-     * 3. 创建子目录并调用 addTorrentTask 启动 BT 下载任务，接管 taskId。
-     */
-    private suspend fun tryPromoteMagnetTask(task: TaskEntity): Boolean {
-        val eng = engineById(task.engine)
-        val snap = eng.snapshot(task.engineTaskId)
-        if (snap.state == TaskState.FAILED || snap.errorCode != 0) {
-            repo.updateState(task.id, TaskState.FAILED.name, snap.errorCode)
-            return true
-        }
-        val candidateBySnap = snap.fileName.takeIf { it.isNotBlank() }?.let { File(torrentMetaDir(), it) }
-        val candidateByConfigured = task.torrentPath.takeIf { it.isNotBlank() }?.let { File(it) }
-        val torrentFile = listOfNotNull(candidateBySnap, candidateByConfigured)
-            .firstOrNull { it.exists() && it.length() > 0L }
-
-        if (snap.state != TaskState.SUCCESS && torrentFile == null) {
-            return false
-        }
-        val validTorrent = torrentFile ?: return false
-        val meta = eng.resolveTorrent(validTorrent.absolutePath) ?: return false
-
-        eng.pause(task.engineTaskId)
-
-        val folderName = sanitizeFolder(
-            meta.baseFolder?.takeIf { meta.multiFile && it.isNotBlank() }
-                ?: meta.files.firstOrNull()?.name?.substringBeforeLast('.')
-                ?: task.name
-        )
-        val taskSaveDir = File(downloadDir(), folderName).apply { mkdirs() }
-        val mediaIndexes = meta.files.filter { MagnetParser.isPlayableMedia(it.name) }.map { it.index }.toIntArray()
-        val selectedIndexes = if (mediaIndexes.isNotEmpty()) mediaIndexes else meta.files.map { it.index }.toIntArray()
-        val selectedSet = selectedIndexes.toSet()
-        val selectedFiles = meta.files.map { it.copy(isSelected = it.index in selectedSet) }
-
-        val btTaskId = eng.addTorrent(validTorrent.absolutePath, taskSaveDir.absolutePath + "/", selectedIndexes)
-        if (btTaskId <= 0L) {
-            repo.updateState(task.id, TaskState.FAILED.name, -2)
-            return true
-        }
-
-        val primary = selectedFiles.firstOrNull { it.isSelected && MagnetParser.isPlayableMedia(it.name) }
-            ?: selectedFiles.firstOrNull { it.isSelected }
-        val totalSize = selectedFiles.filter { it.isSelected }.sumOf { it.size }
-
-        repo.promoteMagnetTask(
-            id = task.id,
-            engineTaskId = btTaskId,
-            torrentPath = validTorrent.absolutePath,
-            infoHash = meta.infoHash ?: task.infoHash,
-            name = folderName,
-            fileName = primary?.name.orEmpty(),
-            saveDir = taskSaveDir.absolutePath,
-            state = TaskState.RUNNING.name,
-            total = totalSize,
-        )
-        repo.upsertFiles(task.id, selectedFiles)
-        return true
-    }
-
-    /** 前台服务周期轮询调用；返回是否仍有活跃任务。 */
     suspend fun refreshAll(): Boolean = withContext(Dispatchers.IO) {
         val all = repo.allTasks()
         var activeCount = 0
@@ -344,29 +320,24 @@ class TaskController(
         var sumDcdn = 0L
 
         for (task in all) {
-            val eng = engineById(task.engine)
             if (task.engineTaskId <= 0) continue
-
-            if (task.stage == "MAGNET_META") {
-                activeCount++
-                launchMagnetPromotion(task.id)
-                continue
-            }
-
+            val eng = engineById(task.engine)
             val state = runCatching { TaskState.valueOf(task.state) }.getOrDefault(TaskState.UNKNOWN)
-            if (state.isActive || task.total == 0L) {
-                val snap = eng.snapshot(task.engineTaskId)
-                repo.updateProgressIfChanged(task, snap)
-                val sub = eng.subFiles(task.engineTaskId)
-                if (sub.isNotEmpty()) repo.upsertFiles(task.id, sub)
-                if (snap.state.isActive) {
-                    activeCount++
-                    sumTotal += snap.speed
-                    sumP2p += snap.p2pSpeed
-                    sumP2s += snap.p2sSpeed
-                    sumOrigin += snap.originSpeed
-                    sumDcdn += snap.dcdnSpeed
-                }
+            if (!state.isActive && task.total > 0L) continue
+
+            val snap = eng.snapshot(task.engineTaskId)
+            repo.updateProgressIfChanged(task, snap)
+
+            val sub = eng.subFiles(task.engineTaskId)
+            if (sub.isNotEmpty()) repo.upsertFiles(task.id, sub)
+
+            if (snap.state.isActive) {
+                activeCount++
+                sumTotal += snap.speed
+                sumP2p += snap.p2pSpeed
+                sumP2s += snap.p2sSpeed
+                sumOrigin += snap.originSpeed
+                sumDcdn += snap.dcdnSpeed
             }
         }
         if (activeCount > 0) {
@@ -376,12 +347,13 @@ class TaskController(
     }
 
     private fun appendSample(sample: BandwidthSample) {
-        val next = (_bandwidthSamples.value + sample).takeLast(60)
-        _bandwidthSamples.value = next
+        _bandwidthSamples.value = (_bandwidthSamples.value + sample).takeLast(60)
     }
 
     private fun engineById(id: String): TorrentEngine =
         if (id == "mock") engineHolder.mockEngine else engineHolder.xunleiEngine
+
+    // ==================== 任务控制 ====================
 
     suspend fun pause(task: TaskEntity) = withContext(Dispatchers.IO) {
         engineById(task.engine).pause(task.engineTaskId)
@@ -391,28 +363,21 @@ class TaskController(
     suspend fun resume(task: TaskEntity) = withContext(Dispatchers.IO) {
         val eng = engineById(task.engine)
         eng.init()
-        if (task.stage == "MAGNET_META") {
-            repo.updateState(task.id, TaskState.RESOLVING.name)
-            eng.resume(task.engineTaskId)
-            launchMagnetPromotion(task.id)
-        } else {
-            eng.resume(task.engineTaskId)
-            repo.updateState(task.id, TaskState.RUNNING.name)
-        }
+        eng.resume(task.engineTaskId)
+        repo.updateState(task.id, TaskState.RUNNING.name)
         startService()
     }
 
     suspend fun pauseAll() = withContext(Dispatchers.IO) {
         repo.allTasks().forEach { task ->
-            val state = runCatching { TaskState.valueOf(task.state) }.getOrDefault(TaskState.UNKNOWN)
-            if (state.isActive) pause(task)
+            if (runCatching { TaskState.valueOf(task.state) }.getOrDefault(TaskState.UNKNOWN).isActive) pause(task)
         }
     }
 
     suspend fun resumeAll() = withContext(Dispatchers.IO) {
         repo.allTasks().forEach { task ->
-            val state = runCatching { TaskState.valueOf(task.state) }.getOrDefault(TaskState.UNKNOWN)
-            if (state == TaskState.STOPPED || state == TaskState.FAILED) resume(task)
+            val st = runCatching { TaskState.valueOf(task.state) }.getOrDefault(TaskState.UNKNOWN)
+            if (st == TaskState.STOPPED || st == TaskState.FAILED) resume(task)
         }
     }
 
@@ -429,17 +394,30 @@ class TaskController(
     }
 
     fun injectMockFailure(task: TaskEntity) {
-        if (task.engine == "mock") {
-            engineHolder.mockEngine.injectFailure(task.engineTaskId)
-        }
+        if (task.engine == "mock") engineHolder.mockEngine.injectFailure(task.engineTaskId)
     }
 
-    /**
-     * 准备边下边播目标：
-     * 1. 若任务仍在 MAGNET_META 阶段，最多等待 20s 等它自动转为 BT 任务；
-     * 2. 高优调度目标文件（setSubTaskPrior + startDcdn）；
-     * 3. 依次探测 subPath 路径与平铺路径，向 SDK 取本地代理流地址（或已完成本地 file://）。
-     */
+    // ==================== 播放准备 ====================
+
+    private suspend fun ensureTaskFiles(task: TaskEntity, eng: TorrentEngine): List<TaskFileEntity> {
+        var files = repo.listTaskFiles(task.id)
+        if (files.isEmpty()) {
+            val fresh = eng.subFiles(task.engineTaskId)
+            if (fresh.isNotEmpty()) {
+                repo.upsertFiles(task.id, fresh)
+                files = repo.listTaskFiles(task.id)
+            }
+        }
+        if (files.isEmpty() && task.torrentPath.isNotBlank()) {
+            val meta = eng.resolveTorrent(task.torrentPath)
+            if (meta != null && meta.files.isNotEmpty()) {
+                repo.upsertFiles(task.id, meta.files)
+                files = repo.listTaskFiles(task.id)
+            }
+        }
+        return files
+    }
+
     suspend fun preparePlayback(
         task: TaskEntity,
         file: TaskFileEntity? = null,
@@ -453,56 +431,31 @@ class TaskController(
         }
 
         var currentTask = repo.findTask(task.id) ?: task
-        if (currentTask.stage == "MAGNET_META") {
-            launchMagnetPromotion(currentTask.id)
-            for (i in 0 until 40) {
-                val updated = repo.findTask(currentTask.id) ?: break
-                currentTask = updated
-                if (updated.stage == "BT") break
-                if (updated.state == TaskState.FAILED.name) {
-                    return@withContext PlaybackPrepareResult.Error(
-                        "磁力元数据解析失败（错误码 ${updated.errorCode}），请检查网络或切换演示内核"
-                    )
-                }
-                delay(500L)
-            }
-            if (currentTask.stage == "MAGNET_META") {
-                return@withContext PlaybackPrepareResult.Error("正在获取磁力种子元数据（连接 DHT/Tracker 较慢），请稍后再点播放")
-            }
-        }
-
-        var files = repo.listTaskFiles(currentTask.id)
+        val files = ensureTaskFiles(currentTask, eng)
         if (files.isEmpty()) {
-            val fresh = eng.subFiles(currentTask.engineTaskId)
-            if (fresh.isNotEmpty()) {
-                repo.upsertFiles(currentTask.id, fresh)
-                files = repo.listTaskFiles(currentTask.id)
-            }
+            return@withContext PlaybackPrepareResult.Error("尚未获取文件列表，请等待下载任务开始几秒后重试")
         }
 
         val chosen = file
-            ?: files.firstOrNull { it.isSelected && MagnetParser.isPlayableMedia(it.fileName) }
+            ?: files.firstOrNull { it.isSelected && TorrentParser.isPlayableMedia(it.fileName) }
             ?: files.firstOrNull { it.isSelected }
             ?: files.firstOrNull()
+            ?: return@withContext PlaybackPrepareResult.Error("该任务没有可用文件")
 
-        val targetIndex = chosen?.fileIndex ?: 0
-        val targetName = chosen?.fileName?.takeIf { it.isNotBlank() } ?: currentTask.fileName
-        if (targetName.isBlank() && currentTask.engine != "mock") {
-            return@withContext PlaybackPrepareResult.Error("尚未获取到视频文件名，请等待元数据加载")
+        val targetIndex = chosen.fileIndex
+        val targetName = chosen.fileName.takeIf { it.isNotBlank() } ?: currentTask.fileName
+        if (targetName.isBlank()) {
+            return@withContext PlaybackPrepareResult.Error("尚未获取到视频文件名，请稍后重试")
         }
 
-        if (currentTask.state != TaskState.SUCCESS.name) {
-            eng.resume(currentTask.engineTaskId)
-        }
+        if (currentTask.state != TaskState.SUCCESS.name) eng.resume(currentTask.engineTaskId)
         eng.prioritizeSubTask(currentTask.engineTaskId, targetIndex)
 
         val candidates = buildList {
-            if (chosen != null && chosen.subPath.isNotBlank()) {
+            if (chosen.subPath.isNotBlank()) {
                 add(File(File(currentTask.saveDir, chosen.subPath), targetName))
             }
-            if (targetName.isNotBlank()) {
-                add(File(currentTask.saveDir, targetName))
-            }
+            add(File(currentTask.saveDir, targetName))
         }
 
         val completedFile = if (currentTask.state == TaskState.SUCCESS.name) {
@@ -520,12 +473,12 @@ class TaskController(
             }
         }
         if (streamUrl == null && currentTask.engine == "mock") {
-            streamUrl = eng.localUrl(targetName.ifBlank { "demo.mp4" })
+            streamUrl = eng.localUrl(targetName)
         }
 
         if (streamUrl.isNullOrBlank()) {
             return@withContext PlaybackPrepareResult.Error(
-                "内核未返回本地流地址（saveDir=${currentTask.saveDir}, file=$targetName），请先等待下载启动几秒"
+                "内核未返回可播放地址（保存目录：${currentTask.saveDir}，文件：$targetName）。请确认任务已开始下载后重试。"
             )
         }
 
@@ -533,7 +486,7 @@ class TaskController(
         val existingHistory = repo.findHistoryByPath(pathKey)
         val historyId = repo.upsertHistory(
             taskId = currentTask.id,
-            name = targetName.ifBlank { currentTask.name },
+            name = targetName,
             source = currentTask.source,
             filePath = pathKey,
             fileIndex = targetIndex,
@@ -541,16 +494,12 @@ class TaskController(
         val resumePos = if (resumeEnabled && existingHistory != null &&
             existingHistory.durationMs > 0 &&
             existingHistory.positionMs < existingHistory.durationMs - 5_000L
-        ) {
-            existingHistory.positionMs
-        } else {
-            0L
-        }
+        ) existingHistory.positionMs else 0L
 
         PlaybackPrepareResult.Ready(
             PlaybackTarget(
                 url = streamUrl,
-                title = targetName.ifBlank { currentTask.name },
+                title = targetName,
                 historyId = historyId,
                 resumePositionMs = resumePos,
                 taskId = currentTask.id,

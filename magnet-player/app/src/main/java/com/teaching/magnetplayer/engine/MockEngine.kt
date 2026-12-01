@@ -70,6 +70,34 @@ class MockEngine(private val context: Context? = null) : TorrentEngine {
         )
     }
 
+    override suspend fun resolveMagnet(
+        magnet: String,
+        metaDir: String,
+        progress: ((String) -> Unit)?,
+    ): Result<TorrentResolveResult> {
+        progress?.invoke("演示内核：正在生成示例种子元数据…")
+        val parsed = com.teaching.magnetplayer.util.TorrentParser.parseMagnet(magnet)
+        val name = parsed?.displayName?.takeIf { it.isNotBlank() }
+            ?: parsed?.infoHash?.take(12)?.takeIf { it.isNotBlank() }
+            ?: "Demo_Stream"
+        val files = listOf(
+            TorrentFileEntry(0, "${name}_1080p.mp4", 42_000_000L),
+            TorrentFileEntry(1, "${name}_720p.mkv", 18_500_000L),
+            TorrentFileEntry(2, "README_Metadata.txt", 2_048L),
+        )
+        recordCall("getTorrentInfo", 8, true, "演示磁力解析：$name")
+        val meta = TorrentMeta(
+            infoHash = parsed?.infoHash ?: "MOCKINFO",
+            name = name,
+            multiFile = true,
+            baseFolder = name,
+            files = files,
+        )
+        return Result.success(
+            TorrentResolveResult(meta = meta, torrentPath = File(metaDir, "$name.torrent").absolutePath, displayName = name)
+        )
+    }
+
     override suspend fun addTorrent(torrentPath: String, saveDir: String, fileIndexes: IntArray?): Long {
         val selected = fileIndexes?.toSet()
         val files = defaultMockFiles().map {

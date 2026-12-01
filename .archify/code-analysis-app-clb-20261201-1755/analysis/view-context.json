@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "mode": "standalone",
+  "ir": null,
+  "map": null,
+  "run": {
+    "locale": "zh-CN",
+    "openAnalysis": true,
+    "resume": {
+      "command": "node C:\\Users\\69559\\.dsh\\profiles\\desktop\\node_modules\\@tt-a1i\\archify-dsh\\skills\\archify\\bin\\archify.mjs start \"D:\\CODE\\磁力播\" --out \"D:\\CODE\\磁力播\\.archify\\code-analysis-app-clb-20261201-1755\" --locale zh-CN --baseline \"D:\\CODE\\磁力播\\.archify\\code-analysis-app-clb-20261201-1755\\baseline.json\" --quality standard",
+      "shell": "cmd.exe"
+    },
+    "suppressed": [],
+    "exclude": [
+      "**/node_modules/**",
+      "**/dist/**",
+      "**/build/**",
+      "**/target/**/*.java",
+      "**/coverage/**",
+      "**/*.d.ts",
+      "**/venv/**",
+      "**/venv-*/**",
+      "**/.venv/**",
+      "**/site-packages/**",
+      "**/__pycache__/**",
+      "**/.pytest_cache/**",
+      "**/.git/**",
+      "**/_archive/**"
+    ],
+    "otherLanguages": [
+      {
+        "adapter": "java",
+        "files": 5
+      }
+    ],
+    "boundaries": null
+  }
+}

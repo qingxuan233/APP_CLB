@@ -1,0 +1,338 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "磁力播 APP_CLB — 项目体系架构",
+    "subtitle": "Android 教学科研重构版 · Kotlin + Compose + Media3 + Room + 迅雷 P2P 桥接",
+    "locale": "zh-CN",
+    "output": ".archify/architecture-app-clb-20260718/app-clb-architecture.html",
+    "quality_profile": "showcase",
+    "visual_preset": "signal-flow"
+  },
+  "components": [
+    {
+      "id": "ui",
+      "type": "frontend",
+      "label": "Compose 界面",
+      "sublabel": "首页/任务/记录/设置",
+      "pos": [
+        40,
+        40
+      ],
+      "size": [
+        190,
+        60
+      ]
+    },
+    {
+      "id": "vm",
+      "type": "frontend",
+      "label": "MainViewModel",
+      "sublabel": "StateFlow 单向流",
+      "pos": [
+        270,
+        40
+      ],
+      "size": [
+        190,
+        60
+      ]
+    },
+    {
+      "id": "controller",
+      "type": "backend",
+      "label": "TaskController",
+      "sublabel": "编排 · 预览 · 播放",
+      "pos": [
+        500,
+        40
+      ],
+      "size": [
+        190,
+        60
+      ]
+    },
+    {
+      "id": "player",
+      "type": "frontend",
+      "label": "PlayerActivity",
+      "sublabel": "ExoPlayer 手势",
+      "pos": [
+        40,
+        160
+      ],
+      "size": [
+        190,
+        60
+      ]
+    },
+    {
+      "id": "engine",
+      "type": "backend",
+      "label": "TorrentEngine",
+      "sublabel": "内核抽象",
+      "pos": [
+        270,
+        160
+      ],
+      "size": [
+        190,
+        60
+      ]
+    },
+    {
+      "id": "parser",
+      "type": "backend",
+      "label": "TorrentParser",
+      "sublabel": "bencode/磁力",
+      "pos": [
+        500,
+        160
+      ],
+      "size": [
+        190,
+        60
+      ]
+    },
+    {
+      "id": "repo",
+      "type": "backend",
+      "label": "TaskRepository",
+      "sublabel": "差分化落库",
+      "pos": [
+        40,
+        290
+      ],
+      "size": [
+        190,
+        60
+      ]
+    },
+    {
+      "id": "xunlei",
+      "type": "backend",
+      "label": "XunleiEngine",
+      "sublabel": "反射桥接+探针",
+      "pos": [
+        270,
+        290
+      ],
+      "size": [
+        190,
+        60
+      ]
+    },
+    {
+      "id": "mock",
+      "type": "backend",
+      "label": "MockEngine",
+      "sublabel": "演示兜底",
+      "pos": [
+        500,
+        290
+      ],
+      "size": [
+        190,
+        60
+      ]
+    },
+    {
+      "id": "sec",
+      "type": "security",
+      "label": "SdkSpoof",
+      "sublabel": "AppKey 伪装",
+      "pos": [
+        730,
+        290
+      ],
+      "size": [
+        190,
+        60
+      ]
+    },
+    {
+      "id": "room",
+      "type": "database",
+      "label": "Room v3",
+      "sublabel": "任务/文件/记录",
+      "pos": [
+        40,
+        420
+      ],
+      "size": [
+        190,
+        60
+      ]
+    },
+    {
+      "id": "ds",
+      "type": "database",
+      "label": "DataStore",
+      "sublabel": "设置偏好",
+      "pos": [
+        270,
+        420
+      ],
+      "size": [
+        190,
+        60
+      ]
+    },
+    {
+      "id": "stream",
+      "type": "cloud",
+      "label": "LocalStreamServer",
+      "sublabel": "127.0.0.1 Range",
+      "pos": [
+        500,
+        420
+      ],
+      "size": [
+        190,
+        60
+      ]
+    },
+    {
+      "id": "svc",
+      "type": "backend",
+      "label": "DownloadService",
+      "sublabel": "前台 dataSync",
+      "pos": [
+        40,
+        550
+      ],
+      "size": [
+        190,
+        60
+      ]
+    },
+    {
+      "id": "sdk",
+      "type": "external",
+      "label": "迅雷 P2P SDK",
+      "sublabel": "armv7 .so + dex",
+      "pos": [
+        270,
+        700
+      ],
+      "size": [
+        190,
+        60
+      ]
+    }
+  ],
+  "boundaries": [
+    {
+      "kind": "region",
+      "label": "Android 应用进程",
+      "wraps": [
+        "ui",
+        "vm",
+        "player",
+        "controller",
+        "engine",
+        "xunlei",
+        "mock",
+        "parser",
+        "svc",
+        "repo",
+        "room",
+        "ds",
+        "stream",
+        "sec"
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "id": "ui-vm",
+      "from": "ui",
+      "to": "vm",
+      "label": "操作"
+    },
+    {
+      "id": "vm-ctl",
+      "from": "vm",
+      "to": "controller",
+      "label": "调用"
+    },
+    {
+      "id": "vm-player",
+      "from": "vm",
+      "to": "player",
+      "label": "播放"
+    },
+    {
+      "id": "ctl-engine",
+      "from": "controller",
+      "to": "engine",
+      "label": "内核"
+    },
+    {
+      "id": "ctl-parser",
+      "from": "controller",
+      "to": "parser",
+      "label": "解析"
+    },
+    {
+      "id": "ctl-repo",
+      "from": "controller",
+      "to": "repo",
+      "label": "落库"
+    },
+    {
+      "id": "ctl-svc",
+      "from": "controller",
+      "to": "svc",
+      "label": "跟踪"
+    },
+    {
+      "id": "eng-xunlei",
+      "from": "engine",
+      "to": "xunlei",
+      "label": "优先"
+    },
+    {
+      "id": "eng-mock",
+      "from": "engine",
+      "to": "mock",
+      "label": "兜底"
+    },
+    {
+      "id": "repo-room",
+      "from": "repo",
+      "to": "room",
+      "label": "DAO"
+    },
+    {
+      "id": "vm-ds",
+      "from": "vm",
+      "to": "ds",
+      "label": "设置"
+    },
+    {
+      "id": "xunlei-sdk",
+      "from": "xunlei",
+      "to": "sdk",
+      "label": "JNI"
+    },
+    {
+      "id": "xunlei-sec",
+      "from": "xunlei",
+      "to": "sec",
+      "label": "伪装"
+    },
+    {
+      "id": "mock-stream",
+      "from": "mock",
+      "to": "stream",
+      "label": "本地流"
+    },
+    {
+      "id": "player-stream",
+      "from": "player",
+      "to": "stream",
+      "label": "拉流"
+    }
+  ]
+}

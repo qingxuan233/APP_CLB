@@ -105,6 +105,10 @@ class MainViewModel(
     private val _busy = MutableStateFlow(false)
     val busy: StateFlow<Boolean> = _busy.asStateFlow()
 
+    /** 磁力元数据解析进度文案（“正在连接 DHT…”等），null 表示未在解析。 */
+    private val _resolveProgress = MutableStateFlow<String?>(null)
+    val resolveProgress: StateFlow<String?> = _resolveProgress.asStateFlow()
+
     private val _preparingPlay = MutableStateFlow(false)
     val preparingPlay: StateFlow<Boolean> = _preparingPlay.asStateFlow()
 
@@ -150,10 +154,20 @@ class MainViewModel(
         _clipboardCandidate.value = null
     }
 
+    /**
+     * 统一入口：
+     * - 磁力链接 → 先解析元数据，弹出文件选择面板（[torrentPreview]），用户勾选后再下载/播放；
+     * - 迅雷链接 → 直接创建任务。
+     */
     fun createLinkTask(rawLink: String, autoPlay: Boolean = false, onSuccess: (() -> Unit)? = null) {
+        val link = com.teaching.magnetplayer.util.TorrentParser.extractLink(rawLink) ?: rawLink.trim()
+        if (com.teaching.magnetplayer.util.TorrentParser.isMagnet(link)) {
+            previewMagnet(link)
+            return
+        }
         viewModelScope.launch {
             _busy.value = true
-            controller.createLinkTask(rawLink)
+            controller.createLinkTask(link)
                 .onSuccess { task ->
                     _clipboardCandidate.value = null
                     _events.tryEmit(UiEvent.Toast("已添加：${task.name}"))
@@ -163,6 +177,26 @@ class MainViewModel(
                 .onFailure {
                     _events.tryEmit(UiEvent.Toast(it.message ?: "解析失败"))
                 }
+            _busy.value = false
+        }
+    }
+
+    /** 解析磁力链接的种子元数据，成功后打开文件选择面板。 */
+    fun previewMagnet(link: String) {
+        viewModelScope.launch {
+            _busy.value = true
+            _resolveProgress.value = "正在解析磁力链接…"
+            val result = controller.previewMagnet(link) { msg -> _resolveProgress.value = msg }
+            result
+                .onSuccess { preview ->
+                    _clipboardCandidate.value = null
+                    _torrentPreview.value = preview
+                    _events.tryEmit(UiEvent.Toast("已识别种子：${preview.meta.files.size} 个文件"))
+                }
+                .onFailure { e ->
+                    _events.tryEmit(UiEvent.Toast(e.message ?: "磁力解析失败"))
+                }
+            _resolveProgress.value = null
             _busy.value = false
         }
     }
