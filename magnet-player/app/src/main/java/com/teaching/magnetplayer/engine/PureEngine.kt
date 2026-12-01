@@ -27,6 +27,10 @@ class PureEngine(private val context: Context) : TorrentEngine {
     override val id: String = "pure"
     override val displayName: String = "内置 BT 内核（开源）"
 
+    // 注意：Kotlin 按声明顺序初始化属性，被 buildTelemetry() 读取的字段必须先声明，
+    // 否则构造期会拿到 null 并直接崩溃（v2.3.0~v2.8.0 启动闪退的根因）。
+    private val traces = ArrayDeque<String>()
+
     private val _telemetry = MutableStateFlow(buildTelemetry())
     override val telemetry: StateFlow<EngineTelemetry> = _telemetry.asStateFlow()
 
@@ -35,7 +39,6 @@ class PureEngine(private val context: Context) : TorrentEngine {
     private val peerCache = ConcurrentHashMap<String, List<PeerAddr>>()
     private val lastPeerFetch = ConcurrentHashMap<String, Long>()
     private val trackerCache = ConcurrentHashMap<String, List<String>>()
-    private val traces = ArrayDeque<String>()
 
     private class Runtime(
         val plan: TorrentPlan,
@@ -68,7 +71,7 @@ class PureEngine(private val context: Context) : TorrentEngine {
     }
 
     private fun buildTelemetry(): EngineTelemetry {
-        val t = synchronized(traces) { traces.toList().reversed() }
+        val t = runCatching { synchronized(traces) { traces.toList().reversed() } }.getOrDefault(emptyList())
         return EngineTelemetry(
             engineId = id,
             engineName = displayName,

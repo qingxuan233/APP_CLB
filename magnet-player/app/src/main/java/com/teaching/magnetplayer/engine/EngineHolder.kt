@@ -10,9 +10,10 @@ import kotlinx.coroutines.flow.asStateFlow
  */
 class EngineHolder(context: Context) {
 
-    val xunleiEngine = XunleiEngine(context)
-    val pureEngine = PureEngine(context)
-    val mockEngine = MockEngine(context)
+    // 三个内核都延迟创建：任一内核构造异常都不应该拖垮 App 启动
+    val xunleiEngine: XunleiEngine by lazy { XunleiEngine(context) }
+    val pureEngine: PureEngine by lazy { PureEngine(context) }
+    val mockEngine: MockEngine by lazy { MockEngine(context) }
 
     private val _mode = MutableStateFlow(EngineMode.AUTO)
     val mode: StateFlow<EngineMode> = _mode.asStateFlow()
@@ -27,10 +28,12 @@ class EngineHolder(context: Context) {
         _activeEngine.value = resolve(mode)
     }
 
-    private fun resolve(mode: EngineMode): TorrentEngine = when (mode) {
-        EngineMode.AUTO -> if (xunleiEngine.isAvailable()) xunleiEngine else pureEngine
-        EngineMode.PURE -> pureEngine
-        EngineMode.XUNLEI -> xunleiEngine
-        EngineMode.MOCK -> mockEngine
-    }
+    private fun resolve(mode: EngineMode): TorrentEngine = runCatching {
+        when (mode) {
+            EngineMode.AUTO -> if (xunleiEngine.isAvailable()) xunleiEngine else pureEngine
+            EngineMode.PURE -> pureEngine
+            EngineMode.XUNLEI -> xunleiEngine
+            EngineMode.MOCK -> mockEngine
+        }
+    }.getOrElse { mockEngine }
 }
