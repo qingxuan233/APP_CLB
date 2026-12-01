@@ -1,6 +1,7 @@
 package com.teaching.magnetplayer.engine
 
 import android.content.Context
+import android.os.Build
 import android.util.Log
 import com.teaching.magnetplayer.util.TorrentMetaInfo
 import com.teaching.magnetplayer.util.TorrentParser
@@ -239,6 +240,26 @@ class XunleiEngine(private val context: Context) : TorrentEngine {
     private fun longField(obj: Any?, name: String): Long = (field(obj, name) as? Number)?.toLong() ?: 0L
     private fun intField(obj: Any?, name: String): Int = (field(obj, name) as? Number)?.toInt() ?: 0
     private fun strField(obj: Any?, name: String): String? = field(obj, name) as? String
+
+    override suspend fun selfCheck(): List<SelfCheckItem> = withContext(Dispatchers.IO) {
+        val nativePath = File(context.applicationInfo.nativeLibraryDir, "libxl_thunder_sdk.so")
+        val items = mutableListOf<SelfCheckItem>()
+        items += SelfCheckItem("设备 ABI 含 armeabi-v7a", Build.SUPPORTED_ABIS.contains("armeabi-v7a"), Build.SUPPORTED_ABIS.joinToString("/"))
+        items += SelfCheckItem("原生库 libxl_thunder_sdk.so", nativeLibPresent(), nativePath.absolutePath)
+        items += SelfCheckItem("SDK dex 资产", dexAssetPresent(), SDK_DEX_ASSET)
+        val initOk = init()
+        items += SelfCheckItem("XLTaskHelper.init", initOk, lastInitError ?: "SDK $sdkVersion 已就绪")
+        if (initOk) {
+            val probe = runCatching {
+                invokeHelper("getFileName", "magnet:?xt=urn:btih:7306cee4e4145438a5523fbdea309b241ad1a3df") as? String
+            }.getOrNull()
+            items += SelfCheckItem("getFileName 探针", !probe.isNullOrBlank(), probe?.take(40) ?: "返回空")
+            val info = runCatching { invokeHelper("getTaskInfo", 0L) }.getOrNull()
+            items += SelfCheckItem("getTaskInfo 探针", info != null, if (info != null) "可调用" else "返回 null（通常表示内核未启动）")
+        }
+        recordTrace("selfCheck: " + items.joinToString { "${it.step}=${it.ok}" })
+        items
+    }
 
     // ==================== 种子 / 磁力 解析 ====================
 

@@ -100,6 +100,13 @@ data class EngineTelemetry(
     val recentTraces: List<String>,
 )
 
+/** 自检项：用于把“为什么用不了”直接讲清楚。 */
+data class SelfCheckItem(
+    val step: String,
+    val ok: Boolean,
+    val detail: String = "",
+)
+
 /** 下载/串流内核抽象：UI 与业务只依赖此接口。 */
 interface TorrentEngine {
     val id: String
@@ -108,6 +115,9 @@ interface TorrentEngine {
 
     fun isAvailable(): Boolean
     suspend fun init(): Boolean
+
+    /** 逐项自检：ABI / 原生库 / dex / 初始化 / 接口探针，返回可直接展示的结果列表。 */
+    suspend fun selfCheck(): List<SelfCheckItem> = emptyList()
 
     /** 解析本地 .torrent 文件（SAF 导入场景）。 */
     suspend fun resolveTorrent(torrentPath: String): TorrentMeta?

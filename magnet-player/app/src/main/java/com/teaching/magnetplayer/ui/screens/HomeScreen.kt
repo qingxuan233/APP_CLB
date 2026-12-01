@@ -27,6 +27,7 @@ import androidx.compose.material.icons.rounded.ContentPaste
 import androidx.compose.material.icons.rounded.FolderOpen
 import androidx.compose.material.icons.rounded.PlayArrow
 import androidx.compose.material.icons.rounded.Search
+import androidx.compose.material.icons.rounded.VideoFile
 import androidx.compose.material.icons.rounded.PlayCircleOutline
 import androidx.compose.material.icons.rounded.Speed
 import androidx.compose.material3.AssistChip
@@ -97,6 +98,12 @@ fun HomeScreen(
         contract = ActivityResultContracts.OpenDocument(),
     ) { uri: Uri? ->
         if (uri != null) vm.previewTorrent(uri)
+    }
+
+    val videoPicker = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.OpenDocument(),
+    ) { uri: Uri? ->
+        if (uri != null) vm.playLocalVideo(uri)
     }
 
     LaunchedEffect(incomingLink) {
@@ -221,7 +228,13 @@ fun HomeScreen(
                             enabled = !busy,
                             onClick = { torrentPicker.launch(arrayOf("application/x-bittorrent", "application/octet-stream", "*/*")) },
                         ) {
-                            Icon(Icons.Rounded.FolderOpen, contentDescription = "选择种子", modifier = Modifier.size(18.dp))
+                            Icon(Icons.Rounded.FolderOpen, contentDescription = "选择种子文件", modifier = Modifier.size(18.dp))
+                        }
+                        OutlinedButton(
+                            enabled = !busy,
+                            onClick = { videoPicker.launch(arrayOf("video/*")) },
+                        ) {
+                            Icon(Icons.Rounded.VideoFile, contentDescription = "打开本地视频", modifier = Modifier.size(18.dp))
                         }
                     }
                 }

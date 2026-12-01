@@ -48,6 +48,11 @@ class MockEngine(private val context: Context? = null) : TorrentEngine {
 
     override fun isAvailable(): Boolean = true
 
+    override suspend fun selfCheck(): List<SelfCheckItem> = listOf(
+        SelfCheckItem("演示内核可用", true, "本地流 + 内置 demo 片段"),
+        SelfCheckItem("本地流服务器", true, localUrl("demo.mp4").orEmpty().ifBlank { "未启动（首次播放时启动）" }),
+    )
+
     override suspend fun init(): Boolean {
         context?.let { ctx ->
             runCatching {

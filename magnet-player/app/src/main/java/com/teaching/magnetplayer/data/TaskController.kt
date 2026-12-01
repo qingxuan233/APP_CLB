@@ -308,6 +308,35 @@ class TaskController(
         }
     }
 
+    /** 本地视频（SAF）：直接交给播放器，并写入观看记录以支持续播。 */
+    suspend fun prepareLocalPlayback(uri: Uri): PlaybackPrepareResult = withContext(Dispatchers.IO) {
+        try {
+            runCatching {
+                context.contentResolver.takePersistableUriPermission(uri, Intent.FLAG_GRANT_READ_URI_PERMISSION)
+            }
+            val name = uri.lastPathSegment?.substringAfterLast('/')?.takeIf { it.isNotBlank() } ?: "本地视频"
+            val historyId = repo.upsertHistory(
+                taskId = -1L,
+                name = name,
+                source = "local",
+                filePath = uri.toString(),
+                fileIndex = -1,
+            )
+            val existing = repo.findHistoryByPath(uri.toString())
+            val resume = existing?.takeIf { it.durationMs > 0L && it.positionMs < it.durationMs - 5_000L }?.positionMs ?: 0L
+            PlaybackPrepareResult.Ready(
+                PlaybackTarget(url = uri.toString(), title = name, historyId = historyId, resumePositionMs = resume, taskId = -1L)
+            )
+        } catch (t: Throwable) {
+            PlaybackPrepareResult.Error("无法打开本地视频：${t.message.orEmpty()}")
+        }
+    }
+
+    /** 引擎自检（供设置页与排障使用）。 */
+    suspend fun runSelfCheck(): List<com.teaching.magnetplayer.engine.SelfCheckItem> = withContext(Dispatchers.IO) {
+        engine().selfCheck()
+    }
+
     // ==================== 进度跟踪 ====================
 
     suspend fun refreshAll(): Boolean = withContext(Dispatchers.IO) {

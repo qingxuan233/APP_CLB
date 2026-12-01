@@ -181,6 +181,37 @@ class MainViewModel(
         }
     }
 
+    /** 本地视频播放（不依赖任何下载内核）。 */
+    fun playLocalVideo(uri: Uri) {
+        viewModelScope.launch {
+            when (val r = controller.prepareLocalPlayback(uri)) {
+                is PlaybackPrepareResult.Ready ->
+                    _events.tryEmit(UiEvent.LaunchPlayer(r.target, settings.value.defaultPlaybackSpeed))
+                is PlaybackPrepareResult.Error -> _events.tryEmit(UiEvent.Toast(r.message))
+            }
+        }
+    }
+
+    private val _selfCheck = MutableStateFlow<List<com.teaching.magnetplayer.engine.SelfCheckItem>?>(null)
+    val selfCheck: StateFlow<List<com.teaching.magnetplayer.engine.SelfCheckItem>?> = _selfCheck.asStateFlow()
+
+    /** 运行内核自检，失败项直接以 Toast 汇总提示。 */
+    fun runSelfCheck() {
+        viewModelScope.launch {
+            _busy.value = true
+            val items = runCatching { controller.runSelfCheck() }.getOrDefault(emptyList())
+            _selfCheck.value = items
+            val failed = items.filter { !it.ok }
+            val msg = if (failed.isEmpty()) {
+                "自检通过（${items.size} 项）"
+            } else {
+                "自检失败：" + failed.joinToString("；") { "${it.step}（${it.detail}）" }
+            }
+            _events.tryEmit(UiEvent.Toast(msg))
+            _busy.value = false
+        }
+    }
+
     /** 解析磁力链接的种子元数据，成功后打开文件选择面板。 */
     fun previewMagnet(link: String) {
         viewModelScope.launch {
