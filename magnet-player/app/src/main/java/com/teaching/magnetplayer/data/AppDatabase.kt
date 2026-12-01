@@ -38,6 +38,8 @@ data class TaskEntity(
     val dcdnSpeed: Long = 0L,
     val resourceCount: Int = 0,
     val errorCode: Int = 0,
+    /** DISK = 落盘下载；MEMORY = 纯内存边下边播（不占存储） */
+    val storageMode: String = "DISK",
     val createdAt: Long,
 )
 
@@ -200,7 +202,7 @@ interface HistoryDao {
 
 @Database(
     entities = [TaskEntity::class, TaskFileEntity::class, HistoryEntity::class],
-    version = 3,
+    version = 4,
     exportSchema = false,
 )
 abstract class AppDatabase : RoomDatabase() {
@@ -248,9 +250,15 @@ abstract class AppDatabase : RoomDatabase() {
             }
         }
 
+        val MIGRATION_3_4 = object : Migration(3, 4) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL("ALTER TABLE tasks ADD COLUMN storageMode TEXT NOT NULL DEFAULT 'DISK'")
+            }
+        }
+
         fun create(context: Context): AppDatabase =
             Room.databaseBuilder(context, AppDatabase::class.java, "magnet-player.db")
-                .addMigrations(MIGRATION_1_2, MIGRATION_2_3)
+                .addMigrations(MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4)
                 // 旧版本 schema 与当前不一致时直接重建：宁可丢失历史任务，也不能启动即崩溃
                 .fallbackToDestructiveMigration()
                 .build()

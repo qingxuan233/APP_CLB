@@ -216,6 +216,15 @@ class MainViewModel(
 
     fun dismissError() { _errorText.value = null }
 
+    /** 最近一次解析失败的链接，供错误框“重试”使用。 */
+    private var lastFailedLink: String? = null
+
+    fun retryLastParse() {
+        val link = lastFailedLink ?: return
+        _errorText.value = null
+        previewMagnet(link)
+    }
+
     // ==================== 磁力搜索 ====================
 
     /** 每次搜索都按当前设置构建（新增/修改 Torznab 索引器后立即生效）。 */
@@ -318,6 +327,7 @@ class MainViewModel(
                     _events.tryEmit(UiEvent.Toast("已识别种子：${preview.meta.files.size} 个文件"))
                 }
                 .onFailure { e ->
+                    lastFailedLink = link
                     val msg = e.message ?: "磁力解析失败"
                     if (msg.length > 60) _errorText.value = msg
                     else _events.tryEmit(UiEvent.Toast(msg))

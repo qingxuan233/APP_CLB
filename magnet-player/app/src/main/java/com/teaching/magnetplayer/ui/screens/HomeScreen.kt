@@ -234,7 +234,13 @@ fun HomeScreen(
                         }) { Text("复制") }
                     },
                     dismissButton = {
-                        androidx.compose.material3.TextButton(onClick = { vm.dismissError() }) { Text("关闭") }
+                        Row {
+                            androidx.compose.material3.TextButton(onClick = {
+                                vm.dismissError()
+                                vm.retryLastParse()
+                            }) { Text("重试") }
+                            androidx.compose.material3.TextButton(onClick = { vm.dismissError() }) { Text("关闭") }
+                        }
                     },
                 )
             }

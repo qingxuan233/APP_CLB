@@ -62,8 +62,8 @@ class TaskController(
 ) {
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
 
-    private val _bandwidthSamples = MutableStateFlow<List<BandwidthSample>>(emptyList())
-    val bandwidthSamples: StateFlow<List<BandwidthSample>> = _bandwidthSamples.asStateFlow()
+    private val telemetryRecorder = TelemetryRecorder { engine().telemetry.value }
+    val bandwidthSamples: StateFlow<List<BandwidthSample>> = telemetryRecorder.samples
 
     val activeEngine: StateFlow<TorrentEngine> get() = engineHolder.activeEngine
     val engineMode: StateFlow<EngineMode> get() = engineHolder.mode
@@ -259,6 +259,7 @@ class TaskController(
                 val entity = TaskEntity(
                     engineTaskId = engineTaskId,
                     engine = eng.id,
+                    storageMode = if (streamingOnly) "MEMORY" else "DISK",
                     source = preview.infoHash?.let { "magnet:?xt=urn:btih:$it" } ?: preview.tempFile.absolutePath,
                     torrentPath = preview.tempFile.absolutePath,
                     stage = "BT",
@@ -456,9 +457,7 @@ class TaskController(
         activeCount > 0
     }
 
-    private fun appendSample(sample: BandwidthSample) {
-        _bandwidthSamples.value = (_bandwidthSamples.value + sample).takeLast(60)
-    }
+    private fun appendSample(sample: BandwidthSample) = telemetryRecorder.append(sample)
 
     // 统一由 EngineHolder 解析，避免“持久化字符串 → 实现类”的映射散落在多处
     private fun engineById(id: String): TorrentEngine = engineHolder.byId(id)
@@ -635,25 +634,8 @@ class TaskController(
     suspend fun deleteHistory(id: Long) = repo.deleteHistory(id)
     suspend fun clearHistory() = repo.clearHistory()
 
-    fun buildTelemetryCsv(): String {
-        val sb = StringBuilder()
-        val tel = engine().telemetry.value
-        sb.appendLine("# MagnetPlayer Telemetry Report")
-        sb.appendLine("# Engine: ${tel.engineName} (${tel.engineId}), SDK: ${tel.sdkVersion}")
-        sb.appendLine()
-        sb.appendLine("[BandwidthSamples]")
-        sb.appendLine("timestamp_ms,total_bps,p2p_bps,p2s_bps,origin_bps,dcdn_bps")
-        for (s in _bandwidthSamples.value) {
-            sb.appendLine("${s.timestampMs},${s.totalSpeed},${s.p2pSpeed},${s.p2sSpeed},${s.originSpeed},${s.dcdnSpeed}")
-        }
-        sb.appendLine()
-        sb.appendLine("[SdkCallMetrics]")
-        sb.appendLine("method,calls,total_ms,avg_ms,last_ms,last_ok,last_error")
-        for (m in tel.metrics) {
-            sb.appendLine("${m.methodName},${m.callCount},${m.totalDurationMs},${String.format(java.util.Locale.US, "%.2f", m.avgDurationMs)},${m.lastDurationMs},${m.lastSuccess},${m.lastError.orEmpty()}")
-        }
-        return sb.toString()
-    }
+    fun buildTelemetryCsv(): String = telemetryRecorder.toCsv()
+
 
     private fun startService() {
         // Android 12+ 在后台启动前台服务会抛 ForegroundServiceStartNotAllowedException，
