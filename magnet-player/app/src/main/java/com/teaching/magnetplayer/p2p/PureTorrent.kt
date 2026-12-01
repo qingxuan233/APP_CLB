@@ -191,6 +191,8 @@ internal class PieceDownloader(
     private val peers: () -> List<PeerAddr>,
     /** true = 边下边播的“纯内存模式”：数据只进内存缓存，不写磁盘（保护闪存寿命）。 */
     private val streamingOnly: Boolean = false,
+    /** 内存流窗口上限（字节）：由引擎按设备可用堆动态计算，默认 192MB。 */
+    private val streamCacheCapBytes: Long = DEFAULT_STREAM_CAP,
 ) {
 
     // ============================ 纯内存流缓存 ============================
@@ -206,9 +208,18 @@ internal class PieceDownloader(
         }
     }
 
+    /** 播放结束/退出时主动释放内存窗口（用户要求：播放完就清理）。 */
+    fun releaseCache() {
+        synchronized(lock) {
+            streamCache.clear()
+            streamCacheBytes = 0L
+            lock.notifyAll()
+        }
+    }
+
     /** 保持播放窗口内的数据；超出上限时按最久未用淘汰（不回写磁盘）。 */
     private fun evictOldCache() {
-        val cap = STREAM_CACHE_CAP_BYTES
+        val cap = streamCacheCapBytes
         if (streamCacheBytes <= cap) return
         val headPiece = plan.pieceForOffset(playheadOffset)
         val it = streamCache.entries.iterator()
@@ -245,8 +256,8 @@ internal class PieceDownloader(
         private const val BLOCK = 16 * 1024
         private const val PEER_FANOUT = 2
 
-        /** 边下边播内存窗口上限：48MB，覆盖 4K 视频约 1 分钟缓冲。 */
-        const val STREAM_CACHE_CAP_BYTES = 48L * 1024 * 1024
+        /** 内存流窗口默认上限：192MB（多数手机可用堆 ≥512MB，播放完由 releaseCache 主动释放）。 */
+        const val DEFAULT_STREAM_CAP = 192L * 1024 * 1024
         private const val READ_AHEAD_PIECES = 24
     }
 
@@ -579,7 +590,8 @@ internal class PieceDownloader(
             verified.set(index)
             downloadedBytes += size.toLong()
             verifyCounter++
-            if (verifyCounter % 16 == 0 || selectedPieces.all { verified.get(it) }) shouldPersist = true
+            // 落盘模式减少 .fastresume 小写入次数：每 64 片或全部完成时落一次
+            if (verifyCounter % 64 == 0 || selectedPieces.all { verified.get(it) }) shouldPersist = true
             if (!streamingOnly && selectedPieces.all { verified.get(it) }) {
                 finished = true
                 currentSpeed = 0L
@@ -766,7 +778,10 @@ internal class PieceDownloader(
                 rafCache.getOrPut(file.index) {
                     val target = File(saveDir, if (plan.files.size == 1) file.name else file.path)
                     target.parentFile?.mkdirs()
-                    RandomAccessFile(target, "rw")
+                    RandomAccessFile(target, "rw").also { r ->
+                        // 一次性预分配（稀疏文件），减少文件反复增长带来的碎片与元数据写入
+                        runCatching { if (r.length() != file.length) r.setLength(file.length) }
+                    }
                 }
             }
             runCatching {

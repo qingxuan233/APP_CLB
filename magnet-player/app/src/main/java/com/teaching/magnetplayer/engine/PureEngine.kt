@@ -154,13 +154,25 @@ class PureEngine(private val context: Context) : TorrentEngine {
 
     private fun hexToBytes(hex: String): ByteArray = ByteArray(hex.length / 2) { hex.substring(it * 2, it * 2 + 2).toInt(16).toByte() }
 
+    /** 按设备堆上限自适应：取堆的 1/4，限制在 48MB~256MB。 */
+    private fun streamCapBytes(): Long {
+        val maxHeap = java.lang.Runtime.getRuntime().maxMemory()   // 注意：本类内有嵌套 Runtime 类，需全限定名
+        return (maxHeap / 4).coerceIn(48L * 1024 * 1024, 256L * 1024 * 1024)
+    }
+
+    /** 播放结束时释放内存缓存（播放完即清理）。 */
+    override fun releaseStreaming(taskId: Long) {
+        runtimes[taskId]?.downloader?.releaseCache()
+        trace("releaseStreaming taskId=$taskId")
+    }
+
     override suspend fun addTorrent(torrentPath: String, saveDir: String, fileIndexes: IntArray?, streamingOnly: Boolean): Long =
         withContext(Dispatchers.IO) {
             val plan = PlanParser.fromFile(File(torrentPath)) ?: return@withContext -1L
             val selected = fileIndexes?.filter { it >= 0 }?.toSet() ?: plan.files.map { it.index }.toSet()
             val dir = File(saveDir).apply { mkdirs() }
             val hashHex = plan.infoHash.joinToString("") { String.format("%02X", it) }
-            val downloader = PieceDownloader(plan, dir, selected, { refreshPeers(hashHex, plan) }, streamingOnly)
+            val downloader = PieceDownloader(plan, dir, selected, { refreshPeers(hashHex, plan) }, streamingOnly, streamCapBytes())
             val taskId = taskSeq.incrementAndGet()
             runtimes[taskId] = Runtime(plan, downloader, dir)
             downloader.setSpeedLimit(speedLimitBytesPerSec)

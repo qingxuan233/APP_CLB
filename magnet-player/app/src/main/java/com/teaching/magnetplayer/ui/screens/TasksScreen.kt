@@ -198,7 +198,11 @@ private fun TaskCard(
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
                 Text(
-                    if (state == TaskState.RUNNING) "${Format.speed(task.speed)} · 剩余 $eta" else Format.relativeTime(task.createdAt),
+                    (when (task.engine) {
+                        "xunlei" -> "迅雷 · "
+                        "pure" -> "内置 · "
+                        else -> "演示 · "
+                    }) + if (state == TaskState.RUNNING) "${Format.speed(task.speed)} · 剩余 $eta" else Format.relativeTime(task.createdAt),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )

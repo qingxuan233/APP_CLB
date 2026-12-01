@@ -23,6 +23,21 @@ class EngineHolder(context: Context) {
 
     fun current(): TorrentEngine = _activeEngine.value
 
+    /**
+     * 按持久化的 engine id 取回内核实例。
+     * 仓储层只存字符串，避免持久化/UI 直接依赖具体实现（新增内核时只需改这里）。
+     */
+    fun byId(id: String): TorrentEngine = when (id) {
+        "mock" -> mockEngine
+        "pure" -> pureEngine
+        "xunlei" -> xunleiEngine
+        else -> current()
+    }
+
+    /** AUTO 模式下的“另一个内核”，用于一键起播失败后自动换内核重试。 */
+    fun alternativeTo(engine: TorrentEngine): TorrentEngine =
+        if (engine.id == "pure") xunleiEngine else pureEngine
+
     fun setMode(mode: EngineMode) {
         _mode.value = mode
         _activeEngine.value = resolve(mode)

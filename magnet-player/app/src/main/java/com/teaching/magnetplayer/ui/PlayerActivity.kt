@@ -243,6 +243,8 @@ class PlayerActivity : ComponentActivity() {
         persistNow()
         player?.release()
         player = null
+        // 播放结束立即释放纯内存流缓存，避免常驻内存
+        runCatching { controller.releasePlaybackTask(taskId) }
         super.onDestroy()
     }
 

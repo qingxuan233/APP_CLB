@@ -149,6 +149,9 @@ interface TorrentEngine {
     /** 限速设置：0 表示不限速，单位 KiB/s。 */
     fun setSpeedLimit(downloadKiB: Int)
 
+    /** 播放结束释放内存缓存（纯内存边下边播模式用；其它内核忽略）。 */
+    fun releaseStreaming(taskId: Long) = Unit
+
     fun pause(taskId: Long)
     fun resume(taskId: Long)
     fun remove(taskId: Long, saveDir: String?)

@@ -81,6 +81,7 @@ private val QUICK_SAMPLES = listOf(
 )
 
 @Composable
+@OptIn(androidx.compose.foundation.layout.ExperimentalLayoutApi::class)
 fun HomeScreen(
     vm: MainViewModel,
     incomingLink: String?,
@@ -317,20 +318,19 @@ fun HomeScreen(
 
         // 3. 快速体验样例
         item {
-            LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                item {
-                    AssistChip(
-                        onClick = { vm.runSelfCheck() },
-                        label = { Text("引擎自检") },
-                    )
-                }
-                item {
-                    AssistChip(
-                        onClick = { vm.runSelfCheck() },
-                        label = { Text("内核：$engineName", maxLines = 1) },
-                    )
-                }
-                items(QUICK_SAMPLES) { sample ->
+            androidx.compose.foundation.layout.FlowRow(
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                verticalArrangement = Arrangement.spacedBy(4.dp),
+            ) {
+                AssistChip(
+                    onClick = { vm.runSelfCheck() },
+                    label = { Text("引擎自检") },
+                )
+                AssistChip(
+                    onClick = { vm.runSelfCheck() },
+                    label = { Text("内核：$engineName", maxLines = 1) },
+                )
+                QUICK_SAMPLES.forEach { sample ->
                     AssistChip(
                         onClick = { linkInput = sample.link },
                         label = { Text(sample.title) },

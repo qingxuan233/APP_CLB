@@ -189,7 +189,7 @@ class TaskController(
                 onSuccess = { r -> Result.success(toPreview(r)) },
                 onFailure = { first ->
                     // AUTO 模式下自动换另一个内核重试：迅雷内核擅长私网/热门资源，内置内核擅长公网 DHT
-                    val alt = if (eng.id == "xunlei") engineHolder.pureEngine else engineHolder.xunleiEngine
+                    val alt = engineHolder.alternativeTo(eng)
                     if (engineHolder.mode.value == EngineMode.AUTO && alt.isAvailable() && alt.id != eng.id) {
                         progress?.invoke("${eng.displayName} 未成功，改用 ${alt.displayName} 重试…")
                         val second = runCatching {
@@ -460,11 +460,8 @@ class TaskController(
         _bandwidthSamples.value = (_bandwidthSamples.value + sample).takeLast(60)
     }
 
-    private fun engineById(id: String): TorrentEngine = when (id) {
-        "mock" -> engineHolder.mockEngine
-        "pure" -> engineHolder.pureEngine
-        else -> engineHolder.xunleiEngine
-    }
+    // 统一由 EngineHolder 解析，避免“持久化字符串 → 实现类”的映射散落在多处
+    private fun engineById(id: String): TorrentEngine = engineHolder.byId(id)
 
     // ==================== 任务控制 ====================
 
@@ -622,6 +619,12 @@ class TaskController(
                 taskId = currentTask.id,
             )
         )
+    }
+
+    /** 播放器退出时释放该任务的内存流缓存（避免常驻内存）。 */
+    fun releasePlaybackTask(taskId: Long) {
+        if (taskId <= 0L) return
+        engineHolder.pureEngine.releaseStreaming(taskId)
     }
 
     suspend fun savePlaybackPosition(historyId: Long, positionMs: Long, durationMs: Long) {
