@@ -65,18 +65,11 @@ class XunleiEngine(private val context: Context) : TorrentEngine {
         false
     }
 
-    @Volatile
-    private var libraryProbe: Boolean? = null
-
-    /** 真实探测：解压到 nativeLibraryDir 或直接 System.loadLibrary 成功，两者满足其一即可。 */
-    private fun libraryLoadable(): Boolean {
-        libraryProbe?.let { return it }
-        val ok = runCatching { System.loadLibrary("xl_thunder_sdk"); true }.getOrDefault(false)
-        libraryProbe = ok
-        return ok
-    }
-
-    override fun isAvailable(): Boolean = dexAssetPresent() && (nativeLibPresent() || libraryLoadable())
+    // 注意：绝不能在宿主 ClassLoader 里 System.loadLibrary 探测！
+    // Android 禁止同一 .so 被两个 ClassLoader 打开；一旦宿主先加载，
+    // SDK 自己的 DexClassLoader 再加载会报
+    // "already opened by ClassLoader ... can't open in ClassLoader ..."。
+    override fun isAvailable(): Boolean = dexAssetPresent() && nativeLibPresent()
 
     private fun ensureDexFile(): File {
         val out = File(context.filesDir, SDK_DEX_ASSET)
@@ -99,18 +92,6 @@ class XunleiEngine(private val context: Context) : TorrentEngine {
         }
         recordTrace("dex 文件: ${out.absolutePath} 只读=${!out.canWrite()} size=${out.length()}")
         return out
-    }
-
-    /** 按绝对路径预加载 SDK 依赖的原生库（部分 Android 14 ROM 只允许这种加载方式）。 */
-    private fun preloadNativeLibraries() {
-        val dir = File(context.applicationInfo.nativeLibraryDir)
-        listOf("libxl_thunder_sdk.so", "libxl_stat.so", "libxluagc.so").forEach { name ->
-            val f = File(dir, name)
-            if (!f.exists()) return@forEach
-            runCatching { System.load(f.absolutePath) }
-                .onFailure { recordTrace("预加载失败 $name: ${it.message}") }
-                .onSuccess { recordTrace("预加载成功 $name") }
-        }
     }
 
     private fun ensureTrailingSlash(dir: String): String = if (dir.endsWith("/")) dir else "$dir/"
@@ -139,11 +120,12 @@ class XunleiEngine(private val context: Context) : TorrentEngine {
                         context.classLoader,
                     )
                 }.getOrElse { denied ->
-                    recordTrace("DexClassLoader 被拒: ${denied.message}")
-                    // 兜底：先按绝对路径预加载全部原生库，再退回内存加载
-                    preloadNativeLibraries()
-                    val bytes = context.assets.open(SDK_DEX_ASSET).use { it.readBytes() }
-                    dalvik.system.InMemoryDexClassLoader(java.nio.ByteBuffer.wrap(bytes), context.classLoader)
+                    // 不能退回 InMemoryDexClassLoader：它没有 nativeLibraryDirectories，
+                    // SDK 内部 loadLibrary 必然 UnsatisfiedLinkError。直接暴露真实原因。
+                    val msg = "DexClassLoader 被系统拒绝: ${denied.message}"
+                    lastInitError = msg
+                    recordTrace(msg)
+                    throw IllegalStateException(msg)
                 }
                 val hCls = classLoader.loadClass("com.xunlei.downloadlib.XLTaskHelper")
                 hCls.getDeclaredMethod("init", Context::class.java).invoke(null, context)
@@ -301,12 +283,13 @@ class XunleiEngine(private val context: Context) : TorrentEngine {
             "进程=${if (process64) "64 位" else "32 位"}; 设备=$deviceAbis" +
                 if (process64) "（64 位进程无法加载 armeabi-v7a 的迅雷原生库）" else "",
         )
+        // 只检查文件存在性：绝不能在这里 loadLibrary，否则会把 .so 绑到宿主 ClassLoader，
+        // 导致 SDK 的 DexClassLoader 再加载时报 "already opened by ClassLoader"。
         val extracted = nativeLibPresent()
-        val loadable = libraryLoadable()
         items += SelfCheckItem(
             "原生库 libxl_thunder_sdk.so",
-            extracted || loadable,
-            if (extracted) nativePath.absolutePath else if (loadable) "从 APK 内直接映射加载成功" else "缺失且无法加载（设备可能仅支持 64 位）",
+            extracted,
+            if (extracted) nativePath.absolutePath else "缺失（请勿手动预加载，SDK 会自行从该目录加载）",
         )
         items += SelfCheckItem("SDK dex 资产", dexAssetPresent(), SDK_DEX_ASSET)
         val dexFile = File(context.filesDir, SDK_DEX_ASSET)
