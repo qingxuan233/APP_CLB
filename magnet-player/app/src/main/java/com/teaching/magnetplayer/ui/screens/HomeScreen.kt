@@ -226,35 +226,50 @@ fun HomeScreen(
                             }
                         },
                     )
-                    Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        Button(
-                            enabled = !busy && linkInput.isNotBlank(),
-                            onClick = { vm.createLinkTask(linkInput) },
-                            modifier = Modifier.weight(1f),
-                        ) {
-                            Icon(Icons.Rounded.Search, contentDescription = null, modifier = Modifier.size(18.dp))
-                            Spacer(modifier = Modifier.width(4.dp))
-                            Text("解析磁力")
-                        }
+                    // 主操作独占一行，避免窄屏时文字被挤成竖排
+                    Button(
+                        enabled = !busy && linkInput.isNotBlank(),
+                        onClick = { vm.createLinkTask(linkInput) },
+                        modifier = Modifier.fillMaxWidth().height(48.dp),
+                        shape = RoundedCornerShape(14.dp),
+                    ) {
+                        Icon(Icons.Rounded.Search, contentDescription = null, modifier = Modifier.size(20.dp))
+                        Spacer(modifier = Modifier.width(8.dp))
+                        Text("解析磁力", fontWeight = FontWeight.SemiBold)
+                    }
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    ) {
                         FilledTonalButton(
                             enabled = !busy && linkInput.isNotBlank(),
                             onClick = { vm.createLinkTask(linkInput, autoPlay = false, onSuccess = onNavigateTasks) },
+                            modifier = Modifier.weight(1f).height(44.dp),
+                            contentPadding = PaddingValues(horizontal = 8.dp),
                         ) {
                             Icon(Icons.Rounded.AddLink, contentDescription = null, modifier = Modifier.size(18.dp))
-                            Spacer(modifier = Modifier.width(4.dp))
-                            Text("下载")
+                            Spacer(modifier = Modifier.width(6.dp))
+                            Text("加入下载", maxLines = 1)
                         }
                         OutlinedButton(
                             enabled = !busy,
                             onClick = { torrentPicker.launch(arrayOf("application/x-bittorrent", "application/octet-stream", "*/*")) },
+                            modifier = Modifier.weight(1f).height(44.dp),
+                            contentPadding = PaddingValues(horizontal = 8.dp),
                         ) {
-                            Icon(Icons.Rounded.FolderOpen, contentDescription = "选择种子文件", modifier = Modifier.size(18.dp))
+                            Icon(Icons.Rounded.FolderOpen, contentDescription = null, modifier = Modifier.size(18.dp))
+                            Spacer(modifier = Modifier.width(6.dp))
+                            Text("种子", maxLines = 1)
                         }
                         OutlinedButton(
                             enabled = !busy,
                             onClick = { videoPicker.launch(arrayOf("video/*")) },
+                            modifier = Modifier.weight(1f).height(44.dp),
+                            contentPadding = PaddingValues(horizontal = 8.dp),
                         ) {
-                            Icon(Icons.Rounded.VideoFile, contentDescription = "打开本地视频", modifier = Modifier.size(18.dp))
+                            Icon(Icons.Rounded.VideoFile, contentDescription = null, modifier = Modifier.size(18.dp))
+                            Spacer(modifier = Modifier.width(6.dp))
+                            Text("本地视频", maxLines = 1)
                         }
                     }
                 }
@@ -272,9 +287,8 @@ fun HomeScreen(
                 }
                 item {
                     AssistChip(
-                        onClick = { },
-                        enabled = false,
-                        label = { Text("内核：$engineName") },
+                        onClick = { vm.runSelfCheck() },
+                        label = { Text("内核：$engineName", maxLines = 1) },
                     )
                 }
                 items(QUICK_SAMPLES) { sample ->

@@ -65,7 +65,18 @@ class XunleiEngine(private val context: Context) : TorrentEngine {
         false
     }
 
-    override fun isAvailable(): Boolean = nativeLibPresent() && dexAssetPresent()
+    @Volatile
+    private var libraryProbe: Boolean? = null
+
+    /** 真实探测：解压到 nativeLibraryDir 或直接 System.loadLibrary 成功，两者满足其一即可。 */
+    private fun libraryLoadable(): Boolean {
+        libraryProbe?.let { return it }
+        val ok = runCatching { System.loadLibrary("xl_thunder_sdk"); true }.getOrDefault(false)
+        libraryProbe = ok
+        return ok
+    }
+
+    override fun isAvailable(): Boolean = dexAssetPresent() && (nativeLibPresent() || libraryLoadable())
 
     private fun ensureDexFile(): File {
         val out = File(context.filesDir, SDK_DEX_ASSET)
@@ -245,7 +256,13 @@ class XunleiEngine(private val context: Context) : TorrentEngine {
         val nativePath = File(context.applicationInfo.nativeLibraryDir, "libxl_thunder_sdk.so")
         val items = mutableListOf<SelfCheckItem>()
         items += SelfCheckItem("设备 ABI 含 armeabi-v7a", Build.SUPPORTED_ABIS.contains("armeabi-v7a"), Build.SUPPORTED_ABIS.joinToString("/"))
-        items += SelfCheckItem("原生库 libxl_thunder_sdk.so", nativeLibPresent(), nativePath.absolutePath)
+        val extracted = nativeLibPresent()
+        val loadable = libraryLoadable()
+        items += SelfCheckItem(
+            "原生库 libxl_thunder_sdk.so",
+            extracted || loadable,
+            if (extracted) nativePath.absolutePath else if (loadable) "从 APK 内直接映射加载成功" else "缺失且无法加载（设备可能仅支持 64 位）",
+        )
         items += SelfCheckItem("SDK dex 资产", dexAssetPresent(), SDK_DEX_ASSET)
         val initOk = init()
         items += SelfCheckItem("XLTaskHelper.init", initOk, lastInitError ?: "SDK $sdkVersion 已就绪")

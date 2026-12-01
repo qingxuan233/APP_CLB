@@ -13,8 +13,8 @@ android {
         applicationId = "com.teaching.magnetplayer"
         minSdk = 23
         targetSdk = 35
-        versionCode = 11
-        versionName = "2.7.1"
+        versionCode = 15
+        versionName = "2.9.1"
         // 迅雷 P2P SDK 仅有 armeabi-v7a 原生库，此处如实声明
         ndk { abiFilters += listOf("armeabi-v7a") }
     }
@@ -40,6 +40,9 @@ android {
     }
     packaging {
         resources { excludes += setOf("/META-INF/{AL2.0,LGPL2.1}", "/META-INF/*.version") }
+        // 迅雷 SDK 依赖 nativeLibraryDir 下真实存在的 .so：强制解压，避免 AGP 默认的
+        // extractNativeLibs=false 让 "原生库是否存在" 检测与 SDK 自身加载都失效
+        jniLibs { useLegacyPackaging = true }
     }
     lint { abortOnError = false }
     testOptions {

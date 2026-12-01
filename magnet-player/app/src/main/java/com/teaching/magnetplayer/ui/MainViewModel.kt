@@ -35,6 +35,12 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 
+internal fun String.shortLabel(): String = when (this) {
+    "xunlei" -> "迅雷 P2P"
+    "pure" -> "内置 BT"
+    else -> "演示内核"
+}
+
 enum class TaskFilter(val label: String) {
     ALL("全部"),
     ACTIVE("下载中"),
@@ -195,8 +201,14 @@ class MainViewModel(
 
     /** 当前生效内核名称（用于首页标识 + 排障）。 */
     val engineName: StateFlow<String> = controller.activeEngine
-        .map { it.displayName }
-        .stateIn(viewModelScope, SharingStarted.Eagerly, controller.activeEngine.value.displayName)
+        .map { engine ->
+            when (engine.id) {
+                "xunlei" -> "迅雷 P2P"
+                "pure" -> "内置 BT"
+                else -> "演示内核"
+            }
+        }
+        .stateIn(viewModelScope, SharingStarted.Eagerly, controller.activeEngine.value.id.shortLabel())
 
     /** 长文本错误（可复制），用于替代 Toast 展示真正的失败原因。 */
     private val _errorText = MutableStateFlow<String?>(null)
