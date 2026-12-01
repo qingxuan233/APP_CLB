@@ -108,6 +108,7 @@ import androidx.media3.ui.PlayerView
 import com.teaching.magnetplayer.App
 import com.teaching.magnetplayer.data.TaskEntity
 import com.teaching.magnetplayer.ui.player.PlayerGestureOverlay
+import com.teaching.magnetplayer.ui.player.rememberPlayerUiState
 import com.teaching.magnetplayer.ui.player.PlayerHudOverlay
 import com.teaching.magnetplayer.ui.player.TrackPickerDialog
 import com.teaching.magnetplayer.engine.TaskState
@@ -319,6 +320,7 @@ private fun PlayerScreen(
     val context = LocalContext.current
     val audioManager = remember { context.getSystemService(Context.AUDIO_SERVICE) as AudioManager }
     val activity = context as? ComponentActivity
+    val ui = rememberPlayerUiState()
 
     var showControls by remember { mutableStateOf(true) }
     var locked by remember { mutableStateOf(false) }
@@ -329,10 +331,6 @@ private fun PlayerScreen(
     var retryingStream by remember { mutableStateOf(false) }
     var showDiag by remember { mutableStateOf(false) }
 
-    var currentPos by remember { mutableLongStateOf(player.currentPosition.coerceAtLeast(0L)) }
-    var duration by remember { mutableLongStateOf(player.duration.coerceAtLeast(0L)) }
-    var isDraggingSeek by remember { mutableStateOf(false) }
-    var dragSeekPos by remember { mutableLongStateOf(0L) }
 
     var playbackSpeed by remember { mutableFloatStateOf(initialSpeed) }
     var isLongPressBoost by remember { mutableStateOf(false) }
@@ -353,7 +351,7 @@ private fun PlayerScreen(
                     errorMsg = null
                     retryingStream = false
                     retryAttempt = 0
-                    duration = player.duration.coerceAtLeast(0L)
+                    ui.duration = player.duration.coerceAtLeast(0L)
                 }
             }
             override fun onTracksChanged(newTracks: Tracks) { tracks = newTracks }
@@ -383,12 +381,12 @@ private fun PlayerScreen(
     LaunchedEffect(player) {
         var tick = 0
         while (true) {
-            if (!isDraggingSeek) {
-                currentPos = player.currentPosition.coerceAtLeast(0L)
-                duration = player.duration.coerceAtLeast(0L)
+            if (!ui.isDraggingSeek) {
+                ui.currentPos = player.currentPosition.coerceAtLeast(0L)
+                ui.duration = player.duration.coerceAtLeast(0L)
             }
-            if (++tick % 10 == 0 && duration > 0L) {
-                onSavePosition(currentPos, duration)
+            if (++tick % 10 == 0 && ui.duration > 0L) {
+                onSavePosition(ui.currentPos, ui.duration)
             }
             delay(500L)
         }
@@ -500,7 +498,7 @@ private fun PlayerScreen(
                             },
                         )
                     }
-                    .pointerInput(locked, duration) {
+                    .pointerInput(locked, ui.duration) {
                         var mode = 0
                         var startPos = 0L
                         var startBrightness = 0.5f
@@ -526,12 +524,12 @@ private fun PlayerScreen(
                                     else if (change.position.x < w * 0.5f) 2 else 3
                                 }
                                 when (mode) {
-                                    1 -> if (duration > 0L) {
-                                        isDraggingSeek = true
+                                    1 -> if (ui.duration > 0L) {
+                                        ui.isDraggingSeek = true
                                         val deltaMs = ((dragAmount.x / w) * 90_000L).toLong()
-                                        val base = if (dragSeekPos > 0L) dragSeekPos else startPos
-                                        dragSeekPos = (base + deltaMs).coerceIn(0L, duration)
-                                        gestureBadge = "${Format.duration(dragSeekPos)} / ${Format.duration(duration)}"
+                                        val base = if (ui.dragSeekPos > 0L) ui.dragSeekPos else startPos
+                                        ui.dragSeekPos = (base + deltaMs).coerceIn(0L, ui.duration)
+                                        gestureBadge = "${Format.duration(ui.dragSeekPos)} / ${Format.duration(ui.duration)}"
                                     }
                                     2 -> {
                                         startBrightness = (startBrightness - dragAmount.y / h).coerceIn(0.05f, 1.0f)
@@ -554,16 +552,16 @@ private fun PlayerScreen(
                                 }
                             },
                             onDragEnd = {
-                                if (mode == 1 && isDraggingSeek) {
-                                    player.seekTo(dragSeekPos)
-                                    isDraggingSeek = false
-                                    dragSeekPos = 0L
+                                if (mode == 1 && ui.isDraggingSeek) {
+                                    player.seekTo(ui.dragSeekPos)
+                                    ui.isDraggingSeek = false
+                                    ui.dragSeekPos = 0L
                                 }
                                 mode = 0
                             },
                             onDragCancel = {
-                                isDraggingSeek = false
-                                dragSeekPos = 0L
+                                ui.isDraggingSeek = false
+                                ui.dragSeekPos = 0L
                                 mode = 0
                             },
                         )
@@ -640,24 +638,24 @@ private fun PlayerScreen(
                         title = title,
                         liveTask = liveTask,
                         isPlaying = isPlaying,
-                        currentPos = if (isDraggingSeek) dragSeekPos else currentPos,
-                        duration = duration,
+                        currentPos = if (ui.isDraggingSeek) ui.dragSeekPos else ui.currentPos,
+                        duration = ui.duration,
                         playbackSpeed = playbackSpeed,
                         resizeLabel = ResizePreset.entries[resizeIndex].label,
                         onBack = onBack,
                         onLock = { locked = true },
                         onTogglePlay = { if (player.isPlaying) player.pause() else player.play() },
                         onSeekBy = { delta ->
-                            val max = duration.takeIf { it > 0 } ?: Long.MAX_VALUE
+                            val max = ui.duration.takeIf { it > 0 } ?: Long.MAX_VALUE
                             player.seekTo((player.currentPosition + delta).coerceIn(0L, max))
                         },
                         onScrub = { newPos ->
-                            isDraggingSeek = true
-                            dragSeekPos = newPos
+                            ui.isDraggingSeek = true
+                            ui.dragSeekPos = newPos
                         },
                         onScrubFinish = {
-                            player.seekTo(dragSeekPos)
-                            isDraggingSeek = false
+                            player.seekTo(ui.dragSeekPos)
+                            ui.isDraggingSeek = false
                         },
                         onCycleResize = { resizeIndex = (resizeIndex + 1) % ResizePreset.entries.size },
                         onOpenSpeed = { showSpeedDialog = true },
