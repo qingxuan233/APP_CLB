@@ -130,12 +130,27 @@ class RangeStreamServer(private val resolver: (Long, Int) -> StreamSource?) {
                 val want = minOf(chunk.toLong(), end - offset + 1L).toInt()
                 val data = source.read(offset, want)
                 if (data == null || data.isEmpty()) {
-                    // 数据未就绪：若能重试就重试，否则断开让播放器重连
-                    break
+                    // 单次未就绪不再直接断流：再等两轮，避免播放器被判 EOF 而卡顿
+                    var retried = false
+                    for (attempt in 0 until 2) {
+                        Thread.sleep(1200L)
+                        val retry = source.read(offset, want)
+                        if (retry != null && retry.isNotEmpty()) {
+                            retried = true
+                            out.write(retry)
+                            out.flush()
+                            offset += retry.size
+                            break
+                        }
+                    }
+                    if (!retried) break
+                    continue
                 }
                 out.write(data)
                 out.flush()
                 offset += data.size
+                // 关键：让下载器的播放头跟着实际读取位置前进（长连接内也持续对齐）
+                source.seek(offset)
             }
         }
     }

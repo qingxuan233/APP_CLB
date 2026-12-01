@@ -157,10 +157,10 @@ class PlayerActivity : ComponentActivity() {
 
         val loadControl = DefaultLoadControl.Builder()
             .setBufferDurationsMs(
-                15_000, // minBufferMs
-                60_000, // maxBufferMs
+                8_000,  // minBufferMs（边下边播：降低起播门槛，减少长时间转圈）
+                90_000, // maxBufferMs（允许更长的抗抖动缓冲）
                 1_000,  // bufferForPlaybackMs（边下边播快速起播）
-                2_500,  // bufferForPlaybackAfterRebufferMs
+                2_000,  // bufferForPlaybackAfterRebufferMs
             )
             .build()
 
