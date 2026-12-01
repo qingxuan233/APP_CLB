@@ -215,6 +215,7 @@ class MainViewModel(
     val errorText: StateFlow<String?> = _errorText.asStateFlow()
 
     fun dismissError() { _errorText.value = null }
+    fun dismissSelfCheck() { _selfCheck.value = null }
 
     private val _selfCheck = MutableStateFlow<List<com.teaching.magnetplayer.engine.SelfCheckItem>?>(null)
     val selfCheck: StateFlow<List<com.teaching.magnetplayer.engine.SelfCheckItem>?> = _selfCheck.asStateFlow()
@@ -225,13 +226,9 @@ class MainViewModel(
             _busy.value = true
             val items = runCatching { controller.runSelfCheck() }.getOrDefault(emptyList())
             _selfCheck.value = items
-            val failed = items.filter { !it.ok }
-            val msg = if (failed.isEmpty()) {
-                "自检通过（${items.size} 项）"
-            } else {
-                "自检失败：" + failed.joinToString("；") { "${it.step}（${it.detail}）" }
-            }
-            _events.tryEmit(UiEvent.Toast(msg))
+            // 结果交给弹窗展示（长文本 Toast 会遮住底部导航）
+            val failed = items.count { !it.ok }
+            _events.tryEmit(UiEvent.Toast(if (failed == 0) "自检通过（${items.size} 项）" else "自检有 $failed 项异常，点开查看"))
             _busy.value = false
         }
     }

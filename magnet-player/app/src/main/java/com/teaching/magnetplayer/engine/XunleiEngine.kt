@@ -31,7 +31,7 @@ class XunleiEngine(private val context: Context) : TorrentEngine {
     override val displayName: String = "迅雷 P2P 内核"
 
     private val lock = Any()
-    private var loader: DexClassLoader? = null
+    private var loader: ClassLoader? = null
     private var helperClass: Class<*>? = null
     private var managerClass: Class<*>? = null
     private var helper: Any? = null
@@ -87,6 +87,17 @@ class XunleiEngine(private val context: Context) : TorrentEngine {
         return out
     }
 
+    /** 兼容 API < 26：落盘后必须设为只读，否则 Android 14+ 会拒绝加载可写 dex。 */
+    private fun ensureReadOnlyDexFile(): File {
+        val out = ensureDexFile()
+        runCatching {
+            out.setReadable(true, true)
+            out.setWritable(false, false)
+            out.setExecutable(false, false)
+        }
+        return out
+    }
+
     private fun ensureTrailingSlash(dir: String): String = if (dir.endsWith("/")) dir else "$dir/"
 
     override suspend fun init(): Boolean = withContext(Dispatchers.IO) {
@@ -100,13 +111,23 @@ class XunleiEngine(private val context: Context) : TorrentEngine {
             }
             val start = System.currentTimeMillis()
             try {
-                val dex = ensureDexFile()
-                val classLoader = DexClassLoader(
-                    dex.absolutePath,
-                    context.codeCacheDir.absolutePath,
-                    context.applicationInfo.nativeLibraryDir,
-                    context.classLoader,
-                )
+                // Android 14（targetSdk 34+）禁止从“可写文件”加载 DEX：
+                //   SecurityException: Writable dex file ... is not allowed.
+                // API 26+ 直接用 InMemoryDexClassLoader（内存字节，无需落盘）；
+                // 低版本才落盘，并且必须把 dex 置为只读。
+                val classLoader: ClassLoader = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                    val bytes = context.assets.open(SDK_DEX_ASSET).use { it.readBytes() }
+                    recordTrace("InMemoryDexClassLoader: ${bytes.size} bytes")
+                    dalvik.system.InMemoryDexClassLoader(java.nio.ByteBuffer.wrap(bytes), context.classLoader)
+                } else {
+                    val dex = ensureReadOnlyDexFile()
+                    DexClassLoader(
+                        dex.absolutePath,
+                        context.codeCacheDir.absolutePath,
+                        context.applicationInfo.nativeLibraryDir,
+                        context.classLoader,
+                    )
+                }
                 val hCls = classLoader.loadClass("com.xunlei.downloadlib.XLTaskHelper")
                 hCls.getDeclaredMethod("init", Context::class.java).invoke(null, context)
                 val hInstance = hCls.getDeclaredMethod("instance", Context::class.java).invoke(null, context)
@@ -137,7 +158,7 @@ class XunleiEngine(private val context: Context) : TorrentEngine {
         }
     }
 
-    private fun queryLibVersion(cl: DexClassLoader, mCls: Class<*>, mInst: Any?): String = try {
+    private fun queryLibVersion(cl: ClassLoader, mCls: Class<*>, mInst: Any?): String = try {
         if (mInst == null) "未知" else {
             val verCls = cl.loadClass("com.xunlei.downloadlib.parameter.GetDownloadLibVersion")
             val verObj = verCls.getDeclaredConstructor().newInstance()
@@ -255,7 +276,14 @@ class XunleiEngine(private val context: Context) : TorrentEngine {
     override suspend fun selfCheck(): List<SelfCheckItem> = withContext(Dispatchers.IO) {
         val nativePath = File(context.applicationInfo.nativeLibraryDir, "libxl_thunder_sdk.so")
         val items = mutableListOf<SelfCheckItem>()
-        items += SelfCheckItem("设备 ABI 含 armeabi-v7a", Build.SUPPORTED_ABIS.contains("armeabi-v7a"), Build.SUPPORTED_ABIS.joinToString("/"))
+        val process64 = android.os.Process.is64Bit()
+        val deviceAbis = Build.SUPPORTED_ABIS.joinToString("/")
+        items += SelfCheckItem(
+            "进程/设备 ABI",
+            !process64,
+            "进程=${if (process64) "64 位" else "32 位"}; 设备=$deviceAbis" +
+                if (process64) "（64 位进程无法加载 armeabi-v7a 的迅雷原生库）" else "",
+        )
         val extracted = nativeLibPresent()
         val loadable = libraryLoadable()
         items += SelfCheckItem(

@@ -13,6 +13,8 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -91,6 +93,7 @@ fun HomeScreen(
     val resolveProgress by vm.resolveProgress.collectAsStateWithLifecycle()
     val engineName by vm.engineName.collectAsStateWithLifecycle()
     val errorText by vm.errorText.collectAsStateWithLifecycle()
+    val selfCheck by vm.selfCheck.collectAsStateWithLifecycle()
     val clipboardCandidate by vm.clipboardCandidate.collectAsStateWithLifecycle()
     val clipboard = LocalClipboardManager.current
 
@@ -179,6 +182,42 @@ fun HomeScreen(
                         )
                     }
                 }
+            }
+        }
+
+        if (selfCheck != null) {
+            item {
+                androidx.compose.material3.AlertDialog(
+                    onDismissRequest = { vm.dismissSelfCheck() },
+                    title = { Text("引擎自检") },
+                    text = {
+                        Column(
+                            modifier = Modifier
+                                .heightIn(max = 420.dp)
+                                .verticalScroll(androidx.compose.foundation.rememberScrollState()),
+                            verticalArrangement = Arrangement.spacedBy(6.dp),
+                        ) {
+                            selfCheck!!.forEach { item ->
+                                Text(
+                                    (if (item.ok) "✓ " else "✗ ") + item.step,
+                                    style = MaterialTheme.typography.bodyMedium,
+                                    fontWeight = FontWeight.SemiBold,
+                                    color = if (item.ok) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.error,
+                                )
+                                Text(item.detail, style = MaterialTheme.typography.bodySmall)
+                            }
+                        }
+                    },
+                    confirmButton = {
+                        androidx.compose.material3.TextButton(onClick = {
+                            val text = selfCheck!!.joinToString("\n") { "${if (it.ok) "OK" else "FAIL"} ${it.step}: ${it.detail}" }
+                            clipboard.setText(androidx.compose.ui.text.AnnotatedString(text))
+                        }) { Text("复制") }
+                    },
+                    dismissButton = {
+                        androidx.compose.material3.TextButton(onClick = { vm.dismissSelfCheck() }) { Text("关闭") }
+                    },
+                )
             }
         }
 
