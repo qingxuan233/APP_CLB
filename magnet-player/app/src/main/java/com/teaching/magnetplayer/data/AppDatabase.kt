@@ -251,6 +251,8 @@ abstract class AppDatabase : RoomDatabase() {
         fun create(context: Context): AppDatabase =
             Room.databaseBuilder(context, AppDatabase::class.java, "magnet-player.db")
                 .addMigrations(MIGRATION_1_2, MIGRATION_2_3)
+                // 旧版本 schema 与当前不一致时直接重建：宁可丢失历史任务，也不能启动即崩溃
+                .fallbackToDestructiveMigration()
                 .build()
     }
 }
