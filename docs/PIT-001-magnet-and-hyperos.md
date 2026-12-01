@@ -33,6 +33,16 @@
 
 - 修复：`DefaultLoadErrorHandlingPolicy(10)` + 起播自动重试 4 次 + 诊断面板（URL/错误码）。
 
+## P8. 内置开源 BT 内核：磁力必须“先拿到 info 字典”
+
+- 现象：只带 `xt=urn:btih:`、没有 `tr=` 的磁力（例如
+  `magnet:?xt=urn:btih:7306cee4e4145438a5523fbdea309b241ad1a3df`）无法从任何 HTTP tracker 拿到 peer，
+  闭源 SDK 之外的实现若无 DHT 就永远解析不出文件列表。
+- 结论：元数据解析是三件事的组合——**tracker 公告 → DHT get_peers → ut_metadata(BEP-9) 拉取 info 字典**，
+  最后必须用 `SHA-1(info字节) == infohash` 校验，否则拿到的就是错的种子。
+- 实现：`p2p/BtCore.kt`（HTTP/UDP tracker、极简 DHT、peer 握手 + 扩展协议、ut_metadata 组装与校验）。
+- 局限：本机网络下多数公共 tracker 超时/403，无法在此验证真实网络的可用性；需真机 + 有做种的种子复测。
+
 ## P7. 内置 bencode 解析：infoHash 区间与“字符串长度前缀”陷阱
 
 - 现象 A：单元测试解析出的种子名为 `MyShowe`，比期望多一个尾字符。

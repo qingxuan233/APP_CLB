@@ -379,8 +379,11 @@ class TaskController(
         _bandwidthSamples.value = (_bandwidthSamples.value + sample).takeLast(60)
     }
 
-    private fun engineById(id: String): TorrentEngine =
-        if (id == "mock") engineHolder.mockEngine else engineHolder.xunleiEngine
+    private fun engineById(id: String): TorrentEngine = when (id) {
+        "mock" -> engineHolder.mockEngine
+        "pure" -> engineHolder.pureEngine
+        else -> engineHolder.xunleiEngine
+    }
 
     // ==================== 任务控制 ====================
 

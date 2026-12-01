@@ -11,6 +11,7 @@ import kotlinx.coroutines.flow.asStateFlow
 class EngineHolder(context: Context) {
 
     val xunleiEngine = XunleiEngine(context)
+    val pureEngine = PureEngine(context)
     val mockEngine = MockEngine(context)
 
     private val _mode = MutableStateFlow(EngineMode.AUTO)
@@ -27,7 +28,8 @@ class EngineHolder(context: Context) {
     }
 
     private fun resolve(mode: EngineMode): TorrentEngine = when (mode) {
-        EngineMode.AUTO -> if (xunleiEngine.isAvailable()) xunleiEngine else mockEngine
+        EngineMode.AUTO -> if (xunleiEngine.isAvailable()) xunleiEngine else pureEngine
+        EngineMode.PURE -> pureEngine
         EngineMode.XUNLEI -> xunleiEngine
         EngineMode.MOCK -> mockEngine
     }

@@ -28,6 +28,7 @@ enum class TaskState(val label: String) {
 
 enum class EngineMode(val label: String) {
     AUTO("自动（优先迅雷）"),
+    PURE("内置 BT 内核（全 ABI）"),
     XUNLEI("强制迅雷 SDK"),
     MOCK("演示内核（本地流）"),
 }
