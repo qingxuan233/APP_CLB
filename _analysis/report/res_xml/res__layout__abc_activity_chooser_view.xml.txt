@@ -1,0 +1,8 @@
+<view xmlns:android="http://schemas.android.com/apk/res/android" android:layout_gravity="0x00000011" android:id="@7F090022" android:layout_width="-2" android:layout_height="-1" class="android.support.v7.widget.ActivityChooserView$InnerLayout" style="?7F040023">
+  <FrameLayout android:layout_gravity="0x00000011" android:id="@7F090099" android:background="?7F040003" android:paddingLeft="12.000000dip" android:paddingTop="2.000000dip" android:paddingRight="12.000000dip" android:paddingBottom="2.000000dip" android:focusable="true" android:addStatesFromChildren="true" android:layout_width="-2" android:layout_height="-1">
+    <ImageView android:layout_gravity="0x00000011" android:id="@7F0900B4" android:layout_width="32.000000dip" android:layout_height="32.000000dip" android:scaleType="3" android:adjustViewBounds="true"/>
+  </FrameLayout>
+  <FrameLayout android:layout_gravity="0x00000011" android:id="@7F090082" android:background="?7F040003" android:paddingLeft="12.000000dip" android:paddingTop="2.000000dip" android:paddingRight="12.000000dip" android:paddingBottom="2.000000dip" android:focusable="true" android:addStatesFromChildren="true" android:layout_width="-2" android:layout_height="-1">
+    <ImageView android:layout_gravity="0x00000011" android:id="@7F0900B4" android:layout_width="32.000000dip" android:layout_height="32.000000dip" android:scaleType="3" android:adjustViewBounds="true"/>
+  </FrameLayout>
+</view>

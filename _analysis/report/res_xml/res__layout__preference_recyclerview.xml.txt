@@ -1,0 +1,1 @@
+<android.support.v7.widget.RecyclerView xmlns:android="http://schemas.android.com/apk/res/android" android:id="@7F09011C" android:paddingTop="0.000000dip" android:paddingBottom="0.000000dip" android:clipToPadding="false" android:layout_width="-1" android:layout_height="-1" style="?7F04021E"/>

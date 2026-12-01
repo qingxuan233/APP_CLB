@@ -1,0 +1,6 @@
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:layout_width="-1" android:layout_height="-2">
+  <LinearLayout android:gravity="0x00000010" android:orientation="0" android:background="@7F080070" android:layout_width="-1" android:layout_height="-2">
+    <me.zhanghai.android.materialprogressbar.MaterialProgressBar android:layout_width="-2" android:layout_height="-2" android:tint="#B3FFFFFF" app:mpb_tintMode="9"/>
+    <TextView android:textAppearance="?android:01010041" android:textColor="@android:0106000B" android:id="@7F090089" android:layout_width="-2" android:layout_height="-2" android:layout_marginLeft="15.000000dip" android:text="加载中..."/>
+  </LinearLayout>
+</FrameLayout>

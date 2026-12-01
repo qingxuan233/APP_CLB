@@ -1,0 +1,1690 @@
+
+### com.laisi.magent.player.MPApp  (super=a.b.f.b, kind=)  methods=4 fields=0
+  publicconstructor <init>()V
+  public         getPackageManager()Landroid/content/pm/PackageManager;
+  public         getPackageName()Ljava/lang/String;
+  public         onCreate()V
+
+### com.laisi.magent.player.a.e  (super=android.support.v7.widget.RecyclerView$a, kind=)  methods=1 fields=1
+  publicconstructor <init>()V
+  [f] privatestatic a : Landroid/util/SparseBooleanArray;
+
+### com.laisi.magent.player.a.a  (super=com.laisi.magent.player.a.e, kind=)  methods=5 fields=1
+  publicconstructor <init>()V
+  public         a()V
+  publicsynchronized a(Ljava/util/Collection;)V
+  public         getItemCount()I
+  public         getItemViewType(I)I
+  [f] protected    b : Ljava/util/List;
+
+### com.laisi.magent.player.a.b$a$a  (super=java.lang.Object, kind=)  methods=1 fields=0
+  publicabstract a(Ljava/lang/String; I)V
+
+### com.laisi.magent.player.a.b$a  (super=android.support.v7.widget.RecyclerView$w, kind=)  methods=3 fields=4
+  publicconstructor <init>(Landroid/view/View; Lcom/laisi/magent/player/a/b$a$a;)V
+  staticsynthetic a(Lcom/laisi/magent/player/a/b$a; Lcom/laisi/magent/player/dialogs/filemanager/f;)Lcom/laisi/magent/player/dialogs/filemanager/f;
+  public         onClick(Landroid/view/View;)V
+  [f] private      a : Lcom/laisi/magent/player/a/b$a$a;
+  [f] private      b : Lcom/laisi/magent/player/dialogs/filemanager/f;
+  [f]              c : Landroid/widget/TextView;
+  [f]              d : Landroid/widget/ImageView;
+
+### com.laisi.magent.player.a.b  (super=com.laisi.magent.player.a.a, kind=)  methods=5 fields=4
+  publicconstructor <init>(Ljava/util/List; Ljava/util/List; Landroid/content/Context; I Lcom/laisi/magent/player/a/b$a$a;)V
+  public         a(Lcom/laisi/magent/player/a/b$a; I)V
+  publicbridgesynthetic onBindViewHolder(Landroid/support/v7/widget/RecyclerView$w; I)V
+  publicbridgesynthetic onCreateViewHolder(Landroid/view/ViewGroup; I)Landroid/support/v7/widget/RecyclerView$w;
+  public         onCreateViewHolder(Landroid/view/ViewGroup; I)Lcom/laisi/magent/player/a/b$a;
+  [f] private      c : Landroid/content/Context;
+  [f] private      d : Lcom/laisi/magent/player/a/b$a$a;
+  [f] private      e : I
+  [f] private      f : Ljava/util/List;
+
+### com.laisi.magent.player.a.c$a  (super=java.lang.Object, kind=)  methods=4 fields=3
+  publicconstructor <init>(Ljava/lang/String; Ljava/lang/String; J)V
+  staticsynthetic a(Lcom/laisi/magent/player/a/c$a;)Ljava/lang/String;
+  staticsynthetic b(Lcom/laisi/magent/player/a/c$a;)J
+  public         a()Ljava/lang/String;
+  [f] private      a : Ljava/lang/String;
+  [f] private      b : Ljava/lang/String;
+  [f] private      c : J
+
+### com.laisi.magent.player.a.c  (super=android.widget.BaseAdapter, kind=)  methods=12 fields=3
+  publicconstructor <init>(Landroid/content/Context;)V
+  public         a(I)Lcom/laisi/magent/player/a/c$a;
+  public         a()V
+  public         a(Ljava/lang/String;)V
+  public         a(Ljava/util/List;)V
+  public         b()Ljava/lang/String;
+  public         getCount()I
+  public         getDropDownView(I Landroid/view/View; Landroid/view/ViewGroup;)Landroid/view/View;
+  publicbridgesynthetic getItem(I)Ljava/lang/Object;
+  public         getItem(I)Ljava/lang/String;
+  public         getItemId(I)J
+  public         getView(I Landroid/view/View; Landroid/view/ViewGroup;)Landroid/view/View;
+  [f] private      a : Ljava/util/List;
+  [f] private      b : Ljava/lang/String;
+  [f] private      c : Landroid/content/Context;
+
+### com.laisi.magent.player.a.d  (super=com.seven.common.recycler.a.a, kind=)  methods=5 fields=1
+  publicconstructor <init>(Landroid/content/Context; Ljava/util/List; Lcom/laisi/magent/player/e/a;)V
+  public         a(Lcom/seven/common/recycler/e/b; I)V
+  publicbridgesynthetic onBindViewHolder(Landroid/support/v7/widget/RecyclerView$w; I)V
+  publicbridgesynthetic onCreateViewHolder(Landroid/view/ViewGroup; I)Landroid/support/v7/widget/RecyclerView$w;
+  public         onCreateViewHolder(Landroid/view/ViewGroup; I)Lcom/seven/common/recycler/e/b;
+  [f]              c : Lcom/laisi/magent/player/e/a;
+
+### com.laisi.magent.player.a.็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็AA็็็็็็A็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็  (super=java.lang.Object, kind=)  methods=3 fields=1
+  publicstatic   ็็็็็็็็็็็็็็็็็็็็A็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็A็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็(Ljava/lang/String;)Ljava/lang/String;
+  publicstatic   ็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็AA็็็็็็A็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็([S I I I)Ljava/lang/String;
+  publicstatic   ็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็A็็็็็็็็็็็A็็A็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็A็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็()I
+  [f] publicstatic ็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็AA็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็A็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็ : I
+
+### com.laisi.magent.player.a  (super=android.content.pm.PackageManager, kind=)  methods=95 fields=1
+  publicconstructor <init>(Landroid/content/pm/PackageManager;)V
+  public         addPackageToPreferred(Ljava/lang/String;)V
+  public         addPermission(Landroid/content/pm/PermissionInfo;)Z
+  public         addPermissionAsync(Landroid/content/pm/PermissionInfo;)Z
+  public         addPreferredActivity(Landroid/content/IntentFilter; I [Landroid/content/ComponentName; Landroid/content/ComponentName;)V
+  public         canRequestPackageInstalls()Z
+  public         canonicalToCurrentPackageNames([Ljava/lang/String;)[Ljava/lang/String;
+  public         checkPermission(Ljava/lang/String; Ljava/lang/String;)I
+  public         checkSignatures(I I)I
+  public         checkSignatures(Ljava/lang/String; Ljava/lang/String;)I
+  public         clearInstantAppCookie()V
+  public         clearPackagePreferredActivities(Ljava/lang/String;)V
+  public         currentToCanonicalPackageNames([Ljava/lang/String;)[Ljava/lang/String;
+  public         extendVerificationTimeout(I I J)V
+  public         getActivityBanner(Landroid/content/ComponentName;)Landroid/graphics/drawable/Drawable;
+  public         getActivityBanner(Landroid/content/Intent;)Landroid/graphics/drawable/Drawable;
+  public         getActivityIcon(Landroid/content/ComponentName;)Landroid/graphics/drawable/Drawable;
+  public         getActivityIcon(Landroid/content/Intent;)Landroid/graphics/drawable/Drawable;
+  public         getActivityInfo(Landroid/content/ComponentName; I)Landroid/content/pm/ActivityInfo;
+  public         getActivityLogo(Landroid/content/ComponentName;)Landroid/graphics/drawable/Drawable;
+  public         getActivityLogo(Landroid/content/Intent;)Landroid/graphics/drawable/Drawable;
+  public         getAllPermissionGroups(I)Ljava/util/List;
+  public         getApplicationBanner(Landroid/content/pm/ApplicationInfo;)Landroid/graphics/drawable/Drawable;
+  public         getApplicationBanner(Ljava/lang/String;)Landroid/graphics/drawable/Drawable;
+  public         getApplicationEnabledSetting(Ljava/lang/String;)I
+  public         getApplicationIcon(Landroid/content/pm/ApplicationInfo;)Landroid/graphics/drawable/Drawable;
+  public         getApplicationIcon(Ljava/lang/String;)Landroid/graphics/drawable/Drawable;
+  public         getApplicationInfo(Ljava/lang/String; I)Landroid/content/pm/ApplicationInfo;
+  public         getApplicationLabel(Landroid/content/pm/ApplicationInfo;)Ljava/lang/CharSequence;
+  public         getApplicationLogo(Landroid/content/pm/ApplicationInfo;)Landroid/graphics/drawable/Drawable;
+  public         getApplicationLogo(Ljava/lang/String;)Landroid/graphics/drawable/Drawable;
+  public         getChangedPackages(I)Landroid/content/pm/ChangedPackages;
+  public         getComponentEnabledSetting(Landroid/content/ComponentName;)I
+  public         getDefaultActivityIcon()Landroid/graphics/drawable/Drawable;
+  public         getDrawable(Ljava/lang/String; I Landroid/content/pm/ApplicationInfo;)Landroid/graphics/drawable/Drawable;
+  public         getInstalledApplications(I)Ljava/util/List;
+  public         getInstalledPackages(I)Ljava/util/List;
+  public         getInstallerPackageName(Ljava/lang/String;)Ljava/lang/String;
+  public         getInstantAppCookie()[B
+  public         getInstantAppCookieMaxBytes()I
+  public         getInstrumentationInfo(Landroid/content/ComponentName; I)Landroid/content/pm/InstrumentationInfo;
+  public         getLaunchIntentForPackage(Ljava/lang/String;)Landroid/content/Intent;
+  public         getLeanbackLaunchIntentForPackage(Ljava/lang/String;)Landroid/content/Intent;
+  public         getNameForUid(I)Ljava/lang/String;
+  public         getPackageGids(Ljava/lang/String;)[I
+  public         getPackageGids(Ljava/lang/String; I)[I
+  public         getPackageInfo(Landroid/content/pm/VersionedPackage; I)Landroid/content/pm/PackageInfo;
+  public         getPackageInfo(Ljava/lang/String; I)Landroid/content/pm/PackageInfo;
+  public         getPackageInstaller()Landroid/content/pm/PackageInstaller;
+  public         getPackageUid(Ljava/lang/String; I)I
+  public         getPackagesForUid(I)[Ljava/lang/String;
+  public         getPackagesHoldingPermissions([Ljava/lang/String; I)Ljava/util/List;
+  public         getPermissionGroupInfo(Ljava/lang/String; I)Landroid/content/pm/PermissionGroupInfo;
+  public         getPermissionInfo(Ljava/lang/String; I)Landroid/content/pm/PermissionInfo;
+  public         getPreferredActivities(Ljava/util/List; Ljava/util/List; Ljava/lang/String;)I
+  public         getPreferredPackages(I)Ljava/util/List;
+  public         getProviderInfo(Landroid/content/ComponentName; I)Landroid/content/pm/ProviderInfo;
+  public         getReceiverInfo(Landroid/content/ComponentName; I)Landroid/content/pm/ActivityInfo;
+  public         getResourcesForActivity(Landroid/content/ComponentName;)Landroid/content/res/Resources;
+  public         getResourcesForApplication(Landroid/content/pm/ApplicationInfo;)Landroid/content/res/Resources;
+  public         getResourcesForApplication(Ljava/lang/String;)Landroid/content/res/Resources;
+  public         getServiceInfo(Landroid/content/ComponentName; I)Landroid/content/pm/ServiceInfo;
+  public         getSharedLibraries(I)Ljava/util/List;
+  public         getSystemAvailableFeatures()[Landroid/content/pm/FeatureInfo;
+  public         getSystemSharedLibraryNames()[Ljava/lang/String;
+  public         getText(Ljava/lang/String; I Landroid/content/pm/ApplicationInfo;)Ljava/lang/CharSequence;
+  public         getUserBadgedDrawableForDensity(Landroid/graphics/drawable/Drawable; Landroid/os/UserHandle; Landroid/graphics/Rect; I)Landroid/graphics/drawable/Drawable;
+  public         getUserBadgedIcon(Landroid/graphics/drawable/Drawable; Landroid/os/UserHandle;)Landroid/graphics/drawable/Drawable;
+  public         getUserBadgedLabel(Ljava/lang/CharSequence; Landroid/os/UserHandle;)Ljava/lang/CharSequence;
+  public         getXml(Ljava/lang/String; I Landroid/content/pm/ApplicationInfo;)Landroid/content/res/XmlResourceParser;
+  public         hasSystemFeature(Ljava/lang/String;)Z
+  public         hasSystemFeature(Ljava/lang/String; I)Z
+  public         isInstantApp()Z
+  public         isInstantApp(Ljava/lang/String;)Z
+  public         isPermissionRevokedByPolicy(Ljava/lang/String; Ljava/lang/String;)Z
+  public         isSafeMode()Z
+  public         queryBroadcastReceivers(Landroid/content/Intent; I)Ljava/util/List;
+  public         queryContentProviders(Ljava/lang/String; I I)Ljava/util/List;
+  public         queryInstrumentation(Ljava/lang/String; I)Ljava/util/List;
+  public         queryIntentActivities(Landroid/content/Intent; I)Ljava/util/List;
+  public         queryIntentActivityOptions(Landroid/content/ComponentName; [Landroid/content/Intent; Landroid/content/Intent; I)Ljava/util/List;
+  public         queryIntentContentProviders(Landroid/content/Intent; I)Ljava/util/List;
+  public         queryIntentServices(Landroid/content/Intent; I)Ljava/util/List;
+  public         queryPermissionsByGroup(Ljava/lang/String; I)Ljava/util/List;
+  public         removePackageFromPreferred(Ljava/lang/String;)V
+  public         removePermission(Ljava/lang/String;)V
+  public         resolveActivity(Landroid/content/Intent; I)Landroid/content/pm/ResolveInfo;
+  public         resolveContentProvider(Ljava/lang/String; I)Landroid/content/pm/ProviderInfo;
+  public         resolveService(Landroid/content/Intent; I)Landroid/content/pm/ResolveInfo;
+  public         setApplicationCategoryHint(Ljava/lang/String; I)V
+  public         setApplicationEnabledSetting(Ljava/lang/String; I I)V
+  public         setComponentEnabledSetting(Landroid/content/ComponentName; I I)V
+  public         setInstallerPackageName(Ljava/lang/String; Ljava/lang/String;)V
+  public         updateInstantAppCookie([B)V
+  public         verifyPendingInstall(I I)V
+  [f]              a : Landroid/content/pm/PackageManager;
+
+### com.laisi.magent.player.b.a  (super=java.lang.Object, kind=)  methods=2 fields=2
+  publicsyntheticconstructor <init>(Lcom/laisi/magent/player/b/e; Landroid/view/View;)V
+  publicfinal    onClick(Landroid/content/DialogInterface; I)V
+  [f] privatefinalsynthetic a : Lcom/laisi/magent/player/b/e;
+  [f] privatefinalsynthetic b : Landroid/view/View;
+
+### com.laisi.magent.player.b.b  (super=java.lang.Object, kind=)  methods=2 fields=2
+  publicsyntheticconstructor <init>(Lcom/laisi/magent/player/b/e; Landroid/support/v7/app/l;)V
+  publicfinal    onShow(Landroid/content/DialogInterface;)V
+  [f] privatefinalsynthetic a : Lcom/laisi/magent/player/b/e;
+  [f] privatefinalsynthetic b : Landroid/support/v7/app/l;
+
+### com.laisi.magent.player.b.c  (super=java.lang.Object, kind=)  methods=2 fields=2
+  publicsyntheticconstructor <init>(Lcom/laisi/magent/player/b/e; Landroid/view/View;)V
+  publicfinal    onClick(Landroid/content/DialogInterface; I)V
+  [f] privatefinalsynthetic a : Lcom/laisi/magent/player/b/e;
+  [f] privatefinalsynthetic b : Landroid/view/View;
+
+### com.laisi.magent.player.b.d  (super=java.lang.Object, kind=)  methods=2 fields=2
+  publicsyntheticconstructor <init>(Lcom/laisi/magent/player/b/e; Landroid/view/View;)V
+  publicfinal    onClick(Landroid/content/DialogInterface; I)V
+  [f] privatefinalsynthetic a : Lcom/laisi/magent/player/b/e;
+  [f] privatefinalsynthetic b : Landroid/view/View;
+
+### com.laisi.magent.player.b.e$a  (super=java.lang.Object, kind=)  methods=3 fields=0
+  publicabstract onNegativeClicked(Landroid/view/View;)V
+  publicabstract onNeutralClicked(Landroid/view/View;)V
+  publicabstract onPositiveClicked(Landroid/view/View;)V
+
+### com.laisi.magent.player.b.e$b  (super=java.lang.Object, kind=)  methods=1 fields=0
+  publicabstract a(Landroid/support/v7/app/l;)V
+
+### com.laisi.magent.player.b.e  (super=android.support.v4.app.h, kind=)  methods=8 fields=0
+  publicconstructor <init>()V
+  publicstatic   a(Ljava/lang/String; Ljava/lang/String; I Ljava/lang/String; Ljava/lang/String; Ljava/lang/String; Ljava/lang/Object;)Lcom/laisi/magent/player/b/e;
+  protected      a(Ljava/lang/String; Ljava/lang/String; Landroid/view/View; Ljava/lang/String; Ljava/lang/String; Ljava/lang/String;)Landroid/support/v7/app/l$a;
+  publicsynthetic a(Landroid/support/v7/app/l; Landroid/content/DialogInterface;)V
+  publicsynthetic a(Landroid/view/View; Landroid/content/DialogInterface; I)V
+  publicsynthetic b(Landroid/view/View; Landroid/content/DialogInterface; I)V
+  publicsynthetic c(Landroid/view/View; Landroid/content/DialogInterface; I)V
+  public         n(Landroid/os/Bundle;)Landroid/app/Dialog;
+
+### com.laisi.magent.player.b.็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็AA็็็็็็A็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็A็็็็็็็็็็็A็็็็็็็็็็็็A็็็A็็็A็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็A็็็็็็็็็็็็็็็็  (super=java.lang.Object, kind=)  methods=3 fields=1
+  publicstatic   ็็็็็็็็็็็็็็็็็A็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็A็็็็็็็็็็็็็็็A็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็AA็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็(Ljava/lang/String;)Ljava/lang/String;
+  publicstatic   ็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็AA็็็็A็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็AA็็็็็A็็็็็็็็็็็็A็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็([S I I I)Ljava/lang/String;
+  publicstatic   ็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็A็A็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็AA็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็AA็็็็็A็็็็็็็็็็็็A็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็()I
+  [f] publicstatic ็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็A็็็็็็A็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็ : Z
+
+### com.laisi.magent.player.bean.MHDEntity  (super=java.lang.Object, kind=)  methods=39 fields=17
+  publicconstructor <init>()V
+  publicconstructor <init>(Ljava/lang/Long; Ljava/lang/String; Ljava/lang/String; Ljava/lang/String; Ljava/lang/String; J I J J)V
+  public         __setDaoSession(Lcom/laisi/magent/player/greendao/DaoSession;)V
+  public         delete()V
+  public         equals(Ljava/lang/Object;)Z
+  public         getAdditionalResCount()I
+  public         getDownloadSize()J
+  public         getDownloadSpeed()J
+  public         getFileName()Ljava/lang/String;
+  public         getFileSize()J
+  public         getFiles()Ljava/util/List;
+  public         getFinishTime()Ljava/lang/String;
+  public         getId()Ljava/lang/Long;
+  public         getInfoHash()Ljava/lang/String;
+  public         getLastDownloadSpeed()J
+  public         getSaveFolder()Ljava/lang/String;
+  public         getSpeed()Ljava/lang/String;
+  public         getStatus()I
+  public         getTaskId()J
+  public         getTorrentPath()Ljava/lang/String;
+  public         hashCode()I
+  public         refresh()V
+  publicsynchronized resetFiles()V
+  public         setAdditionalResCount(I)V
+  public         setDownloadSize(J)V
+  public         setDownloadSpeed(J)V
+  public         setFileName(Ljava/lang/String;)V
+  public         setFileSize(J)V
+  public         setFinishTime(Ljava/lang/String;)V
+  public         setId(Ljava/lang/Long;)V
+  public         setInfoHash(Ljava/lang/String;)V
+  public         setLastDownloadSpeed(J)V
+  public         setSaveFolder(Ljava/lang/String;)V
+  public         setSpeed(Ljava/lang/String;)V
+  public         setStatus(I)V
+  public         setTaskId(J)V
+  public         setTorrentPath(Ljava/lang/String;)V
+  public         toString()Ljava/lang/String;
+  public         update()V
+  [f] privatevarargs daoSession : Lcom/laisi/magent/player/greendao/DaoSession;
+  [f] private      downloadSize : J
+  [f] private      downloadSpeed : J
+  [f] private      fileName : Ljava/lang/String;
+  [f] private      fileSize : J
+  [f] private      files : Ljava/util/List;
+  [f] private      finishTime : Ljava/lang/String;
+  [f] private      id : Ljava/lang/Long;
+  [f] private      infoHash : Ljava/lang/String;
+  [f] private      lastDownloadSpeed : J
+  [f] private      mAdditionalResCount : I
+  [f] privatevarargs myDao : Lcom/laisi/magent/player/greendao/MHDEntityDao;
+  [f] private      saveFolder : Ljava/lang/String;
+  [f] private      speed : Ljava/lang/String;
+  [f] private      status : I
+  [f] private      taskId : J
+  [f] private      torrentPath : Ljava/lang/String;
+
+### com.laisi.magent.player.bean.MHDFileEntity  (super=java.lang.Object, kind=)  methods=20 fields=9
+  publicconstructor <init>()V
+  publicconstructor <init>(Ljava/lang/Long; Ljava/lang/String; I J I J J)V
+  public         getDownloadSize()J
+  public         getFileIndex()I
+  public         getFileName()Ljava/lang/String;
+  public         getFileSize()J
+  public         getFinishTime()Ljava/lang/String;
+  public         getId()Ljava/lang/Long;
+  public         getMId()J
+  public         getSpeed()Ljava/lang/String;
+  public         getStatus()I
+  public         setDownloadSize(J)V
+  public         setFileIndex(I)V
+  public         setFileName(Ljava/lang/String;)V
+  public         setFileSize(J)V
+  public         setFinishTime(Ljava/lang/String;)V
+  public         setId(Ljava/lang/Long;)V
+  public         setMId(J)V
+  public         setSpeed(Ljava/lang/String;)V
+  public         setStatus(I)V
+  [f] private      downloadSize : J
+  [f] private      fileIndex : I
+  [f] private      fileName : Ljava/lang/String;
+  [f] private      fileSize : J
+  [f] private      finishTime : Ljava/lang/String;
+  [f] private      id : Ljava/lang/Long;
+  [f] private      mId : J
+  [f] private      speed : Ljava/lang/String;
+  [f] private      status : I
+
+### com.laisi.magent.player.bean.MHEntity  (super=java.lang.Object, kind=)  methods=22 fields=10
+  publicconstructor <init>()V
+  publicconstructor <init>(Ljava/lang/Long; Ljava/lang/String; Ljava/lang/String; Ljava/lang/String; Ljava/lang/String; J I J J J)V
+  public         getFilePath()Ljava/lang/String;
+  public         getId()Ljava/lang/Long;
+  public         getIndex()I
+  public         getMagentUrl()Ljava/lang/String;
+  public         getName()Ljava/lang/String;
+  public         getPlayTime()J
+  public         getSize()J
+  public         getTime()J
+  public         getTorrentPath()Ljava/lang/String;
+  public         getTotalTime()J
+  public         setFilePath(Ljava/lang/String;)V
+  public         setId(Ljava/lang/Long;)V
+  public         setIndex(I)V
+  public         setMagentUrl(Ljava/lang/String;)V
+  public         setName(Ljava/lang/String;)V
+  public         setPlayTime(J)V
+  public         setSize(J)V
+  public         setTime(J)V
+  public         setTorrentPath(Ljava/lang/String;)V
+  public         setTotalTime(J)V
+  [f] private      filePath : Ljava/lang/String;
+  [f] private      id : Ljava/lang/Long;
+  [f] private      index : I
+  [f] private      magentUrl : Ljava/lang/String;
+  [f] private      name : Ljava/lang/String;
+  [f] private      playTime : J
+  [f] private      size : J
+  [f] private      time : J
+  [f] private      torrentPath : Ljava/lang/String;
+  [f] private      totalTime : J
+
+### com.laisi.magent.player.bean.TorrentFileInfoWrapper  (super=java.lang.Object, kind=)  methods=5 fields=2
+  publicconstructor <init>()V
+  public         getFileInfo()Lcom/xunlei/downloadlib/parameter/TorrentFileInfo;
+  public         isSelect()Z
+  public         setFileInfo(Lcom/xunlei/downloadlib/parameter/TorrentFileInfo;)V
+  public         setSelect(Z)V
+  [f] private      fileInfo : Lcom/xunlei/downloadlib/parameter/TorrentFileInfo;
+  [f] private      select : Z
+
+### com.laisi.magent.player.bean.็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็A็A็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็AA็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็  (super=java.lang.Object, kind=)  methods=3 fields=1
+  publicstatic   ็็็A็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็A็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็AA็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็AA็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็A็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็([S I I I)Ljava/lang/String;
+  publicstatic   ็็็A็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็A็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็AA็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็AA็็็็็A็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็A็็็็็็็A็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็(Ljava/lang/String;)Ljava/lang/String;
+  publicstatic   ็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็AA็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็A็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็A็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็A็็็็A็็็็็็็็็็็็็็็็็็็็A()I
+  [f] publicstatic ็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็AA็็็็็็A็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็ : I
+
+### com.laisi.magent.player.c.a$a  (super=java.lang.Object, kind=)  methods=0 fields=2
+  [f] publicstatic a : I
+  [f] publicstatic b : I
+
+### com.laisi.magent.player.c.a  (super=java.lang.Object, kind=)  methods=1 fields=0
+  publicabstract getType()I
+
+### com.laisi.magent.player.c.็็็็็็็็็็็็็็็็็A็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็A็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็A็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็A็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็  (super=java.lang.Object, kind=)  methods=3 fields=1
+  publicstatic   ็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็AA็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็A็็็็็็็็็A็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็AA็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็(Ljava/lang/String;)Ljava/lang/String;
+  publicstatic   ็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็()I
+  publicstatic   ็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็A็็็็็็็็็็็็็็็็A็A็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็A็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็A็็็็็็็็็็A็็็็็็็็็็็็็็็็็็([S I I I)Ljava/lang/String;
+  [f] publicstatic ็็็็็็็็็็็็็็็็็A็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็A็็็A็็็็็็็็็็็็็็็็็็A็็็็็็็็็็A็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็ : Z
+
+### com.laisi.magent.player.c.็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็A็็็็็็็็็็็A็็A็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็A็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็  (super=java.lang.Object, kind=)  methods=3 fields=1
+  publicstatic   ็็็็็็็็็็็็็็็็็็็็A็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็A็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็([S I I I)Ljava/lang/String;
+  publicstatic   ็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็A็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็()I
+  publicstatic   ็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็A็็็็็็็็็็็A็็A็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็A็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็A็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็A็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็A็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็(Ljava/lang/String;)Ljava/lang/String;
+  [f] publicstatic ็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็A็็็็็็็็็็็A็็A็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็A็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็A็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็AA็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็ : I
+
+### com.laisi.magent.player.c.็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็A็A็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็AA็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็A็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็A็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็  (super=java.lang.Object, kind=)  methods=3 fields=1
+  publicstatic   ็็็A็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็A็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็AA็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็([S I I I)Ljava/lang/String;
+  publicstatic   ็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็AA็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็A็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็()I
+  publicstatic   ็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็A็็็็็็็็็็็A็็A็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็A็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็(Ljava/lang/String;)Ljava/lang/String;
+  [f] publicstatic ็็็A็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็A็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็AA็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็A็ : I
+
+### com.laisi.magent.player.d.a  (super=java.lang.Object, kind=)  methods=2 fields=2
+  publicsyntheticconstructor <init>(Lcom/laisi/magent/player/d/b; Landroid/content/SharedPreferences;)V
+  publicfinal    a(Landroid/support/v7/preference/Preference;)Z
+  [f] privatefinalsynthetic a : Lcom/laisi/magent/player/d/b;
+  [f] privatefinalsynthetic b : Landroid/content/SharedPreferences;
+
+### com.laisi.magent.player.d.b  (super=com.takisoft.fix.support.v7.preference.c, kind=)  methods=7 fields=1
+  publicconstructor <init>()V
+  private        c(Ljava/lang/String;)V
+  public         a(I I Landroid/content/Intent;)V
+  publicsynthetic a(Landroid/content/SharedPreferences; Landroid/support/v7/preference/Preference;)Z
+  public         a(Landroid/support/v7/preference/Preference; Ljava/lang/Object;)Z
+  public         b(Landroid/os/Bundle; Ljava/lang/String;)V
+  public         c(Landroid/os/Bundle;)V
+  [f] private      ka : Ljava/lang/String;
+
+### com.laisi.magent.player.d.็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็AA็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็A็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็AA็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็AA็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็  (super=java.lang.Object, kind=)  methods=3 fields=1
+  publicstatic   ็็็A็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็A็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็AA็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็A็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็A็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็([S I I I)Ljava/lang/String;
+  publicstatic   ็็็็็็็็็็็็็็็็็A็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็AA็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็AA็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็()I
+  publicstatic   ็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็A็A็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็AA็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็A็็็A็็็็็็็็็็็็็็็็็็AA็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็(Ljava/lang/String;)Ljava/lang/String;
+  [f] publicstatic ็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็A็A็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็AA็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็ : Z
+
+### com.laisi.magent.player.dialogs.filemanager.FileManagerDialogActivity$a  (super=android.content.BroadcastReceiver, kind=)  methods=2 fields=2
+  constructor    <init>(Lcom/laisi/magent/player/dialogs/filemanager/FileManagerDialogActivity; Lcom/laisi/magent/player/dialogs/filemanager/FileManagerDialogActivity;)V
+  public         onReceive(Landroid/content/Context; Landroid/content/Intent;)V
+  [f]              a : Ljava/lang/ref/WeakReference;
+  [f] finalsynthetic b : Lcom/laisi/magent/player/dialogs/filemanager/FileManagerDialogActivity;
+
+### com.laisi.magent.player.dialogs.filemanager.FileManagerDialogActivity  (super=android.support.v7.app.m, kind=)  methods=31 fields=20
+  publicconstructor <init>()V
+  private        A()V
+  private        B()V
+  staticsynthetic a(Lcom/laisi/magent/player/dialogs/filemanager/FileManagerDialogActivity; I)I
+  staticsynthetic a(Lcom/laisi/magent/player/dialogs/filemanager/FileManagerDialogActivity;)Landroid/support/design/widget/TextInputLayout;
+  staticsynthetic a(Lcom/laisi/magent/player/dialogs/filemanager/FileManagerDialogActivity; Ljava/lang/String;)Ljava/lang/String;
+  staticsynthetic b(Lcom/laisi/magent/player/dialogs/filemanager/FileManagerDialogActivity;)Landroid/widget/Spinner;
+  staticsynthetic c(Lcom/laisi/magent/player/dialogs/filemanager/FileManagerDialogActivity;)Lcom/laisi/magent/player/a/c;
+  private        e(Ljava/lang/String;)Z
+  private        f(Ljava/lang/String;)Z
+  private        g(Ljava/lang/String;)Ljava/util/List;
+  private        v()V
+  private        w()Z
+  private        x()Ljava/util/ArrayList;
+  private        z()V
+  publicsynthetic a(Landroid/view/View;)V
+  public         a(Ljava/lang/String; I)V
+  public         onBackPressed()V
+  public         onCreate(Landroid/os/Bundle;)V
+  public         onCreateOptionsMenu(Landroid/view/Menu;)Z
+  protected      onDestroy()V
+  public         onNegativeClicked(Landroid/view/View;)V
+  public         onNeutralClicked(Landroid/view/View;)V
+  public         onOptionsItemSelected(Landroid/view/MenuItem;)Z
+  public         onPositiveClicked(Landroid/view/View;)V
+  public         onPrepareOptionsMenu(Landroid/view/Menu;)Z
+  protected      onRestoreInstanceState(Landroid/os/Bundle;)V
+  protected      onResume()V
+  public         onSaveInstanceState(Landroid/os/Bundle;)V
+  finalsynchronized t()V
+  finalsynchronized u()V
+  [f] privatestaticfinal q : Ljava/lang/String;
+  [f] private      A : Lcom/laisi/magent/player/a/b;
+  [f] private      B : Landroid/support/design/widget/FloatingActionButton;
+  [f] private      C : Landroid/support/design/widget/TextInputLayout;
+  [f] private      D : Landroid/support/design/widget/TextInputEditText;
+  [f] private      E : Lcom/laisi/magent/player/dialogs/filemanager/FileManagerDialogActivity$a;
+  [f] private      F : Ljava/lang/String;
+  [f] private      G : Ljava/lang/String;
+  [f] private      H : Lcom/laisi/magent/player/dialogs/filemanager/c;
+  [f] private      I : I
+  [f] private      J : Ljava/lang/Exception;
+  [f] private      r : Landroid/support/v7/widget/Toolbar;
+  [f] private      s : Landroid/widget/TextView;
+  [f] private      t : Landroid/widget/Spinner;
+  [f] private      u : Lcom/laisi/magent/player/a/c;
+  [f] private      v : I
+  [f] private      w : Landroid/support/v7/widget/RecyclerView;
+  [f] private      x : Landroid/support/v7/widget/LinearLayoutManager;
+  [f] private      y : Landroid/os/Parcelable;
+  [f]              z : Landroid/support/design/widget/CoordinatorLayout;
+
+### com.laisi.magent.player.dialogs.filemanager.a  (super=java.lang.Object, kind=)  methods=2 fields=1
+  publicsyntheticconstructor <init>(Lcom/laisi/magent/player/dialogs/filemanager/FileManagerDialogActivity;)V
+  publicfinal    onClick(Landroid/view/View;)V
+  [f] privatefinalsynthetic a : Lcom/laisi/magent/player/dialogs/filemanager/FileManagerDialogActivity;
+
+### com.laisi.magent.player.dialogs.filemanager.b  (super=java.lang.Object, kind=)  methods=5 fields=0
+  constructor    <init>()V
+  public         createFromParcel(Landroid/os/Parcel;)Lcom/laisi/magent/player/dialogs/filemanager/c;
+  publicbridgesynthetic createFromParcel(Landroid/os/Parcel;)Ljava/lang/Object;
+  public         newArray(I)[Lcom/laisi/magent/player/dialogs/filemanager/c;
+  publicbridgesynthetic newArray(I)[Ljava/lang/Object;
+
+### com.laisi.magent.player.dialogs.filemanager.c  (super=java.lang.Object, kind=)  methods=5 fields=6
+  staticconstructor <clinit>()V
+  publicconstructor <init>(Landroid/os/Parcel;)V
+  publicconstructor <init>(Ljava/lang/String; Ljava/lang/String; Ljava/util/List; I)V
+  public         describeContents()I
+  public         writeToParcel(Landroid/os/Parcel; I)V
+  [f] publicstaticfinal CREATOR : Landroid/os/Parcelable$Creator;
+  [f] public       a : Ljava/lang/String;
+  [f] public       b : Ljava/lang/String;
+  [f] public       c : Ljava/util/List;
+  [f] public       d : Ljava/lang/String;
+  [f] public       e : I
+
+### com.laisi.magent.player.dialogs.filemanager.d  (super=java.lang.Object, kind=)  methods=4 fields=1
+  constructor    <init>(Lcom/laisi/magent/player/dialogs/filemanager/FileManagerDialogActivity;)V
+  public         afterTextChanged(Landroid/text/Editable;)V
+  public         beforeTextChanged(Ljava/lang/CharSequence; I I I)V
+  public         onTextChanged(Ljava/lang/CharSequence; I I I)V
+  [f] finalsynthetic a : Lcom/laisi/magent/player/dialogs/filemanager/FileManagerDialogActivity;
+
+### com.laisi.magent.player.dialogs.filemanager.e  (super=java.lang.Object, kind=)  methods=3 fields=1
+  constructor    <init>(Lcom/laisi/magent/player/dialogs/filemanager/FileManagerDialogActivity;)V
+  public         onItemSelected(Landroid/widget/AdapterView; Landroid/view/View; I J)V
+  public         onNothingSelected(Landroid/widget/AdapterView;)V
+  [f] finalsynthetic a : Lcom/laisi/magent/player/dialogs/filemanager/FileManagerDialogActivity;
+
+### com.laisi.magent.player.dialogs.filemanager.f  (super=java.lang.Object, kind=)  methods=7 fields=3
+  publicconstructor <init>(Ljava/lang/String; I Z)V
+  public         a(Lcom/laisi/magent/player/dialogs/filemanager/f;)I
+  public         a()Ljava/lang/String;
+  public         b()Z
+  publicbridgesynthetic compareTo(Ljava/lang/Object;)I
+  public         getType()I
+  public         toString()Ljava/lang/String;
+  [f] private      a : Ljava/lang/String;
+  [f] private      b : I
+  [f] private      c : Z
+
+### com.laisi.magent.player.e.a  (super=java.lang.Object, kind=)  methods=0 fields=0
+
+### com.laisi.magent.player.e.็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็AA็็็็็็A็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็  (super=java.lang.Object, kind=)  methods=3 fields=1
+  publicstatic   ็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็AA็็็็A็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็A็็A็็A็็็็็็็็็็็A็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็A็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็(Ljava/lang/String;)Ljava/lang/String;
+  publicstatic   ็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็AA็็็็A็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็A็็็็็็็็A็A็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็([S I I I)Ljava/lang/String;
+  publicstatic   ็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็A็็็็็็็็็็็A็็A็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็A็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็A็็็็็็็็็A็็็็็็็็็็็็็็็็A็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็()I
+  [f] publicstatic ็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็AA็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็A็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็A็็็็็็็็็็็็็็A็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็ : Z
+
+### com.laisi.magent.player.f.a  (super=java.lang.Object, kind=)  methods=3 fields=1
+  publicconstructor <init>()V
+  privatesynchronized b()V
+  protected      a()Landroid/database/sqlite/SQLiteDatabase;
+  [f] private      a : Lcom/laisi/magent/player/greendao/DaoMaster$OpenHelper;
+
+### com.laisi.magent.player.i.a  (super=java.lang.Object, kind=)  methods=5 fields=0
+  publicconstructor <init>()V
+  public         a(Lc/a/b/b;)V
+  public         a(Ljava/lang/Object;)V
+  public         a(Ljava/lang/Throwable;)V
+  public         c()V
+
+### com.laisi.magent.player.f.b  (super=com.laisi.magent.player.i.a, kind=)  methods=4 fields=1
+  constructor    <init>(Lcom/laisi/magent/player/f/f;)V
+  public         a(Lc/a/b/b;)V
+  public         a(Ljava/lang/Long;)V
+  publicbridgesynthetic a(Ljava/lang/Object;)V
+  [f] finalsynthetic a : Lcom/laisi/magent/player/f/f;
+
+### com.laisi.magent.player.f.c  (super=java.lang.Object, kind=)  methods=6 fields=2
+  constructor    <init>(Lcom/laisi/magent/player/f/d; Lcom/laisi/magent/player/bean/MHDEntity;)V
+  public         a(Lc/a/b/b;)V
+  public         a(Ljava/lang/Long;)V
+  publicbridgesynthetic a(Ljava/lang/Object;)V
+  public         a(Ljava/lang/Throwable;)V
+  public         c()V
+  [f] finalsynthetic a : Lcom/laisi/magent/player/bean/MHDEntity;
+  [f] finalsynthetic b : Lcom/laisi/magent/player/f/d;
+
+### com.laisi.magent.player.f.d  (super=com.laisi.magent.player.i.a, kind=)  methods=4 fields=1
+  constructor    <init>(Lcom/laisi/magent/player/f/f;)V
+  publicbridgesynthetic a(Ljava/lang/Object;)V
+  public         a(Ljava/lang/Throwable;)V
+  public         a(Ljava/util/List;)V
+  [f] finalsynthetic a : Lcom/laisi/magent/player/f/f;
+
+### com.laisi.magent.player.f.e  (super=java.lang.Object, kind=)  methods=3 fields=1
+  constructor    <init>(Lcom/laisi/magent/player/f/f;)V
+  publicbridgesynthetic call()Ljava/lang/Object;
+  public         call()Ljava/util/List;
+  [f] finalsynthetic a : Lcom/laisi/magent/player/f/f;
+
+### com.laisi.magent.player.f.f$a  (super=java.lang.Object, kind=)  methods=2 fields=0
+  publicabstract a(Lcom/laisi/magent/player/bean/MHDEntity;)V
+  publicabstract a(Ljava/util/List;)V
+
+### com.laisi.magent.player.f.f  (super=com.laisi.magent.player.f.a, kind=)  methods=33 fields=6
+  privateconstructor <init>()V
+  staticsynthetic a(Lcom/laisi/magent/player/f/f; Lc/a/b/b;)Lc/a/b/b;
+  staticsynthetic a(Lcom/laisi/magent/player/f/f;)V
+  staticsynthetic a(Lcom/laisi/magent/player/f/f; J)V
+  publicstatic   b()Lcom/laisi/magent/player/f/f;
+  staticsynthetic b(Lcom/laisi/magent/player/f/f;)Ljava/lang/Object;
+  private        b(J)V
+  private        b(Lcom/laisi/magent/player/bean/MHDEntity; Z)V
+  staticsynthetic c(Lcom/laisi/magent/player/f/f;)Ljava/util/List;
+  staticsynthetic d(Lcom/laisi/magent/player/f/f;)Ljava/lang/Object;
+  staticsynthetic e(Lcom/laisi/magent/player/f/f;)Ljava/util/Map;
+  staticsynthetic f(Lcom/laisi/magent/player/f/f;)Lcom/laisi/magent/player/greendao/MHDEntityDao;
+  private        g()Lcom/laisi/magent/player/greendao/MHDEntityDao;
+  staticsynthetic g(Lcom/laisi/magent/player/f/f;)Lcom/laisi/magent/player/greendao/MHDFileEntityDao;
+  private        h()Lcom/laisi/magent/player/greendao/MHDFileEntityDao;
+  private        i()V
+  private        j()V
+  public         a(J)Lcom/laisi/magent/player/bean/MHDEntity;
+  public         a(Ljava/lang/String;)Lcom/laisi/magent/player/bean/MHDEntity;
+  public         a(Ljava/lang/String; Ljava/lang/String; Ljava/lang/String; Ljava/util/List;)Lcom/laisi/magent/player/bean/MHDEntity;
+  public         a(I)V
+  public         a(Lcom/laisi/magent/player/bean/MHDEntity;)V
+  public         a(Lcom/laisi/magent/player/bean/MHDEntity; Ljava/util/List;)V
+  public         a(Lcom/laisi/magent/player/bean/MHDEntity; Z)V
+  public         a(Lcom/laisi/magent/player/f/f$a;)V
+  public         a(Ljava/lang/String; Lcom/xunlei/downloadlib/parameter/TorrentFileInfo; Ljava/lang/String;)V
+  public         b(Ljava/lang/String; Ljava/lang/String; Ljava/lang/String; Ljava/util/List;)J
+  public         b(Lcom/laisi/magent/player/bean/MHDEntity;)V
+  public         b(Lcom/laisi/magent/player/f/f$a;)V
+  public         c()Ljava/util/List;
+  public         d()V
+  public         e()V
+  public         f()V
+  [f] privatestatic b : Lcom/laisi/magent/player/f/f;
+  [f] private      c : Ljava/util/Map;
+  [f] private      d : Lc/a/b/b;
+  [f] private      e : Ljava/util/List;
+  [f] privatefinal f : Ljava/lang/Object;
+  [f] privatefinal g : Ljava/lang/Object;
+
+### com.laisi.magent.player.f.g  (super=com.laisi.magent.player.f.a, kind=)  methods=8 fields=1
+  privateconstructor <init>()V
+  publicstatic   c()Lcom/laisi/magent/player/f/g;
+  private        e()Lcom/laisi/magent/player/greendao/MHEntityDao;
+  public         a(J J J)V
+  public         a(Lcom/laisi/magent/player/bean/MHEntity;)V
+  public         b()V
+  public         b(Lcom/laisi/magent/player/bean/MHEntity;)V
+  public         d()Ljava/util/List;
+  [f] privatestatic b : Lcom/laisi/magent/player/f/g;
+
+### com.laisi.magent.player.f.็็็A็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็A็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็AA็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็  (super=java.lang.Object, kind=)  methods=3 fields=1
+  publicstatic   ็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็AA็็็็็็A็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็A็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็()I
+  publicstatic   ็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็AA็็็็็็A็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็([S I I I)Ljava/lang/String;
+  publicstatic   ็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็(Ljava/lang/String;)Ljava/lang/String;
+  [f] publicstatic ็็็็็็็็็็็็็็็็็็็็A็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็A็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็A็็็็็็็A็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็ : Z
+
+### com.laisi.magent.player.f.็็็็็็็็็็็็็็็็็A็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็A็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็A็็็็A็็็็็็็็็็็็็็็็็็็็A  (super=java.lang.Object, kind=)  methods=3 fields=1
+  publicstatic   ็็็A็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็A็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็AA็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็A็็็็็็็็็็็A็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็AA็็็็็็็็็็็็็็็()I
+  publicstatic   ็็็็็็็็็็็็็็็็็A็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็A็็็็็็็็็็็็็็็็A็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็([S I I I)Ljava/lang/String;
+  publicstatic   ็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็A็A็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็AA็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็A็็็็็็็็็็็A็็็็A็็็็็็็็็็็็็็็็็็็็็็็(Ljava/lang/String;)Ljava/lang/String;
+  [f] publicstatic ็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็AA็็็็A็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็ : I
+
+### com.laisi.magent.player.g.a  (super=b.f.a.a.e, kind=)  methods=1 fields=0
+  publicconstructor <init>()V
+
+### com.laisi.magent.player.g.b  (super=java.lang.Object, kind=)  methods=0 fields=0
+
+### com.laisi.magent.player.g.c  (super=com.laisi.magent.player.i.a, kind=)  methods=5 fields=1
+  constructor    <init>(Lcom/laisi/magent/player/g/e;)V
+  public         a(Lc/a/b/b;)V
+  publicbridgesynthetic a(Ljava/lang/Object;)V
+  public         a(Ljava/lang/Throwable;)V
+  public         a(Ljava/util/List;)V
+  [f] finalsynthetic a : Lcom/laisi/magent/player/g/e;
+
+### com.laisi.magent.player.g.d  (super=java.lang.Object, kind=)  methods=3 fields=1
+  constructor    <init>(Lcom/laisi/magent/player/g/e;)V
+  publicbridgesynthetic call()Ljava/lang/Object;
+  public         call()Ljava/util/List;
+  [f] finalsynthetic a : Lcom/laisi/magent/player/g/e;
+
+### com.laisi.magent.player.g.e  (super=b.f.a.a.e, kind=)  methods=5 fields=1
+  publicconstructor <init>()V
+  staticsynthetic a(Lcom/laisi/magent/player/g/e; Lc/a/b/b;)V
+  staticsynthetic a(Lcom/laisi/magent/player/g/e;)Z
+  staticsynthetic a(Lcom/laisi/magent/player/g/e; Z)Z
+  public         c()V
+  [f] private      b : Z
+
+### com.laisi.magent.player.g.f  (super=java.lang.Object, kind=)  methods=0 fields=0
+
+### com.laisi.magent.player.g.g  (super=com.laisi.magent.player.i.a, kind=)  methods=4 fields=1
+  constructor    <init>(Lcom/laisi/magent/player/g/k;)V
+  public         a(Lc/a/b/b;)V
+  publicbridgesynthetic a(Ljava/lang/Object;)V
+  public         a(Ljava/util/List;)V
+  [f] finalsynthetic a : Lcom/laisi/magent/player/g/k;
+
+### com.laisi.magent.player.g.h  (super=java.lang.Object, kind=)  methods=3 fields=1
+  constructor    <init>(Lcom/laisi/magent/player/g/k;)V
+  publicbridgesynthetic call()Ljava/lang/Object;
+  public         call()Ljava/util/List;
+  [f] finalsynthetic a : Lcom/laisi/magent/player/g/k;
+
+### com.laisi.magent.player.g.i  (super=com.laisi.magent.player.i.a, kind=)  methods=5 fields=2
+  constructor    <init>(Lcom/laisi/magent/player/g/k; Lcom/laisi/magent/player/bean/MHEntity;)V
+  public         a(Lc/a/b/b;)V
+  public         a(Lcom/xunlei/downloadlib/parameter/TorrentInfo;)V
+  publicbridgesynthetic a(Ljava/lang/Object;)V
+  public         a(Ljava/lang/Throwable;)V
+  [f] finalsynthetic a : Lcom/laisi/magent/player/bean/MHEntity;
+  [f] finalsynthetic b : Lcom/laisi/magent/player/g/k;
+
+### com.laisi.magent.player.g.j  (super=java.lang.Object, kind=)  methods=2 fields=2
+  constructor    <init>(Lcom/laisi/magent/player/g/k; Lcom/laisi/magent/player/bean/MHEntity;)V
+  public         a(Lc/a/h;)V
+  [f] finalsynthetic a : Lcom/laisi/magent/player/bean/MHEntity;
+  [f] finalsynthetic b : Lcom/laisi/magent/player/g/k;
+
+### com.laisi.magent.player.g.k  (super=b.f.a.a.e, kind=)  methods=7 fields=0
+  publicconstructor <init>()V
+  staticsynthetic a(Lcom/laisi/magent/player/g/k; Lc/a/b/b;)V
+  staticsynthetic b(Lcom/laisi/magent/player/g/k; Lc/a/b/b;)V
+  public         a(Lcom/laisi/magent/player/bean/MHEntity;)V
+  public         a(Lcom/laisi/magent/player/bean/MHEntity; Z)V
+  public         c()V
+  public         d()V
+
+### com.laisi.magent.player.g.l  (super=java.lang.Object, kind=)  methods=0 fields=0
+
+### com.laisi.magent.player.g.m  (super=com.laisi.magent.player.i.a, kind=)  methods=5 fields=1
+  constructor    <init>(Lcom/laisi/magent/player/g/q;)V
+  public         a(Lc/a/b/b;)V
+  publicbridgesynthetic a(Ljava/lang/Object;)V
+  public         a(Ljava/lang/Throwable;)V
+  public         a(Ljava/util/List;)V
+  [f] finalsynthetic a : Lcom/laisi/magent/player/g/q;
+
+### com.laisi.magent.player.g.n  (super=java.lang.Object, kind=)  methods=2 fields=1
+  constructor    <init>(Lcom/laisi/magent/player/g/q;)V
+  public         a(Lc/a/h;)V
+  [f] finalsynthetic a : Lcom/laisi/magent/player/g/q;
+
+### com.laisi.magent.player.g.o  (super=com.laisi.magent.player.i.a, kind=)  methods=5 fields=1
+  constructor    <init>(Lcom/laisi/magent/player/g/q;)V
+  public         a(Lc/a/b/b;)V
+  publicbridgesynthetic a(Ljava/lang/Object;)V
+  public         a(Ljava/lang/Throwable;)V
+  public         a(Ljava/util/List;)V
+  [f] finalsynthetic a : Lcom/laisi/magent/player/g/q;
+
+### com.laisi.magent.player.g.p  (super=java.lang.Object, kind=)  methods=3 fields=1
+  constructor    <init>(Lcom/laisi/magent/player/g/q;)V
+  publicbridgesynthetic call()Ljava/lang/Object;
+  public         call()Ljava/util/List;
+  [f] finalsynthetic a : Lcom/laisi/magent/player/g/q;
+
+### com.laisi.magent.player.g.q  (super=b.f.a.a.e, kind=)  methods=13 fields=4
+  publicconstructor <init>(Landroid/content/Context;)V
+  staticsynthetic a(Lcom/laisi/magent/player/g/q;)Ljava/lang/String;
+  staticsynthetic a(Lcom/laisi/magent/player/g/q; Ljava/lang/String;)Ljava/lang/String;
+  staticsynthetic a(Lcom/laisi/magent/player/g/q; Lc/a/b/b;)V
+  staticsynthetic b(Lcom/laisi/magent/player/g/q;)Ljava/lang/String;
+  staticsynthetic b(Lcom/laisi/magent/player/g/q; Lc/a/b/b;)V
+  public         a(Lcom/xunlei/downloadlib/parameter/TorrentFileInfo;)V
+  public         a(Ljava/lang/String;)V
+  public         a(Ljava/lang/String; Z)V
+  public         b(Ljava/lang/String;)V
+  public         c()V
+  public         d()V
+  public         e()Ljava/lang/String;
+  [f] private      b : Ljava/lang/String;
+  [f] private      c : Ljava/lang/String;
+  [f] private      d : I
+  [f] private      e : Landroid/content/Context;
+
+### com.laisi.magent.player.g.r  (super=java.lang.Object, kind=)  methods=1 fields=0
+  publicabstract d(Ljava/lang/String;)V
+
+### com.laisi.magent.player.g.็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็AA็็็็A็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็A็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็  (super=java.lang.Object, kind=)  methods=3 fields=1
+  publicstatic   ็็็็็็็็็็็็็็็็็็็็A็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็(Ljava/lang/String;)Ljava/lang/String;
+  publicstatic   ็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็AA็็็็A็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็A็็็็็A็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็([S I I I)Ljava/lang/String;
+  publicstatic   ็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็A็A็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็AA็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็AA็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็()I
+  [f] publicstatic ็็็็็็็็็็็็็็็็็A็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็A็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็ : Z
+
+### com.laisi.magent.player.greendao.DaoMaster$OpenHelper  (super=e.a.a.b.b, kind=)  methods=3 fields=0
+  publicconstructor <init>(Landroid/content/Context; Ljava/lang/String;)V
+  publicconstructor <init>(Landroid/content/Context; Ljava/lang/String; Landroid/database/sqlite/SQLiteDatabase$CursorFactory;)V
+  public         onCreate(Le/a/a/b/a;)V
+
+### com.laisi.magent.player.greendao.DaoMaster$DevOpenHelper  (super=com.laisi.magent.player.greendao.DaoMaster$OpenHelper, kind=)  methods=3 fields=0
+  publicconstructor <init>(Landroid/content/Context; Ljava/lang/String;)V
+  publicconstructor <init>(Landroid/content/Context; Ljava/lang/String; Landroid/database/sqlite/SQLiteDatabase$CursorFactory;)V
+  public         onUpgrade(Le/a/a/b/a; I I)V
+
+### com.laisi.magent.player.greendao.DaoMaster  (super=e.a.a.b, kind=)  methods=9 fields=1
+  publicconstructor <init>(Landroid/database/sqlite/SQLiteDatabase;)V
+  publicconstructor <init>(Le/a/a/b/a;)V
+  publicstatic   createAllTables(Le/a/a/b/a; Z)V
+  publicstatic   dropAllTables(Le/a/a/b/a; Z)V
+  publicstatic   newDevSession(Landroid/content/Context; Ljava/lang/String;)Lcom/laisi/magent/player/greendao/DaoSession;
+  public         newSession()Lcom/laisi/magent/player/greendao/DaoSession;
+  public         newSession(Le/a/a/c/d;)Lcom/laisi/magent/player/greendao/DaoSession;
+  publicbridgesynthetic newSession()Le/a/a/c;
+  publicbridgesynthetic newSession(Le/a/a/c/d;)Le/a/a/c;
+  [f] publicstaticfinal SCHEMA_VERSION : I
+
+### com.laisi.magent.player.greendao.DaoSession  (super=e.a.a.c, kind=)  methods=5 fields=6
+  publicconstructor <init>(Le/a/a/b/a; Le/a/a/c/d; Ljava/util/Map;)V
+  public         clear()V
+  public         getMHDEntityDao()Lcom/laisi/magent/player/greendao/MHDEntityDao;
+  public         getMHDFileEntityDao()Lcom/laisi/magent/player/greendao/MHDFileEntityDao;
+  public         getMHEntityDao()Lcom/laisi/magent/player/greendao/MHEntityDao;
+  [f] privatefinal mHDEntityDao : Lcom/laisi/magent/player/greendao/MHDEntityDao;
+  [f] privatefinal mHDEntityDaoConfig : Le/a/a/d/a;
+  [f] privatefinal mHDFileEntityDao : Lcom/laisi/magent/player/greendao/MHDFileEntityDao;
+  [f] privatefinal mHDFileEntityDaoConfig : Le/a/a/d/a;
+  [f] privatefinal mHEntityDao : Lcom/laisi/magent/player/greendao/MHEntityDao;
+  [f] privatefinal mHEntityDaoConfig : Le/a/a/d/a;
+
+### com.laisi.magent.player.greendao.MHDEntityDao$Properties  (super=java.lang.Object, kind=)  methods=2 fields=9
+  staticconstructor <clinit>()V
+  publicconstructor <init>()V
+  [f] publicstaticfinal DownloadSize : Le/a/a/g;
+  [f] publicstaticfinal FileName : Le/a/a/g;
+  [f] publicstaticfinal FileSize : Le/a/a/g;
+  [f] publicstaticfinal Id : Le/a/a/g;
+  [f] publicstaticfinal InfoHash : Le/a/a/g;
+  [f] publicstaticfinal SaveFolder : Le/a/a/g;
+  [f] publicstaticfinal Status : Le/a/a/g;
+  [f] publicstaticfinal TaskId : Le/a/a/g;
+  [f] publicstaticfinal TorrentPath : Le/a/a/g;
+
+### com.laisi.magent.player.greendao.MHDEntityDao  (super=e.a.a.a, kind=)  methods=23 fields=2
+  publicconstructor <init>(Le/a/a/d/a;)V
+  publicconstructor <init>(Le/a/a/d/a; Lcom/laisi/magent/player/greendao/DaoSession;)V
+  publicstatic   createTable(Le/a/a/b/a; Z)V
+  publicstatic   dropTable(Le/a/a/b/a; Z)V
+  protectedfinal attachEntity(Lcom/laisi/magent/player/bean/MHDEntity;)V
+  protectedbridgesynthetic attachEntity(Ljava/lang/Object;)V
+  protectedfinal bindValues(Landroid/database/sqlite/SQLiteStatement; Lcom/laisi/magent/player/bean/MHDEntity;)V
+  protectedbridgesynthetic bindValues(Landroid/database/sqlite/SQLiteStatement; Ljava/lang/Object;)V
+  protectedfinal bindValues(Le/a/a/b/c; Lcom/laisi/magent/player/bean/MHDEntity;)V
+  protectedbridgesynthetic bindValues(Le/a/a/b/c; Ljava/lang/Object;)V
+  public         getKey(Lcom/laisi/magent/player/bean/MHDEntity;)Ljava/lang/Long;
+  publicbridgesynthetic getKey(Ljava/lang/Object;)Ljava/lang/Object;
+  public         hasKey(Lcom/laisi/magent/player/bean/MHDEntity;)Z
+  publicbridgesynthetic hasKey(Ljava/lang/Object;)Z
+  protectedfinal isEntityUpdateable()Z
+  public         readEntity(Landroid/database/Cursor; I)Lcom/laisi/magent/player/bean/MHDEntity;
+  publicbridgesynthetic readEntity(Landroid/database/Cursor; I)Ljava/lang/Object;
+  public         readEntity(Landroid/database/Cursor; Lcom/laisi/magent/player/bean/MHDEntity; I)V
+  publicbridgesynthetic readEntity(Landroid/database/Cursor; Ljava/lang/Object; I)V
+  public         readKey(Landroid/database/Cursor; I)Ljava/lang/Long;
+  publicbridgesynthetic readKey(Landroid/database/Cursor; I)Ljava/lang/Object;
+  protectedfinal updateKeyAfterInsert(Lcom/laisi/magent/player/bean/MHDEntity; J)Ljava/lang/Long;
+  protectedbridgesynthetic updateKeyAfterInsert(Ljava/lang/Object; J)Ljava/lang/Object;
+  [f] publicstaticfinal TABLENAME : Ljava/lang/String;
+  [f] private      daoSession : Lcom/laisi/magent/player/greendao/DaoSession;
+
+### com.laisi.magent.player.greendao.MHDFileEntityDao$Properties  (super=java.lang.Object, kind=)  methods=2 fields=7
+  staticconstructor <clinit>()V
+  publicconstructor <init>()V
+  [f] publicstaticfinal DownloadSize : Le/a/a/g;
+  [f] publicstaticfinal FileIndex : Le/a/a/g;
+  [f] publicstaticfinal FileName : Le/a/a/g;
+  [f] publicstaticfinal FileSize : Le/a/a/g;
+  [f] publicstaticfinal Id : Le/a/a/g;
+  [f] publicstaticfinal MId : Le/a/a/g;
+  [f] publicstaticfinal Status : Le/a/a/g;
+
+### com.laisi.magent.player.greendao.MHDFileEntityDao  (super=e.a.a.a, kind=)  methods=22 fields=2
+  publicconstructor <init>(Le/a/a/d/a;)V
+  publicconstructor <init>(Le/a/a/d/a; Lcom/laisi/magent/player/greendao/DaoSession;)V
+  publicstatic   createTable(Le/a/a/b/a; Z)V
+  publicstatic   dropTable(Le/a/a/b/a; Z)V
+  public         _queryMHDEntity_Files(J)Ljava/util/List;
+  protectedfinal bindValues(Landroid/database/sqlite/SQLiteStatement; Lcom/laisi/magent/player/bean/MHDFileEntity;)V
+  protectedbridgesynthetic bindValues(Landroid/database/sqlite/SQLiteStatement; Ljava/lang/Object;)V
+  protectedfinal bindValues(Le/a/a/b/c; Lcom/laisi/magent/player/bean/MHDFileEntity;)V
+  protectedbridgesynthetic bindValues(Le/a/a/b/c; Ljava/lang/Object;)V
+  public         getKey(Lcom/laisi/magent/player/bean/MHDFileEntity;)Ljava/lang/Long;
+  publicbridgesynthetic getKey(Ljava/lang/Object;)Ljava/lang/Object;
+  public         hasKey(Lcom/laisi/magent/player/bean/MHDFileEntity;)Z
+  publicbridgesynthetic hasKey(Ljava/lang/Object;)Z
+  protectedfinal isEntityUpdateable()Z
+  public         readEntity(Landroid/database/Cursor; I)Lcom/laisi/magent/player/bean/MHDFileEntity;
+  publicbridgesynthetic readEntity(Landroid/database/Cursor; I)Ljava/lang/Object;
+  public         readEntity(Landroid/database/Cursor; Lcom/laisi/magent/player/bean/MHDFileEntity; I)V
+  publicbridgesynthetic readEntity(Landroid/database/Cursor; Ljava/lang/Object; I)V
+  public         readKey(Landroid/database/Cursor; I)Ljava/lang/Long;
+  publicbridgesynthetic readKey(Landroid/database/Cursor; I)Ljava/lang/Object;
+  protectedfinal updateKeyAfterInsert(Lcom/laisi/magent/player/bean/MHDFileEntity; J)Ljava/lang/Long;
+  protectedbridgesynthetic updateKeyAfterInsert(Ljava/lang/Object; J)Ljava/lang/Object;
+  [f] publicstaticfinal TABLENAME : Ljava/lang/String;
+  [f] private      mHDEntity_FilesQuery : Le/a/a/e/f;
+
+### com.laisi.magent.player.greendao.MHEntityDao$Properties  (super=java.lang.Object, kind=)  methods=2 fields=10
+  staticconstructor <clinit>()V
+  publicconstructor <init>()V
+  [f] publicstaticfinal FilePath : Le/a/a/g;
+  [f] publicstaticfinal Id : Le/a/a/g;
+  [f] publicstaticfinal Index : Le/a/a/g;
+  [f] publicstaticfinal MagentUrl : Le/a/a/g;
+  [f] publicstaticfinal Name : Le/a/a/g;
+  [f] publicstaticfinal PlayTime : Le/a/a/g;
+  [f] publicstaticfinal Size : Le/a/a/g;
+  [f] publicstaticfinal Time : Le/a/a/g;
+  [f] publicstaticfinal TorrentPath : Le/a/a/g;
+  [f] publicstaticfinal TotalTime : Le/a/a/g;
+
+### com.laisi.magent.player.greendao.MHEntityDao  (super=e.a.a.a, kind=)  methods=21 fields=1
+  publicconstructor <init>(Le/a/a/d/a;)V
+  publicconstructor <init>(Le/a/a/d/a; Lcom/laisi/magent/player/greendao/DaoSession;)V
+  publicstatic   createTable(Le/a/a/b/a; Z)V
+  publicstatic   dropTable(Le/a/a/b/a; Z)V
+  protectedfinal bindValues(Landroid/database/sqlite/SQLiteStatement; Lcom/laisi/magent/player/bean/MHEntity;)V
+  protectedbridgesynthetic bindValues(Landroid/database/sqlite/SQLiteStatement; Ljava/lang/Object;)V
+  protectedfinal bindValues(Le/a/a/b/c; Lcom/laisi/magent/player/bean/MHEntity;)V
+  protectedbridgesynthetic bindValues(Le/a/a/b/c; Ljava/lang/Object;)V
+  public         getKey(Lcom/laisi/magent/player/bean/MHEntity;)Ljava/lang/Long;
+  publicbridgesynthetic getKey(Ljava/lang/Object;)Ljava/lang/Object;
+  public         hasKey(Lcom/laisi/magent/player/bean/MHEntity;)Z
+  publicbridgesynthetic hasKey(Ljava/lang/Object;)Z
+  protectedfinal isEntityUpdateable()Z
+  public         readEntity(Landroid/database/Cursor; I)Lcom/laisi/magent/player/bean/MHEntity;
+  publicbridgesynthetic readEntity(Landroid/database/Cursor; I)Ljava/lang/Object;
+  public         readEntity(Landroid/database/Cursor; Lcom/laisi/magent/player/bean/MHEntity; I)V
+  publicbridgesynthetic readEntity(Landroid/database/Cursor; Ljava/lang/Object; I)V
+  public         readKey(Landroid/database/Cursor; I)Ljava/lang/Long;
+  publicbridgesynthetic readKey(Landroid/database/Cursor; I)Ljava/lang/Object;
+  protectedfinal updateKeyAfterInsert(Lcom/laisi/magent/player/bean/MHEntity; J)Ljava/lang/Long;
+  protectedbridgesynthetic updateKeyAfterInsert(Ljava/lang/Object; J)Ljava/lang/Object;
+  [f] publicstaticfinal TABLENAME : Ljava/lang/String;
+
+### com.laisi.magent.player.greendao.็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็A็A็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็AA็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็A็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็  (super=java.lang.Object, kind=)  methods=3 fields=1
+  publicstatic   ็็็A็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็A็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็AA็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็A็็็็็็็็็็็็A็็็็็็็็็็็็็A็็็็็็A็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็A็็็็็็A็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็([S I I I)Ljava/lang/String;
+  publicstatic   ็็็็็็็็็็็็็็็็็็็็A็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็()I
+  publicstatic   ็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็A็็็็็็็็็็็A็็A็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็A็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็A็็็็A็็็็็็็็็็็็็็็็็็็A็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็(Ljava/lang/String;)Ljava/lang/String;
+  [f] publicstatic ็็็A็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็A็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็AA็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็A็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็A็็็็็็็็A็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็AA็็็็็็็็็A็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็ : Z
+
+### com.laisi.magent.player.h.a$a  (super=java.lang.Object, kind=)  methods=1 fields=1
+  staticconstructor <clinit>()V
+  [f] publicstaticfinal a : Ljava/lang/String;
+
+### com.laisi.magent.player.h.a  (super=java.lang.Object, kind=)  methods=1 fields=0
+  publicstatic   a(Landroid/content/Context;)Landroid/content/SharedPreferences;
+
+### com.laisi.magent.player.h.็็็A็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็A็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็AA็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็  (super=java.lang.Object, kind=)  methods=3 fields=1
+  publicstatic   ็็็็็็็็็็็็็็็็็A็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็A็็็็็็A็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็AA็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็()I
+  publicstatic   ็็็็็็็็็็็็็็็็็A็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็AA็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็(Ljava/lang/String;)Ljava/lang/String;
+  publicstatic   ็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็AA็็็็A็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็A็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็AA็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็([S I I I)Ljava/lang/String;
+  [f] publicstatic ็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็ : I
+
+### com.laisi.magent.player.i.็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็AA็็็็็็A็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็A็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็  (super=java.lang.Object, kind=)  methods=3 fields=1
+  publicstatic   ็็็A็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็A็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็AA็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็A็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็AA็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็A็็็็A็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็()I
+  publicstatic   ็็็็็็็็็็็็็็็็็A็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็([S I I I)Ljava/lang/String;
+  publicstatic   ็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็AA็็็็A็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็AA็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็A็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็(Ljava/lang/String;)Ljava/lang/String;
+  [f] publicstatic ็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็AA็็็็A็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็A็็็็็A็็็็็็็็็็็็A็็็็็็็็็็็A็็็็A็็็็็A็็A็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็ : I
+
+### com.laisi.magent.player.i.็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็AA็็็็็็A็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็A็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็A็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็A็็็็็็็็็A็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็A็็็็็็็็็็็็็็็็็  (super=java.lang.Object, kind=)  methods=3 fields=1
+  publicstatic   ็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็A็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็(Ljava/lang/String;)Ljava/lang/String;
+  publicstatic   ็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็AA็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็A็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็A็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็AAA็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็([S I I I)Ljava/lang/String;
+  publicstatic   ็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็AA็็็็A็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็A็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็A็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็()I
+  [f] publicstatic ็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็A็A็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็AA็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็ : Z
+
+### com.laisi.magent.player.j.a  (super=java.lang.Object, kind=)  methods=1 fields=0
+  publicstatic   a(I)Ljava/lang/String;
+
+### com.laisi.magent.player.j.b  (super=java.lang.Object, kind=)  methods=4 fields=1
+  publicstatic   a(Ljava/lang/String;)J
+  publicstatic   a()Ljava/lang/String;
+  publicstatic   a(Landroid/content/Context;)Ljava/util/ArrayList;
+  publicstatic   b()Ljava/lang/String;
+  [f] privatestaticfinal a : Ljava/lang/String;
+
+### com.laisi.magent.player.j.c  (super=java.lang.Object, kind=)  methods=3 fields=1
+  staticconstructor <clinit>()V
+  publicstatic   a(Ljava/lang/String;)Z
+  publicstatic   b(Ljava/lang/String;)Z
+  [f] privatestatic a : Ljava/util/Map;
+
+### com.laisi.magent.player.j.d  (super=java.lang.Object, kind=)  methods=5 fields=0
+  publicstatic   a(Landroid/content/Context;)I
+  publicstatic   a(Landroid/app/Activity;)V
+  publicstatic   a()Z
+  publicstatic   b(Landroid/content/Context;)I
+  publicstatic   c(Landroid/content/Context;)Ljava/lang/String;
+
+### com.laisi.magent.player.j.็็็็็็็็็็็็็็็็็A็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็A็็็็็็็็็็็็็็็็็็็A็A็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็  (super=java.lang.Object, kind=)  methods=3 fields=1
+  publicstatic   ็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็AA็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็A็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็A็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็A็็็็็็็็([S I I I)Ljava/lang/String;
+  publicstatic   ็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็AA็็็็A็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็A็็็็็็็็็็็็็็็็็็A็็็็็็็็็็A็็A็็็็็็็็็็็็็็็็A็็็็(Ljava/lang/String;)Ljava/lang/String;
+  publicstatic   ็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็A็็็็็็็็็็็A็็A็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็A็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็AA็็็็A็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็()I
+  [f] publicstatic ็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็A็็็็็็็็็็็A็็A็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็A็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็A็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็ : Z
+
+### com.laisi.magent.player.j.็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็AA็็็็็็A็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็A็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็A็็็็็็็็  (super=java.lang.Object, kind=)  methods=3 fields=1
+  publicstatic   ็็็A็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็A็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็AA็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็A็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็([S I I I)Ljava/lang/String;
+  publicstatic   ็็็็็็็็็็็็็็็็็็็็A็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็A็็็็็็็A็็็็็็็็็A็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็()I
+  publicstatic   ็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็AA็็็็็็A็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็A็็็็็็็็็็A็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็A็็็็็็็็A็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็(Ljava/lang/String;)Ljava/lang/String;
+  [f] publicstatic ็็็็็็็็็็็็็็็็็A็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็A็็็็A็็็็็็็็็็็็็็็็็็็็็A็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็A็็็็็็็็็็็็ : Z
+
+### com.laisi.magent.player.receivers.NotificationReceiver  (super=android.content.BroadcastReceiver, kind=)  methods=2 fields=0
+  publicconstructor <init>()V
+  public         onReceive(Landroid/content/Context; Landroid/content/Intent;)V
+
+### com.laisi.magent.player.service.MHTaskService  (super=android.app.Service, kind=)  methods=15 fields=3
+  publicconstructor <init>()V
+  publicstatic   a()V
+  private        b(Ljava/util/List;)Landroid/support/v4/app/Z$d;
+  publicstatic   b()V
+  private        c()Z
+  private        d()V
+  private        e()Landroid/support/v4/app/Z$a;
+  private        f()V
+  public         a(Lcom/laisi/magent/player/bean/MHDEntity;)V
+  public         a(Ljava/util/List;)V
+  public         onBind(Landroid/content/Intent;)Landroid/os/IBinder;
+  public         onCreate()V
+  public         onDestroy()V
+  public         onSharedPreferenceChanged(Landroid/content/SharedPreferences; Ljava/lang/String;)V
+  public         onStartCommand(Landroid/content/Intent; I I)I
+  [f] private      a : Landroid/support/v4/app/Z$c;
+  [f] private      b : Z
+  [f] private      c : Landroid/content/SharedPreferences;
+
+### com.laisi.magent.player.service.็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็AA็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็A็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็  (super=java.lang.Object, kind=)  methods=3 fields=1
+  publicstatic   ็็็็็็็็็็็็็็็็็็็็A็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็AA็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็A็็A็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็([S I I I)Ljava/lang/String;
+  publicstatic   ็็็็็็็็็็็็็็็็็็็็A็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็()I
+  publicstatic   ็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็AA็็็็็็A็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็AA็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็A็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็(Ljava/lang/String;)Ljava/lang/String;
+  [f] publicstatic ็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็AA็็็็็็A็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็A็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็A็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็ : Z
+
+### com.laisi.magent.player.service.็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็A็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็A็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็  (super=java.lang.Object, kind=)  methods=3 fields=1
+  publicstatic   ็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็A็็็็็็็็็็็A็็A็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็A็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็A็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็A็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็(Ljava/lang/String;)Ljava/lang/String;
+  publicstatic   ็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็()I
+  publicstatic   ็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็A็A็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็AA็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็A็็A็A็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็A็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็A็็([S I I I)Ljava/lang/String;
+  [f] publicstatic ็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็A็A็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็AA็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็ : Z
+
+### com.laisi.magent.player.ui.A  (super=java.lang.Object, kind=)  methods=2 fields=1
+  constructor    <init>(Lcom/laisi/magent/player/ui/MainActivity;)V
+  public         onClick(Landroid/view/View;)V
+  [f] finalsynthetic a : Lcom/laisi/magent/player/ui/MainActivity;
+
+### com.laisi.magent.player.ui.AboutActivity  (super=b.f.a.a.h, kind=)  methods=2 fields=0
+  publicconstructor <init>()V
+  protected      onCreate(Landroid/os/Bundle;)V
+
+### com.laisi.magent.player.ui.B  (super=java.lang.Object, kind=)  methods=2 fields=1
+  constructor    <init>(Lcom/laisi/magent/player/ui/MainActivity;)V
+  public         a(Lcom/chanven/lib/cptr/b/b; Landroid/support/v7/widget/RecyclerView$w; I)V
+  [f] finalsynthetic a : Lcom/laisi/magent/player/ui/MainActivity;
+
+### com.laisi.magent.player.ui.C  (super=java.lang.Object, kind=)  methods=2 fields=1
+  constructor    <init>(Lcom/laisi/magent/player/ui/MainActivity;)V
+  public         a(Landroid/view/View;)V
+  [f] finalsynthetic a : Lcom/laisi/magent/player/ui/MainActivity;
+
+### com.laisi.magent.player.ui.D  (super=java.lang.Object, kind=)  methods=2 fields=1
+  constructor    <init>(Lcom/laisi/magent/player/ui/MainActivity;)V
+  public         onClick(Landroid/content/DialogInterface; I)V
+  [f] finalsynthetic a : Lcom/laisi/magent/player/ui/MainActivity;
+
+### com.laisi.magent.player.ui.E  (super=java.lang.Object, kind=)  methods=3 fields=1
+  constructor    <init>(Lcom/laisi/magent/player/ui/MainActivity;)V
+  public         onFailure(Lokhttp3/Call; Ljava/io/IOException;)V
+  public         onResponse(Lokhttp3/Call; Lokhttp3/Response;)V
+  [f] finalsynthetic a : Lcom/laisi/magent/player/ui/MainActivity;
+
+### com.laisi.magent.player.ui.F  (super=java.lang.Object, kind=)  methods=6 fields=1
+  constructor    <init>(Lcom/laisi/magent/player/ui/MainActivity;)V
+  public         a(Lc/a/b/b;)V
+  public         a(Ljava/lang/Integer;)V
+  publicbridgesynthetic a(Ljava/lang/Object;)V
+  public         a(Ljava/lang/Throwable;)V
+  public         c()V
+  [f] finalsynthetic a : Lcom/laisi/magent/player/ui/MainActivity;
+
+### com.laisi.magent.player.ui.G  (super=com.laisi.magent.player.i.a, kind=)  methods=4 fields=2
+  constructor    <init>(Lcom/laisi/magent/player/ui/NewMagentPlayerActivity;)V
+  public         a(Lc/a/b/b;)V
+  public         a(Ljava/lang/Long;)V
+  publicbridgesynthetic a(Ljava/lang/Object;)V
+  [f]              a : I
+  [f] finalsynthetic b : Lcom/laisi/magent/player/ui/NewMagentPlayerActivity;
+
+### com.laisi.magent.player.ui.GetDataActivity  (super=b.f.a.a.h, kind=)  methods=2 fields=0
+  publicconstructor <init>()V
+  protected      onCreate(Landroid/os/Bundle;)V
+
+### com.laisi.magent.player.ui.H  (super=java.lang.Object, kind=)  methods=2 fields=1
+  constructor    <init>(Lcom/laisi/magent/player/ui/NewMagentPlayerActivity;)V
+  public         a(Lcom/google/android/gms/ads/formats/h;)V
+  [f] finalsynthetic a : Lcom/laisi/magent/player/ui/NewMagentPlayerActivity;
+
+### com.laisi.magent.player.ui.I  (super=com.google.android.gms.ads.b, kind=)  methods=3 fields=1
+  constructor    <init>(Lcom/laisi/magent/player/ui/NewMagentPlayerActivity;)V
+  public         a(I)V
+  public         c()V
+  [f] finalsynthetic a : Lcom/laisi/magent/player/ui/NewMagentPlayerActivity;
+
+### com.laisi.magent.player.ui.J  (super=java.lang.Object, kind=)  methods=2 fields=2
+  constructor    <init>(Lcom/laisi/magent/player/ui/NewMagentPlayerActivity; Ljava/util/List;)V
+  public         a(Lb/a/a/l; Landroid/view/View; I Ljava/lang/CharSequence;)V
+  [f] finalsynthetic a : Ljava/util/List;
+  [f] finalsynthetic b : Lcom/laisi/magent/player/ui/NewMagentPlayerActivity;
+
+### com.laisi.magent.player.ui.K  (super=java.lang.Object, kind=)  methods=2 fields=1
+  constructor    <init>(Lcom/laisi/magent/player/ui/NewMagentPlayerActivity;)V
+  public         a(Lb/a/a/l; Lb/a/a/c;)V
+  [f] finalsynthetic a : Lcom/laisi/magent/player/ui/NewMagentPlayerActivity;
+
+### com.laisi.magent.player.ui.L  (super=java.lang.Object, kind=)  methods=2 fields=1
+  constructor    <init>(Lcom/laisi/magent/player/ui/NewMagentPlayerActivity;)V
+  public         a(Lb/a/a/l; Lb/a/a/c;)V
+  [f] finalsynthetic a : Lcom/laisi/magent/player/ui/NewMagentPlayerActivity;
+
+### com.laisi.magent.player.ui.M  (super=java.lang.Object, kind=)  methods=2 fields=1
+  constructor    <init>(Lcom/laisi/magent/player/ui/NewMagentPlayerActivity;)V
+  public         onClick(Landroid/view/View;)V
+  [f] finalsynthetic a : Lcom/laisi/magent/player/ui/NewMagentPlayerActivity;
+
+### com.laisi.magent.player.ui.MHActivity$a  (super=com.seven.common.recycler.a.a, kind=)  methods=5 fields=0
+  publicconstructor <init>(Landroid/content/Context; Ljava/util/List;)V
+  public         a(Lcom/seven/common/recycler/e/b; I)V
+  publicbridgesynthetic onBindViewHolder(Landroid/support/v7/widget/RecyclerView$w; I)V
+  publicbridgesynthetic onCreateViewHolder(Landroid/view/ViewGroup; I)Landroid/support/v7/widget/RecyclerView$w;
+  public         onCreateViewHolder(Landroid/view/ViewGroup; I)Lcom/seven/common/recycler/e/b;
+
+### com.laisi.magent.player.ui.MHActivity  (super=b.f.a.a.k, kind=)  methods=15 fields=1
+  publicconstructor <init>()V
+  staticsynthetic a(Lcom/laisi/magent/player/ui/MHActivity;)Lcom/laisi/magent/player/ui/MHActivity$a;
+  staticsynthetic a(J)Ljava/lang/String;
+  staticsynthetic b(Lcom/laisi/magent/player/ui/MHActivity;)Lb/d/a/a/c;
+  privatestatic  b(J)Ljava/lang/String;
+  staticsynthetic c(Lcom/laisi/magent/player/ui/MHActivity;)Lb/d/a/a/c;
+  staticsynthetic d(Lcom/laisi/magent/player/ui/MHActivity;)Lb/d/a/a/c;
+  public         A()V
+  publicbridgesynthetic a(Ljava/lang/Object;)V
+  public         b(Ljava/util/List;)V
+  publicbridgesynthetic d()Lb/d/a/a/c;
+  public         d()Lcom/laisi/magent/player/g/k;
+  protected      onCreate(Landroid/os/Bundle;)V
+  public         onCreateOptionsMenu(Landroid/view/Menu;)Z
+  public         onOptionsItemSelected(Landroid/view/MenuItem;)Z
+  [f] private      A : Lcom/laisi/magent/player/ui/MHActivity$a;
+
+### com.laisi.magent.player.ui.MHDCreateActivity$a  (super=com.seven.common.recycler.a.a, kind=)  methods=5 fields=1
+  publicconstructor <init>(Lcom/laisi/magent/player/ui/MHDCreateActivity; Landroid/content/Context; Ljava/util/List;)V
+  public         a(Lcom/seven/common/recycler/e/b; I)V
+  publicbridgesynthetic onBindViewHolder(Landroid/support/v7/widget/RecyclerView$w; I)V
+  publicbridgesynthetic onCreateViewHolder(Landroid/view/ViewGroup; I)Landroid/support/v7/widget/RecyclerView$w;
+  public         onCreateViewHolder(Landroid/view/ViewGroup; I)Lcom/seven/common/recycler/e/b;
+  [f] finalsynthetic c : Lcom/laisi/magent/player/ui/MHDCreateActivity;
+
+### com.laisi.magent.player.ui.MHDCreateActivity  (super=b.f.a.a.j, kind=)  methods=23 fields=9
+  publicconstructor <init>()V
+  private        A()Landroid/view/View;
+  private        B()V
+  private        C()V
+  staticsynthetic a(Lcom/laisi/magent/player/ui/MHDCreateActivity; J)J
+  staticsynthetic a(Lcom/laisi/magent/player/ui/MHDCreateActivity;)Lcom/laisi/magent/player/ui/MHDCreateActivity$a;
+  staticsynthetic a(Lcom/laisi/magent/player/ui/MHDCreateActivity; Lcom/xunlei/downloadlib/parameter/TorrentInfo;)Lcom/xunlei/downloadlib/parameter/TorrentInfo;
+  staticsynthetic a(Lcom/laisi/magent/player/ui/MHDCreateActivity; Ljava/util/List;)V
+  staticsynthetic b(Lcom/laisi/magent/player/ui/MHDCreateActivity; J)J
+  staticsynthetic b(Lcom/laisi/magent/player/ui/MHDCreateActivity;)V
+  private        b(Ljava/util/List;)V
+  staticsynthetic c(Lcom/laisi/magent/player/ui/MHDCreateActivity;)J
+  staticsynthetic d(Lcom/laisi/magent/player/ui/MHDCreateActivity;)J
+  staticsynthetic e(Lcom/laisi/magent/player/ui/MHDCreateActivity;)Landroid/widget/TextView;
+  staticsynthetic f(Lcom/laisi/magent/player/ui/MHDCreateActivity;)Lcom/xunlei/downloadlib/parameter/TorrentInfo;
+  staticsynthetic g(Lcom/laisi/magent/player/ui/MHDCreateActivity;)Ljava/lang/String;
+  publicbridgesynthetic d()Lb/d/a/a/c;
+  public         d()Lcom/laisi/magent/player/g/a;
+  protected      onActivityResult(I I Landroid/content/Intent;)V
+  protected      onCreate(Landroid/os/Bundle;)V
+  public         onCreateOptionsMenu(Landroid/view/Menu;)Z
+  public         onOptionsItemSelected(Landroid/view/MenuItem;)Z
+  public         v()Z
+  [f] private      A : Ljava/lang/String;
+  [f] private      B : Lcom/xunlei/downloadlib/parameter/TorrentInfo;
+  [f] private      C : Landroid/widget/TextView;
+  [f] private      D : J
+  [f] private      E : J
+  [f]              F : Landroid/support/design/widget/TextInputEditText;
+  [f]              G : Landroid/support/design/widget/TextInputLayout;
+  [f]              H : Landroid/widget/TextView;
+  [f] private      z : Lcom/laisi/magent/player/ui/MHDCreateActivity$a;
+
+### com.laisi.magent.player.ui.MHDFileDetailsActivity$a  (super=com.seven.common.recycler.a.a, kind=)  methods=5 fields=1
+  publicconstructor <init>(Lcom/laisi/magent/player/ui/MHDFileDetailsActivity; Landroid/content/Context; Ljava/util/List;)V
+  public         a(Lcom/seven/common/recycler/e/b; I)V
+  publicbridgesynthetic onBindViewHolder(Landroid/support/v7/widget/RecyclerView$w; I)V
+  publicbridgesynthetic onCreateViewHolder(Landroid/view/ViewGroup; I)Landroid/support/v7/widget/RecyclerView$w;
+  public         onCreateViewHolder(Landroid/view/ViewGroup; I)Lcom/seven/common/recycler/e/b;
+  [f] finalsynthetic c : Lcom/laisi/magent/player/ui/MHDFileDetailsActivity;
+
+### com.laisi.magent.player.ui.MHDFileDetailsActivity  (super=b.f.a.a.h, kind=)  methods=11 fields=7
+  publicconstructor <init>()V
+  private        B()Landroid/view/View;
+  private        C()V
+  private        D()V
+  staticsynthetic a(Lcom/laisi/magent/player/ui/MHDFileDetailsActivity;)Lcom/laisi/magent/player/bean/MHDEntity;
+  public         a(Lcom/laisi/magent/player/bean/MHDEntity;)V
+  public         a(Ljava/util/List;)V
+  protected      onCreate(Landroid/os/Bundle;)V
+  public         onCreateOptionsMenu(Landroid/view/Menu;)Z
+  protected      onDestroy()V
+  public         onOptionsItemSelected(Landroid/view/MenuItem;)Z
+  [f]              A : Landroid/support/design/widget/TextInputEditText;
+  [f]              B : Landroid/support/design/widget/TextInputLayout;
+  [f]              C : Landroid/widget/TextView;
+  [f]              D : Lcom/laisi/magent/player/ui/MHDFileDetailsActivity$a;
+  [f]              E : Landroid/view/MenuItem;
+  [f] private      y : J
+  [f] private      z : Lcom/laisi/magent/player/bean/MHDEntity;
+
+### com.laisi.magent.player.ui.MHDHomeActivity  (super=b.f.a.a.h, kind=)  methods=13 fields=2
+  publicconstructor <init>()V
+  private        B()V
+  private        C()V
+  staticsynthetic a(Lcom/laisi/magent/player/ui/MHDHomeActivity;)V
+  staticsynthetic b(Lcom/laisi/magent/player/ui/MHDHomeActivity;)Landroid/view/MenuItem;
+                 clear()V
+  protected      onActivityResult(I I Landroid/content/Intent;)V
+  public         onBackPressed()V
+  protected      onCreate(Landroid/os/Bundle;)V
+  public         onCreateOptionsMenu(Landroid/view/Menu;)Z
+  public         onOptionsItemSelected(Landroid/view/MenuItem;)Z
+                 parse()V
+  public         x()Z
+  [f]              editText : Landroid/support/v7/widget/AppCompatEditText;
+  [f] private      y : Landroid/view/MenuItem;
+
+### com.laisi.magent.player.ui.MHDHomeActivity_ViewBinding  (super=java.lang.Object, kind=)  methods=1 fields=3
+  publicconstructor <init>(Lcom/laisi/magent/player/ui/MHDHomeActivity; Landroid/view/View;)V
+  [f] private      a : Lcom/laisi/magent/player/ui/MHDHomeActivity;
+  [f] private      b : Landroid/view/View;
+  [f] private      c : Landroid/view/View;
+
+### com.laisi.magent.player.ui.MHDListActivity$a  (super=com.seven.common.recycler.a.a, kind=)  methods=5 fields=1
+  publicconstructor <init>(Lcom/laisi/magent/player/ui/MHDListActivity; Landroid/content/Context; Ljava/util/List;)V
+  public         a(Lcom/seven/common/recycler/e/b; I)V
+  publicbridgesynthetic onBindViewHolder(Landroid/support/v7/widget/RecyclerView$w; I)V
+  publicbridgesynthetic onCreateViewHolder(Landroid/view/ViewGroup; I)Landroid/support/v7/widget/RecyclerView$w;
+  public         onCreateViewHolder(Landroid/view/ViewGroup; I)Lcom/seven/common/recycler/e/b;
+  [f] finalsynthetic c : Lcom/laisi/magent/player/ui/MHDListActivity;
+
+### com.laisi.magent.player.ui.MHDListActivity  (super=b.f.a.a.k, kind=)  methods=14 fields=1
+  publicconstructor <init>()V
+  staticsynthetic a(Lcom/laisi/magent/player/ui/MHDListActivity; Lcom/laisi/magent/player/bean/MHDEntity;)V
+  private        b(Lcom/laisi/magent/player/bean/MHDEntity;)V
+  staticsynthetic b(Lcom/laisi/magent/player/ui/MHDListActivity; Lcom/laisi/magent/player/bean/MHDEntity;)V
+  private        c(Lcom/laisi/magent/player/bean/MHDEntity;)V
+  public         A()V
+  public         a(Lcom/laisi/magent/player/bean/MHDEntity;)V
+  publicbridgesynthetic a(Ljava/lang/Object;)V
+  public         a(Ljava/util/List;)V
+  public         b(Ljava/util/List;)V
+  publicbridgesynthetic d()Lb/d/a/a/c;
+  public         d()Lcom/laisi/magent/player/g/e;
+  protected      onCreate(Landroid/os/Bundle;)V
+  protected      onDestroy()V
+  [f]              A : Lcom/laisi/magent/player/ui/MHDListActivity$a;
+
+### com.laisi.magent.player.ui.MHVideoAdActivity  (super=b.f.a.a.h, kind=)  methods=14 fields=1
+  publicconstructor <init>()V
+  private        B()V
+  public         L()V
+  public         M()V
+  public         P()V
+  public         a(I)V
+  public         a(Lcom/google/android/gms/ads/c/b;)V
+  public         i()V
+  public         j()V
+  protected      onCreate(Landroid/os/Bundle;)V
+  public         onDestroy()V
+  public         onPause()V
+  public         onResume()V
+  public         y()V
+  [f] private      y : Lcom/google/android/gms/ads/c/c;
+
+### com.laisi.magent.player.ui.MHWebActivity  (super=b.f.a.a.h, kind=)  methods=7 fields=5
+  publicconstructor <init>()V
+  public         B()Lcom/just/agentweb/IAgentWebSettings;
+  protected      onCreate(Landroid/os/Bundle;)V
+  protected      onDestroy()V
+  public         onKeyDown(I Landroid/view/KeyEvent;)Z
+  protected      onPause()V
+  protected      onResume()V
+  [f] private      A : Lcom/just/agentweb/WebViewClient;
+  [f] protected    B : Lcom/just/agentweb/download/DownloadListener;
+  [f] private      C : Lcom/just/agentweb/WebChromeClient;
+  [f] protected    y : Lcom/just/agentweb/AgentWeb;
+  [f] private      z : Landroid/widget/LinearLayout;
+
+### com.laisi.magent.player.ui.MagentFileActivity  (super=b.f.a.a.k, kind=)  methods=11 fields=3
+  publicconstructor <init>()V
+  staticsynthetic a(Lcom/laisi/magent/player/ui/MagentFileActivity;)Lb/d/a/a/c;
+  staticsynthetic b(Lcom/laisi/magent/player/ui/MagentFileActivity;)Lb/d/a/a/c;
+  staticsynthetic c(Lcom/laisi/magent/player/ui/MagentFileActivity;)Lb/d/a/a/c;
+  publicbridgesynthetic a(Ljava/lang/Object;)V
+  public         b(Ljava/util/List;)V
+  publicbridgesynthetic d()Lb/d/a/a/c;
+  public         d()Lcom/laisi/magent/player/g/q;
+  public         d(Ljava/lang/String;)V
+  protected      onCreate(Landroid/os/Bundle;)V
+  public         w()Z
+  [f]              A : Lcom/laisi/magent/player/a/d;
+  [f]              B : Landroid/widget/TextView;
+  [f]              C : Ljava/lang/String;
+
+### com.laisi.magent.player.ui.MainActivity  (super=b.f.a.a.k, kind=)  methods=25 fields=7
+  publicconstructor <init>()V
+  private        B()V
+  private        C()V
+  staticsynthetic a(Lcom/laisi/magent/player/ui/MainActivity;)Lb/d/a/a/c;
+  staticsynthetic b(Lcom/laisi/magent/player/ui/MainActivity;)Lb/d/a/a/c;
+  staticsynthetic c(Lcom/laisi/magent/player/ui/MainActivity;)Lb/d/a/a/c;
+  staticsynthetic d(Lcom/laisi/magent/player/ui/MainActivity;)V
+  staticsynthetic e(Lcom/laisi/magent/player/ui/MainActivity;)Landroid/view/MenuItem;
+  public         A()V
+  public         a(I Ljava/util/List;)V
+  publicbridgesynthetic a(Ljava/lang/Object;)V
+  public         b(I Ljava/util/List;)V
+  public         b(Ljava/util/List;)V
+  publicbridgesynthetic d()Lb/d/a/a/c;
+  public         d()Lcom/laisi/magent/player/g/q;
+  public         d(Ljava/lang/String;)V
+  protected      onActivityResult(I I Landroid/content/Intent;)V
+  public         onBackPressed()V
+  protected      onCreate(Landroid/os/Bundle;)V
+  public         onCreateOptionsMenu(Landroid/view/Menu;)Z
+  protected      onDestroy()V
+  public         onOptionsItemSelected(Landroid/view/MenuItem;)Z
+  public         onRequestPermissionsResult(I [Ljava/lang/String; [I)V
+  protected      onResume()V
+  public         w()Z
+  [f]              A : Lcom/laisi/magent/player/a/d;
+  [f]              B : Landroid/widget/TextView;
+  [f]              C : Ljava/lang/String;
+  [f]              D : Lcom/google/android/gms/ads/AdView;
+  [f]              E : Lb/b/a/a/c;
+  [f] private      F : Ljava/lang/String;
+  [f] private      G : Landroid/view/MenuItem;
+
+### com.laisi.magent.player.ui.N  (super=tcking.github.com.giraffeplayer2.h, kind=)  methods=2 fields=1
+  constructor    <init>(Lcom/laisi/magent/player/ui/NewMagentPlayerActivity;)V
+  public         b(Ltcking/github/com/giraffeplayer2/H; I I)Z
+  [f] finalsynthetic b : Lcom/laisi/magent/player/ui/NewMagentPlayerActivity;
+
+### com.laisi.magent.player.ui.NewMagentPlayerActivity$a  (super=java.lang.Object, kind=)  methods=3 fields=3
+  privateconstructor <init>(Lcom/laisi/magent/player/ui/NewMagentPlayerActivity;)V
+  syntheticconstructor <init>(Lcom/laisi/magent/player/ui/NewMagentPlayerActivity; Lcom/laisi/magent/player/ui/M;)V
+  public         toString()Ljava/lang/String;
+  [f]              a : Ljava/lang/String;
+  [f]              b : Ljava/lang/String;
+  [f] finalsynthetic c : Lcom/laisi/magent/player/ui/NewMagentPlayerActivity;
+
+### com.laisi.magent.player.ui.NewMagentPlayerActivity  (super=android.support.v7.app.m, kind=)  methods=36 fields=20
+  publicconstructor <init>()V
+  staticsynthetic a(Lcom/laisi/magent/player/ui/NewMagentPlayerActivity; Lc/a/b/b;)Lc/a/b/b;
+  staticsynthetic a(Lcom/laisi/magent/player/ui/NewMagentPlayerActivity; Lcom/google/android/gms/ads/formats/h;)Lcom/google/android/gms/ads/formats/h;
+  private        a(Lcom/google/android/gms/ads/formats/h; Lcom/google/android/gms/ads/formats/UnifiedNativeAdView;)V
+  staticsynthetic a(Lcom/laisi/magent/player/ui/NewMagentPlayerActivity;)V
+  staticsynthetic a(Lcom/laisi/magent/player/ui/NewMagentPlayerActivity; Lcom/google/android/gms/ads/formats/h; Lcom/google/android/gms/ads/formats/UnifiedNativeAdView;)V
+  staticsynthetic a(Lcom/laisi/magent/player/ui/NewMagentPlayerActivity; Z)Z
+  staticsynthetic b(Lcom/laisi/magent/player/ui/NewMagentPlayerActivity; Lc/a/b/b;)Lc/a/b/b;
+  staticsynthetic b(Lcom/laisi/magent/player/ui/NewMagentPlayerActivity;)Lcom/google/android/gms/ads/formats/h;
+  staticsynthetic c(Lcom/laisi/magent/player/ui/NewMagentPlayerActivity;)Landroid/widget/FrameLayout;
+  staticsynthetic d(Lcom/laisi/magent/player/ui/NewMagentPlayerActivity;)Ljava/lang/String;
+  staticsynthetic e(Lcom/laisi/magent/player/ui/NewMagentPlayerActivity;)Lcom/laisi/magent/player/bean/MHDEntity;
+  private        e(Ljava/lang/String;)Ljava/util/List;
+  staticsynthetic f(Lcom/laisi/magent/player/ui/NewMagentPlayerActivity;)V
+  staticsynthetic g(Lcom/laisi/magent/player/ui/NewMagentPlayerActivity;)V
+  staticsynthetic h(Lcom/laisi/magent/player/ui/NewMagentPlayerActivity;)V
+  staticsynthetic i(Lcom/laisi/magent/player/ui/NewMagentPlayerActivity;)V
+  staticsynthetic j(Lcom/laisi/magent/player/ui/NewMagentPlayerActivity;)Lc/a/b/b;
+  staticsynthetic k(Lcom/laisi/magent/player/ui/NewMagentPlayerActivity;)Landroid/widget/TextView;
+  staticsynthetic l(Lcom/laisi/magent/player/ui/NewMagentPlayerActivity;)Lcom/google/android/gms/ads/AdView;
+  private        t()V
+  private        u()V
+  private        v()V
+  private        w()V
+  private        x()V
+  private        z()V
+  public         a(Lcom/laisi/magent/player/bean/MHDEntity;)V
+  public         a(Ljava/util/List;)V
+  public         onBackPressed()V
+  public         onConfigurationChanged(Landroid/content/res/Configuration;)V
+  protected      onCreate(Landroid/os/Bundle;)V
+  protected      onDestroy()V
+  protected      onPause()V
+  protected      onResume()V
+  protected      onSaveInstanceState(Landroid/os/Bundle;)V
+  public         onSaveInstanceState(Landroid/os/Bundle; Landroid/os/PersistableBundle;)V
+  [f] private      A : Lc/a/b/b;
+  [f]              B : Ltcking/github/com/giraffeplayer2/VideoView;
+  [f]              C : Landroid/widget/TextView;
+  [f]              D : Lmehdi/sakout/fancybuttons/FancyButton;
+  [f] private      E : Lcom/google/android/gms/ads/formats/h;
+  [f] private      F : Landroid/widget/FrameLayout;
+  [f] private      G : Lcom/google/android/gms/ads/AdView;
+  [f] private      H : Landroid/widget/TextView;
+  [f]              I : Z
+  [f]              J : Z
+  [f] private      q : J
+  [f] private      r : Ljava/lang/String;
+  [f] private      s : Ljava/lang/String;
+  [f] private      t : I
+  [f] private      u : Z
+  [f] private      v : Z
+  [f] private      w : Lcom/laisi/magent/player/bean/MHDEntity;
+  [f] private      x : Z
+  [f] private      y : I
+  [f] private      z : Lc/a/b/b;
+
+### com.laisi.magent.player.ui.O  (super=java.lang.Object, kind=)  methods=2 fields=1
+  constructor    <init>(Lcom/laisi/magent/player/ui/NewMagentPlayerActivity;)V
+  public         onClick(Landroid/view/View;)V
+  [f] finalsynthetic a : Lcom/laisi/magent/player/ui/NewMagentPlayerActivity;
+
+### com.laisi.magent.player.ui.P  (super=java.lang.Object, kind=)  methods=2 fields=1
+  constructor    <init>(Lcom/laisi/magent/player/ui/NewMagentPlayerActivity;)V
+  public         onDismiss(Landroid/content/DialogInterface;)V
+  [f] finalsynthetic a : Lcom/laisi/magent/player/ui/NewMagentPlayerActivity;
+
+### com.laisi.magent.player.ui.Q  (super=java.lang.Object, kind=)  methods=2 fields=1
+  constructor    <init>(Lcom/laisi/magent/player/ui/NewMagentPlayerActivity;)V
+  public         a(Lb/a/a/l; Lb/a/a/c;)V
+  [f] finalsynthetic a : Lcom/laisi/magent/player/ui/NewMagentPlayerActivity;
+
+### com.laisi.magent.player.ui.S  (super=java.lang.Object, kind=)  methods=2 fields=1
+  constructor    <init>(Lcom/laisi/magent/player/ui/NewMagentPlayerActivity;)V
+  public         a(Lb/a/a/l; Lb/a/a/c;)V
+  [f] finalsynthetic a : Lcom/laisi/magent/player/ui/NewMagentPlayerActivity;
+
+### com.laisi.magent.player.ui.SettingActivity  (super=b.f.a.a.h, kind=)  methods=2 fields=0
+  publicconstructor <init>()V
+  protected      onCreate(Landroid/os/Bundle;)V
+
+### com.laisi.magent.player.ui.SplashActivity  (super=b.g.a.b.a.a, kind=)  methods=11 fields=2
+  publicconstructor <init>()V
+  staticsynthetic a(Lcom/laisi/magent/player/ui/SplashActivity;)Lcom/google/android/gms/ads/h;
+  staticsynthetic b(Lcom/laisi/magent/player/ui/SplashActivity;)Z
+  staticsynthetic c(Lcom/laisi/magent/player/ui/SplashActivity;)V
+  private        next()V
+  private        t()V
+  private        u()V
+  public         a(I Ljava/util/List;)V
+  public         b(I Ljava/util/List;)V
+  protected      onCreate(Landroid/os/Bundle;)V
+  public         onRequestPermissionsResult(I [Ljava/lang/String; [I)V
+  [f] private      r : Lcom/google/android/gms/ads/h;
+  [f] private      s : Z
+
+### com.laisi.magent.player.ui.T  (super=com.google.android.gms.ads.b, kind=)  methods=3 fields=1
+  constructor    <init>(Lcom/laisi/magent/player/ui/NewMagentPlayerActivity;)V
+  public         a(I)V
+  public         d()V
+  [f] finalsynthetic a : Lcom/laisi/magent/player/ui/NewMagentPlayerActivity;
+
+### com.laisi.magent.player.ui.U  (super=com.laisi.magent.player.i.a, kind=)  methods=4 fields=2
+  constructor    <init>(Lcom/laisi/magent/player/ui/NewMagentPlayerActivity;)V
+  public         a(Lc/a/b/b;)V
+  public         a(Ljava/lang/Long;)V
+  publicbridgesynthetic a(Ljava/lang/Object;)V
+  [f]              a : I
+  [f] finalsynthetic b : Lcom/laisi/magent/player/ui/NewMagentPlayerActivity;
+
+### com.laisi.magent.player.ui.V  (super=com.google.android.gms.ads.l$a, kind=)  methods=2 fields=1
+  constructor    <init>(Lcom/laisi/magent/player/ui/NewMagentPlayerActivity;)V
+  public         a()V
+  [f] finalsynthetic a : Lcom/laisi/magent/player/ui/NewMagentPlayerActivity;
+
+### com.laisi.magent.player.ui.W  (super=com.google.android.gms.ads.b, kind=)  methods=4 fields=1
+  constructor    <init>(Lcom/laisi/magent/player/ui/SplashActivity;)V
+  public         a()V
+  public         a(I)V
+  public         d()V
+  [f] finalsynthetic a : Lcom/laisi/magent/player/ui/SplashActivity;
+
+### com.laisi.magent.player.ui.X  (super=com.laisi.magent.player.i.a, kind=)  methods=3 fields=1
+  constructor    <init>(Lcom/laisi/magent/player/ui/SplashActivity;)V
+  public         a(Ljava/lang/Long;)V
+  publicbridgesynthetic a(Ljava/lang/Object;)V
+  [f] finalsynthetic a : Lcom/laisi/magent/player/ui/SplashActivity;
+
+### com.laisi.magent.player.ui.a  (super=java.lang.Object, kind=)  methods=2 fields=1
+  constructor    <init>(Lcom/laisi/magent/player/ui/AboutActivity;)V
+  public         onClick(Landroid/view/View;)V
+  [f] finalsynthetic a : Lcom/laisi/magent/player/ui/AboutActivity;
+
+### com.laisi.magent.player.ui.b  (super=java.lang.Object, kind=)  methods=2 fields=2
+  constructor    <init>(Lcom/laisi/magent/player/ui/c; Lcom/laisi/magent/player/bean/MHEntity;)V
+  public         a(Lb/a/a/l; Landroid/view/View; I Ljava/lang/CharSequence;)V
+  [f] finalsynthetic a : Lcom/laisi/magent/player/bean/MHEntity;
+  [f] finalsynthetic b : Lcom/laisi/magent/player/ui/c;
+
+### com.laisi.magent.player.ui.c  (super=com.chanven.lib.cptr.b.b, kind=)  methods=3 fields=1
+  constructor    <init>(Lcom/laisi/magent/player/ui/MHActivity; Landroid/support/v7/widget/RecyclerView$a;)V
+  protected      b(Landroid/support/v7/widget/RecyclerView$w; I)V
+  protected      c(Landroid/support/v7/widget/RecyclerView$w; I)V
+  [f] finalsynthetic h : Lcom/laisi/magent/player/ui/MHActivity;
+
+### com.laisi.magent.player.ui.d  (super=java.lang.Object, kind=)  methods=2 fields=1
+  constructor    <init>(Lcom/laisi/magent/player/ui/MHActivity;)V
+  public         a(Lb/a/a/l; Lb/a/a/c;)V
+  [f] finalsynthetic a : Lcom/laisi/magent/player/ui/MHActivity;
+
+### com.laisi.magent.player.ui.e  (super=com.chanven.lib.cptr.b.b, kind=)  methods=2 fields=1
+  constructor    <init>(Lcom/laisi/magent/player/ui/MHDCreateActivity; Landroid/support/v7/widget/RecyclerView$a;)V
+  protected      b(Landroid/support/v7/widget/RecyclerView$w; I)V
+  [f] finalsynthetic h : Lcom/laisi/magent/player/ui/MHDCreateActivity;
+
+### com.laisi.magent.player.ui.f  (super=java.lang.Object, kind=)  methods=2 fields=3
+  constructor    <init>(Lcom/laisi/magent/player/ui/MHDCreateActivity; Lcom/laisi/magent/player/bean/MHDEntity; Ljava/util/List;)V
+  public         a(Lb/a/a/l; Lb/a/a/c;)V
+  [f] finalsynthetic a : Lcom/laisi/magent/player/bean/MHDEntity;
+  [f] finalsynthetic b : Ljava/util/List;
+  [f] finalsynthetic c : Lcom/laisi/magent/player/ui/MHDCreateActivity;
+
+### com.laisi.magent.player.ui.g  (super=java.lang.Object, kind=)  methods=2 fields=3
+  constructor    <init>(Lcom/laisi/magent/player/ui/MHDCreateActivity; Lcom/laisi/magent/player/bean/MHDEntity; Ljava/util/List;)V
+  public         a(Lb/a/a/l; Lb/a/a/c;)V
+  [f] finalsynthetic a : Lcom/laisi/magent/player/bean/MHDEntity;
+  [f] finalsynthetic b : Ljava/util/List;
+  [f] finalsynthetic c : Lcom/laisi/magent/player/ui/MHDCreateActivity;
+
+### com.laisi.magent.player.ui.h  (super=com.laisi.magent.player.i.a, kind=)  methods=4 fields=1
+  constructor    <init>(Lcom/laisi/magent/player/ui/MHDCreateActivity;)V
+  public         a(Lc/a/b/b;)V
+  publicbridgesynthetic a(Ljava/lang/Object;)V
+  public         a(Ljava/util/List;)V
+  [f] finalsynthetic a : Lcom/laisi/magent/player/ui/MHDCreateActivity;
+
+### com.laisi.magent.player.ui.i  (super=java.lang.Object, kind=)  methods=3 fields=1
+  constructor    <init>(Lcom/laisi/magent/player/ui/MHDCreateActivity;)V
+  publicbridgesynthetic call()Ljava/lang/Object;
+  public         call()Ljava/util/List;
+  [f] finalsynthetic a : Lcom/laisi/magent/player/ui/MHDCreateActivity;
+
+### com.laisi.magent.player.ui.j  (super=java.lang.Object, kind=)  methods=2 fields=1
+  constructor    <init>(Lcom/laisi/magent/player/ui/MHDCreateActivity;)V
+  public         onClick(Landroid/view/View;)V
+  [f] finalsynthetic a : Lcom/laisi/magent/player/ui/MHDCreateActivity;
+
+### com.laisi.magent.player.ui.k  (super=com.chanven.lib.cptr.b.b, kind=)  methods=2 fields=1
+  constructor    <init>(Lcom/laisi/magent/player/ui/MHDFileDetailsActivity; Landroid/support/v7/widget/RecyclerView$a;)V
+  protected      b(Landroid/support/v7/widget/RecyclerView$w; I)V
+  [f] finalsynthetic h : Lcom/laisi/magent/player/ui/MHDFileDetailsActivity;
+
+### com.laisi.magent.player.ui.l  (super=java.lang.Object, kind=)  methods=3 fields=1
+  constructor    <init>(Lcom/laisi/magent/player/ui/MHDHomeActivity;)V
+  public         onFailure(Lokhttp3/Call; Ljava/io/IOException;)V
+  public         onResponse(Lokhttp3/Call; Lokhttp3/Response;)V
+  [f] finalsynthetic a : Lcom/laisi/magent/player/ui/MHDHomeActivity;
+
+### com.laisi.magent.player.ui.m  (super=java.lang.Object, kind=)  methods=6 fields=1
+  constructor    <init>(Lcom/laisi/magent/player/ui/MHDHomeActivity;)V
+  public         a(Lc/a/b/b;)V
+  public         a(Ljava/lang/Integer;)V
+  publicbridgesynthetic a(Ljava/lang/Object;)V
+  public         a(Ljava/lang/Throwable;)V
+  public         c()V
+  [f] finalsynthetic a : Lcom/laisi/magent/player/ui/MHDHomeActivity;
+
+### com.laisi.magent.player.ui.n  (super=butterknife.a.b, kind=)  methods=2 fields=2
+  constructor    <init>(Lcom/laisi/magent/player/ui/MHDHomeActivity_ViewBinding; Lcom/laisi/magent/player/ui/MHDHomeActivity;)V
+  public         a(Landroid/view/View;)V
+  [f] finalsynthetic c : Lcom/laisi/magent/player/ui/MHDHomeActivity;
+  [f] finalsynthetic d : Lcom/laisi/magent/player/ui/MHDHomeActivity_ViewBinding;
+
+### com.laisi.magent.player.ui.o  (super=butterknife.a.b, kind=)  methods=2 fields=2
+  constructor    <init>(Lcom/laisi/magent/player/ui/MHDHomeActivity_ViewBinding; Lcom/laisi/magent/player/ui/MHDHomeActivity;)V
+  public         a(Landroid/view/View;)V
+  [f] finalsynthetic c : Lcom/laisi/magent/player/ui/MHDHomeActivity;
+  [f] finalsynthetic d : Lcom/laisi/magent/player/ui/MHDHomeActivity_ViewBinding;
+
+### com.laisi.magent.player.ui.p  (super=com.chanven.lib.cptr.b.b, kind=)  methods=3 fields=1
+  constructor    <init>(Lcom/laisi/magent/player/ui/MHDListActivity; Landroid/support/v7/widget/RecyclerView$a;)V
+  protected      b(Landroid/support/v7/widget/RecyclerView$w; I)V
+  protected      c(Landroid/support/v7/widget/RecyclerView$w; I)V
+  [f] finalsynthetic h : Lcom/laisi/magent/player/ui/MHDListActivity;
+
+### com.laisi.magent.player.ui.q  (super=java.lang.Object, kind=)  methods=2 fields=2
+  constructor    <init>(Lcom/laisi/magent/player/ui/MHDListActivity; Lcom/laisi/magent/player/bean/MHDEntity;)V
+  public         a(Lb/a/a/l; Landroid/view/View; I Ljava/lang/CharSequence;)V
+  [f] finalsynthetic a : Lcom/laisi/magent/player/bean/MHDEntity;
+  [f] finalsynthetic b : Lcom/laisi/magent/player/ui/MHDListActivity;
+
+### com.laisi.magent.player.ui.r  (super=java.lang.Object, kind=)  methods=2 fields=3
+  constructor    <init>(Lcom/laisi/magent/player/ui/MHDListActivity; Lcom/laisi/magent/player/bean/MHDEntity; Landroid/widget/CheckBox;)V
+  public         a(Lb/a/a/l; Lb/a/a/c;)V
+  [f] finalsynthetic a : Lcom/laisi/magent/player/bean/MHDEntity;
+  [f] finalsynthetic b : Landroid/widget/CheckBox;
+  [f] finalsynthetic c : Lcom/laisi/magent/player/ui/MHDListActivity;
+
+### com.laisi.magent.player.ui.s  (super=java.lang.Object, kind=)  methods=2 fields=1
+  constructor    <init>(Lcom/laisi/magent/player/ui/MHDListActivity$a;)V
+  public         onClick(Landroid/view/View;)V
+  [f] finalsynthetic a : Lcom/laisi/magent/player/ui/MHDListActivity$a;
+
+### com.laisi.magent.player.ui.t  (super=com.just.agentweb.WebViewClient, kind=)  methods=4 fields=1
+  constructor    <init>(Lcom/laisi/magent/player/ui/MHWebActivity;)V
+  public         onPageFinished(Landroid/webkit/WebView; Ljava/lang/String;)V
+  public         onPageStarted(Landroid/webkit/WebView; Ljava/lang/String; Landroid/graphics/Bitmap;)V
+  public         shouldOverrideUrlLoading(Landroid/webkit/WebView; Landroid/webkit/WebResourceRequest;)Z
+  [f] finalsynthetic a : Lcom/laisi/magent/player/ui/MHWebActivity;
+
+### com.laisi.magent.player.ui.u  (super=com.just.agentweb.download.DownloadListener, kind=)  methods=4 fields=1
+  constructor    <init>(Lcom/laisi/magent/player/ui/MHWebActivity;)V
+  public         onProgress(Ljava/lang/String; J J J)V
+  public         onResult(Ljava/lang/Throwable; Landroid/net/Uri; Ljava/lang/String; Lcom/just/agentweb/download/Extra;)Z
+  public         onStart(Ljava/lang/String; Ljava/lang/String; Ljava/lang/String; Ljava/lang/String; J Lcom/just/agentweb/download/Extra;)Z
+  [f] finalsynthetic a : Lcom/laisi/magent/player/ui/MHWebActivity;
+
+### com.laisi.magent.player.ui.v  (super=com.just.agentweb.AbsAgentWebSettings, kind=)  methods=3 fields=2
+  constructor    <init>(Lcom/laisi/magent/player/ui/MHWebActivity;)V
+  protected      bindAgentWebSupport(Lcom/just/agentweb/AgentWeb;)V
+  public         setDownloader(Landroid/webkit/WebView; Landroid/webkit/DownloadListener;)Lcom/just/agentweb/WebListenerManager;
+  [f] finalsynthetic a : Lcom/laisi/magent/player/ui/MHWebActivity;
+  [f] private      mAgentWeb : Lcom/just/agentweb/AgentWeb;
+
+### com.laisi.magent.player.ui.w  (super=com.just.agentweb.WebChromeClient, kind=)  methods=2 fields=1
+  constructor    <init>(Lcom/laisi/magent/player/ui/MHWebActivity;)V
+  public         onReceivedTitle(Landroid/webkit/WebView; Ljava/lang/String;)V
+  [f] finalsynthetic a : Lcom/laisi/magent/player/ui/MHWebActivity;
+
+### com.laisi.magent.player.ui.x  (super=java.lang.Object, kind=)  methods=2 fields=1
+  constructor    <init>(Lcom/laisi/magent/player/ui/MagentFileActivity;)V
+  public         onClick(Landroid/view/View;)V
+  [f] finalsynthetic a : Lcom/laisi/magent/player/ui/MagentFileActivity;
+
+### com.laisi.magent.player.ui.y  (super=java.lang.Object, kind=)  methods=2 fields=1
+  constructor    <init>(Lcom/laisi/magent/player/ui/MagentFileActivity;)V
+  public         a(Lcom/chanven/lib/cptr/b/b; Landroid/support/v7/widget/RecyclerView$w; I)V
+  [f] finalsynthetic a : Lcom/laisi/magent/player/ui/MagentFileActivity;
+
+### com.laisi.magent.player.ui.z  (super=java.lang.Object, kind=)  methods=2 fields=1
+  constructor    <init>(Lcom/laisi/magent/player/ui/MagentFileActivity;)V
+  public         a(Landroid/view/View;)V
+  [f] finalsynthetic a : Lcom/laisi/magent/player/ui/MagentFileActivity;
+
+### com.laisi.magent.player.ui.็็็A็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็A็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็AA็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็  (super=java.lang.Object, kind=)  methods=3 fields=1
+  publicstatic   ็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็(Ljava/lang/String;)Ljava/lang/String;
+  publicstatic   ็็็็็็็็็็็็็็็็็A็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็A็็A็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็([S I I I)Ljava/lang/String;
+  publicstatic   ็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็A็็็็็็็็็็็A็็A็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็A็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็()I
+  [f] publicstatic ็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็AA็็็็A็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็A็็็็็็็็็็็็็็A็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็ : I
+
+### com.laisi.magent.player.view.ProgressView$a  (super=java.lang.Object, kind=)  methods=3 fields=0
+  publicabstract K()V
+  publicabstract a()V
+  publicabstract u()V
+
+### com.laisi.magent.player.view.ProgressView  (super=android.view.View, kind=)  methods=18 fields=11
+  publicconstructor <init>(Landroid/content/Context;)V
+  publicconstructor <init>(Landroid/content/Context; Landroid/util/AttributeSet;)V
+  publicconstructor <init>(Landroid/content/Context; Landroid/util/AttributeSet; I)V
+  private        a()V
+  private        a(Landroid/graphics/Canvas;)V
+  private        b()V
+  private        b(Landroid/graphics/Canvas;)V
+  public         getProgress()I
+  protected      onDraw(Landroid/graphics/Canvas;)V
+  public         onTouchEvent(Landroid/view/MotionEvent;)Z
+  public         setCircleWidth(I)V
+  public         setFirstColor(I)V
+  public         setListener(Lcom/laisi/magent/player/view/ProgressView$a;)V
+  public         setProgress(I)V
+  public         setSecondColor(I)V
+  public         setSrcStart(I)V
+  public         setSrcStorp(I)V
+  public         setState(I)V
+  [f] private      a : I
+  [f] private      b : I
+  [f] private      c : I
+  [f] private      d : Landroid/graphics/Paint;
+  [f] private      e : I
+  [f] private      f : I
+  [f] private      g : Landroid/graphics/Bitmap;
+  [f] private      h : I
+  [f] private      i : I
+  [f] private      j : I
+  [f] private      k : Lcom/laisi/magent/player/view/ProgressView$a;
+
+### com.laisi.magent.player.view.a  (super=java.lang.Object, kind=)  methods=3 fields=2
+  publicconstructor <init>(I I)V
+  private        a(I I I)Z
+  public         filter(Ljava/lang/CharSequence; I I Landroid/text/Spanned; I I)Ljava/lang/CharSequence;
+  [f] private      a : I
+  [f] private      b : I
+
+### com.laisi.magent.player.view.b  (super=java.lang.Object, kind=)  methods=3 fields=4
+  publicconstructor <init>(Landroid/app/Activity;)V
+  public         getLayout()Landroid/view/ViewGroup;
+  public         getWebView()Landroid/webkit/WebView;
+  [f] private      a : Landroid/app/Activity;
+  [f] private      b : Landroid/webkit/WebView;
+  [f] private      c : Landroid/widget/RelativeLayout;
+  [f] private      d : Lcom/google/android/gms/ads/AdView;
+
+### com.laisi.magent.player.view.็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็A็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็A็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็  (super=java.lang.Object, kind=)  methods=3 fields=1
+  publicstatic   ็็็A็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็A็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็AA็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็A็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็A็็็็็A็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็(Ljava/lang/String;)Ljava/lang/String;
+  publicstatic   ็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็AA็็็็A็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็()I
+  publicstatic   ็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็A็A็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็AA็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็A็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็AA็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็A็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็([S I I I)Ljava/lang/String;
+  [f] publicstatic ็็็็็็็็็็็็็็็็็็็็A็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็ : Z
+
+### com.laisi.magent.player.็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็A็็็็็็็็็็็A็็A็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็A็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็AA็็็็็็็็็็็็็็็็็็็็A็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็A็็็็็็็็็็็็็็็A็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็  (super=java.lang.Object, kind=)  methods=3 fields=1
+  publicstatic   ็็็A็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็A็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็AA็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็A็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็(Ljava/lang/String;)Ljava/lang/String;
+  publicstatic   ็็็A็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็A็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็AA็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็AA็็็็็A็็็็็็็็็็็็A็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็()I
+  publicstatic   ็็็็็็็็็็็็็็็็็A็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็([S I I I)Ljava/lang/String;
+  [f] publicstatic ็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็AA็็็็็็A็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็AA็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็A็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็็A็็็็็็็็็็็็็็็็็็็็ : Z

@@ -1,0 +1,8 @@
+<LinearLayout xmlns:app="http://schemas.android.com/apk/res-auto" xmlns:android="http://schemas.android.com/apk/res/android" android:gravity="0x00000011" android:orientation="1" android:layout_width="-1" android:layout_height="-1">
+  <FrameLayout android:layout_gravity="0x00000011" android:id="@7F0900A5" android:layout_width="-1" android:layout_height="-2" android:layout_marginTop="16.000000dip">
+    <TextView android:textColor="@7F0601C1" android:layout_gravity="0x00000011" android:id="@7F09018B" android:layout_width="-2" android:layout_height="-2" android:text="正在加载广告..."/>
+    <com.google.android.gms.ads.AdView android:id="@7F090180" android:layout_width="-1" android:layout_height="-2" android:layout_marginTop="10.000000dip" app:adSize="SMART_BANNER" app:adUnitId="@7F10004A"/>
+  </FrameLayout>
+  <TextView android:textSize="18.000000sp" android:textColor="@7F0601C1" android:id="@7F090181" android:layout_width="-2" android:layout_height="-2" android:layout_marginTop="20.000000dip"/>
+  <mehdi.sakout.fancybuttons.FancyButton android:id="@7F090196" android:paddingLeft="15.000000dip" android:paddingTop="10.000000dip" android:paddingRight="15.000000dip" android:paddingBottom="10.000000dip" android:visibility="1" android:layout_width="-2" android:layout_height="-2" android:layout_marginTop="20.000000dip" app:fb_borderColor="#FFFFFFFF" app:fb_borderWidth="1.000000dip" app:fb_defaultColor="@7F060040" app:fb_focusColor="@7F060041" app:fb_fontIconResource="" app:fb_iconPaddingRight="10.000000dip" app:fb_iconPosition="1" app:fb_radius="30.000000dip" app:fb_text="立刻播放" app:fb_textColor="#FFFFFFFF"/>
+</LinearLayout>

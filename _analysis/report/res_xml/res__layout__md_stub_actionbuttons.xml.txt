@@ -1,0 +1,5 @@
+<merge xmlns:android="http://schemas.android.com/apk/res/android">
+  <com.afollestad.materialdialogs.internal.MDButton android:id="@7F0900CB" style="@7F1100D4"/>
+  <com.afollestad.materialdialogs.internal.MDButton android:id="@7F0900CA" style="@7F1100D4"/>
+  <com.afollestad.materialdialogs.internal.MDButton android:id="@7F0900CC" style="@7F1100D4"/>
+</merge>

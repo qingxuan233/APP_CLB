@@ -1,0 +1,6 @@
+<merge xmlns:android="http://schemas.android.com/apk/res/android" android:orientation="1">
+  <LinearLayout android:gravity="0x00000011" android:layout_gravity="0x00000011" android:orientation="1" android:layout_width="-2" android:layout_height="-1">
+    <TextView android:textColor="@android:0106000B" android:ellipsize="2" android:id="@7F090168" android:layout_width="-2" android:layout_height="-2" android:maxWidth="200.000000dip" android:maxLines="1" style="@7F110148"/>
+    <TextView android:textSize="12.000000sp" android:textColor="@android:0106000B" android:id="@7F090153" android:visibility="2" android:layout_width="-2" android:layout_height="-2"/>
+  </LinearLayout>
+</merge>

@@ -1,0 +1,5 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:gravity="0x00000011" android:orientation="1" android:layout_width="-1" android:layout_height="-1">
+  <android.support.v7.widget.AppCompatButton android:id="@7F090191" android:layout_width="-2" android:layout_height="-2" android:layout_marginTop="0.000000dip" android:text="隐私政策"/>
+  <ImageView android:layout_width="-2" android:layout_height="-2" android:layout_marginTop="30.000000dip" android:src="@7F0E0002"/>
+  <TextView android:id="@7F09019A" android:layout_width="-2" android:layout_height="-2" android:layout_marginTop="15.000000dip"/>
+</LinearLayout>

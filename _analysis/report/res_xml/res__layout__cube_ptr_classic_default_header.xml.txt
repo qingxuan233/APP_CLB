@@ -1,0 +1,12 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="-1" android:layout_height="-2">
+  <RelativeLayout android:layout_width="-1" android:layout_height="60.000000dip">
+    <LinearLayout android:gravity="0x00000011" android:orientation="1" android:id="@7F090118" android:layout_width="150.000000dip" android:layout_height="-2" android:layout_centerInParent="true">
+      <TextView android:textSize="12.000000sp" android:textColor="#FF666666" android:id="@7F090119" android:layout_width="-2" android:layout_height="-2"/>
+      <TextView android:textSize="10.000000sp" android:textColor="#FF999999" android:id="@7F090117" android:layout_width="-2" android:layout_height="-2" android:layout_marginTop="2.000000dip"/>
+    </LinearLayout>
+    <FrameLayout android:layout_width="-2" android:layout_height="-2" android:layout_marginRight="10.000000dip" android:layout_toLeftOf="@7F090118" android:layout_centerVertical="true">
+      <ImageView android:layout_gravity="0x00000011" android:id="@7F090116" android:layout_width="-2" android:layout_height="-2" android:src="@7F0800B9"/>
+      <ProgressBar android:layout_gravity="0x00000011" android:id="@7F09011A" android:layout_width="-2" android:layout_height="-2" style="?android:01010288"/>
+    </FrameLayout>
+  </RelativeLayout>
+</LinearLayout>

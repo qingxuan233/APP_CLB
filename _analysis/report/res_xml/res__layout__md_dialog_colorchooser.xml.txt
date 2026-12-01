@@ -1,0 +1,6 @@
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="-1" android:layout_height="-1">
+  <FrameLayout android:orientation="1" android:layout_width="-1" android:layout_height="-2">
+    <include layout="@7F0C0067"/>
+    <include android:visibility="2" layout="@7F0C0066"/>
+  </FrameLayout>
+</ScrollView>

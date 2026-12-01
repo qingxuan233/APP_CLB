@@ -1,0 +1,4 @@
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android" android:orientation="1" android:layout_width="-1" android:layout_height="-1">
+  <cn.bingoogolapple.qrcode.core.QRCodeReaderView android:id="@7F090193" android:layout_width="-1" android:layout_height="-1"/>
+  <cn.bingoogolapple.qrcode.core.QRScanBoxView android:id="@7F090192" android:layout_width="-1" android:layout_height="-1"/>
+</RelativeLayout>

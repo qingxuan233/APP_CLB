@@ -1,0 +1,204 @@
+{
+ "apk_bytes": 11149800,
+ "entries": 829,
+ "uncompressed_bytes": 26025779,
+ "compressed_bytes": 10998827,
+ "buckets": {
+  "AndroidManifest.xml": {
+   "count": 1,
+   "compressed": 2577
+  },
+  "assets.properties": {
+   "count": 3,
+   "compressed": 116635
+  },
+  "assets.ttf": {
+   "count": 3,
+   "compressed": 242728
+  },
+  "assets.txt": {
+   "count": 1,
+   "compressed": 373
+  },
+  "dex": {
+   "count": 1,
+   "compressed": 2478015
+  },
+  "meta-inf": {
+   "count": 42,
+   "compressed": 67666
+  },
+  "native:armeabi-v7a": {
+   "count": 6,
+   "compressed": 7332656
+  },
+  "res.png": {
+   "count": 381,
+   "compressed": 245067
+  },
+  "res.xml": {
+   "count": 389,
+   "compressed": 150343
+  },
+  "resources.arsc": {
+   "count": 1,
+   "compressed": 328752
+  },
+  "root.gz": {
+   "count": 1,
+   "compressed": 34015
+  }
+ },
+ "largest_entries": [
+  {
+   "size": 10292048,
+   "compressed": 2478015,
+   "name": "classes.dex"
+  },
+  {
+   "size": 8049500,
+   "compressed": 4499032,
+   "name": "lib/armeabi-v7a/libijkffmpeg.so"
+  },
+  {
+   "size": 4112324,
+   "compressed": 2047393,
+   "name": "lib/armeabi-v7a/libxl_thunder_sdk.so"
+  },
+  {
+   "size": 718524,
+   "compressed": 321652,
+   "name": "lib/armeabi-v7a/libxluagc.so"
+  },
+  {
+   "size": 481052,
+   "compressed": 233900,
+   "name": "lib/armeabi-v7a/libxl_stat.so"
+  },
+  {
+   "size": 328752,
+   "compressed": 328752,
+   "name": "resources.arsc"
+  },
+  {
+   "size": 248404,
+   "compressed": 133395,
+   "name": "lib/armeabi-v7a/libijkplayer.so"
+  },
+  {
+   "size": 229317,
+   "compressed": 95203,
+   "name": "assets/pinyin.properties"
+  },
+  {
+   "size": 214528,
+   "compressed": 97284,
+   "name": "lib/armeabi-v7a/libijksdl.so"
+  },
+  {
+   "size": 158604,
+   "compressed": 75630,
+   "name": "assets/fonts/robotoregular.ttf"
+  },
+  {
+   "size": 142072,
+   "compressed": 83549,
+   "name": "assets/fonts/fontawesome.ttf"
+  },
+  {
+   "size": 142072,
+   "compressed": 83549,
+   "name": "assets/fontawesome-webfont.ttf"
+  },
+  {
+   "size": 82526,
+   "compressed": 25273,
+   "name": "META-INF/FLOWER.SF"
+  },
+  {
+   "size": 82483,
+   "compressed": 24332,
+   "name": "META-INF/MANIFEST.MF"
+  },
+  {
+   "size": 50639,
+   "compressed": 15413,
+   "name": "META-INF/CHANGES"
+  },
+  {
+   "size": 34000,
+   "compressed": 34015,
+   "name": "okhttp3/internal/publicsuffix/publicsuffixes.gz"
+  },
+  {
+   "size": 27398,
+   "compressed": 27398,
+   "name": "res/drawable-xxxhdpi-v4/customactivityoncrash_error_image.png"
+  },
+  {
+   "size": 22795,
+   "compressed": 12741,
+   "name": "assets/chinese.properties"
+  },
+  {
+   "size": 17641,
+   "compressed": 17641,
+   "name": "res/drawable-xxhdpi-v4/customactivityoncrash_error_image.png"
+  },
+  {
+   "size": 17011,
+   "compressed": 8691,
+   "name": "assets/mutil_pinyin.properties"
+  },
+  {
+   "size": 11080,
+   "compressed": 11080,
+   "name": "res/drawable-xhdpi-v4/customactivityoncrash_error_image.png"
+  },
+  {
+   "size": 10648,
+   "compressed": 2577,
+   "name": "AndroidManifest.xml"
+  },
+  {
+   "size": 9060,
+   "compressed": 1860,
+   "name": "res/layout/giraffe_media_controller.xml"
+  },
+  {
+   "size": 7790,
+   "compressed": 7790,
+   "name": "res/drawable-hdpi-v4/customactivityoncrash_error_image.png"
+  },
+  {
+   "size": 5552,
+   "compressed": 1263,
+   "name": "res/layout/md_stub_colorchooser_custom.xml"
+  },
+  {
+   "size": 5240,
+   "compressed": 5240,
+   "name": "res/drawable-xxxhdpi-v4/ic_app_notification.png"
+  },
+  {
+   "size": 4533,
+   "compressed": 4533,
+   "name": "res/drawable-xxhdpi-v4/ic_scan_line.png"
+  },
+  {
+   "size": 4421,
+   "compressed": 4421,
+   "name": "res/mipmap-xxxhdpi-v4/ic_launcher.png"
+  },
+  {
+   "size": 4110,
+   "compressed": 4110,
+   "name": "res/drawable-xxhdpi-v4/ic_app_notification.png"
+  },
+  {
+   "size": 3768,
+   "compressed": 1054,
+   "name": "res/layout/ad_unified.xml"
+  }
+ ]
+}

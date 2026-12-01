@@ -1,0 +1,7 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:orientation="1" android:layout_width="-1" android:layout_height="-2">
+  <RelativeLayout android:orientation="0" android:padding="10.000000dip" android:layout_width="-1" android:layout_height="-2">
+    <ImageButton android:id="@7F090186" android:background="@android:0106000D" android:layout_width="40.000000dip" android:layout_height="40.000000dip" android:src="@7F08007F" android:layout_alignParentRight="true" android:layout_centerVertical="true"/>
+    <TextView android:ellipsize="3" android:id="@7F09018C" android:layout_width="-1" android:layout_height="-2" android:layout_marginRight="15.000000dip" android:maxLines="2" android:layout_toLeftOf="@7F090186"/>
+  </RelativeLayout>
+  <TextView android:textSize="14.000000sp" android:textStyle="0x00000001" android:background="#FFDDDDDD" android:padding="10.000000dip" android:layout_width="-1" android:layout_height="-2" android:text="文件列表"/>
+</LinearLayout>

@@ -1,0 +1,4 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:gravity="0x00000001" android:layout_width="-1" android:layout_height="40.000000dip">
+  <ProgressBar android:layout_gravity="0x00000011" android:id="@7F0900C5" android:visibility="2" android:layout_width="-2" android:layout_height="-2" android:layout_marginRight="15.000000dip" style="?android:01010288"/>
+  <TextView android:textSize="14.000000sp" android:textColor="#FFA5A5A5" android:layout_gravity="0x00000011" android:id="@7F0900C6" android:layout_width="-2" android:layout_height="-2" android:text="点击加载更多"/>
+</LinearLayout>

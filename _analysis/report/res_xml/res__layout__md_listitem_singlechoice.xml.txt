@@ -1,0 +1,4 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:orientation="0" android:background="?7F04025F" android:paddingLeft="@7F0700B7" android:paddingRight="@7F0700B7" android:descendantFocusability="2" android:layout_width="-1" android:layout_height="-2" android:minHeight="@7F0700BC" android:paddingStart="@7F0700B7" android:paddingEnd="@7F0700B7">
+  <android.support.v7.widget.AppCompatRadioButton android:gravity="0x00000010" android:id="@7F0900DF" android:background="@00000000" android:focusable="false" android:focusableInTouchMode="false" android:clickable="false" android:layout_width="-2" android:layout_height="-1"/>
+  <TextView android:textSize="@7F0700BE" android:gravity="0x00000010" android:id="@7F0900E8" android:paddingLeft="@7F0700BB" android:paddingTop="@7F0700C0" android:paddingBottom="@7F0700C0" android:layout_width="-2" android:layout_height="-1" android:minHeight="@7F0700BC" android:paddingStart="@7F0700BB"/>
+</LinearLayout>

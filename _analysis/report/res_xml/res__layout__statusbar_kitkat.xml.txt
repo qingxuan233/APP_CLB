@@ -1,0 +1,1 @@
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android" android:background="?7F0400B2" android:visibility="2" android:layout_width="-1" android:layout_height="@7F070118" android:layout_alignParentTop="true"/>

@@ -1,0 +1,21 @@
+<android.support.v7.widget.CardView xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:layout_width="-1" android:layout_height="-2" android:layout_marginLeft="8.000000dip" android:layout_marginRight="8.000000dip">
+  <RelativeLayout android:gravity="0x00000011" android:id="@7F0900B8" android:background="?7F04025F" android:paddingLeft="16.000000dip" android:paddingTop="8.000000dip" android:paddingRight="16.000000dip" android:paddingBottom="8.000000dip" android:layout_width="-1" android:layout_height="-2">
+    <mehdi.sakout.fancybuttons.FancyButton android:id="@7F09010D" android:layout_width="40.000000dip" android:layout_height="40.000000dip" android:layout_alignParentRight="true" android:layout_centerVertical="true" app:fb_defaultColor="@7F060022" app:fb_radius="20.000000dip"/>
+    <LinearLayout android:orientation="1" android:layout_width="-1" android:layout_height="-2" android:layout_marginRight="20.000000dip" android:layout_toLeftOf="@7F09010D">
+      <TextView android:textAppearance="@7F110146" android:ellipsize="3" android:id="@7F090170" android:paddingBottom="8.000000dip" android:layout_width="-2" android:layout_height="-2" android:maxLines="2"/>
+      <LinearLayout android:gravity="0x00000010" android:layout_gravity="0x00000010" android:orientation="0" android:layout_width="-1" android:layout_height="-2" android:layout_marginTop="8.000000dip">
+        <LinearLayout android:orientation="0" android:layout_width="0.000000dip" android:layout_height="-2" android:layout_weight="1.000000">
+          <TextView android:textAppearance="@7F110144" android:ellipsize="3" android:gravity="0x00000010" android:layout_gravity="0x00000010" android:id="@7F090173" android:layout_width="-2" android:layout_height="-2" android:layout_marginRight="8.000000dip" android:maxLines="1"/>
+        </LinearLayout>
+        <TextView android:textAppearance="@7F110144" android:ellipsize="3" android:gravity="0x00000010" android:layout_gravity="0x00000010" android:id="@7F09016F" android:layout_width="-2" android:layout_height="-2" android:maxLines="1"/>
+      </LinearLayout>
+      <LinearLayout android:gravity="0x00000010" android:layout_gravity="0x00000010" android:orientation="0" android:layout_width="-1" android:layout_height="-2" android:layout_marginTop="4.000000dip">
+        <LinearLayout android:orientation="0" android:layout_width="0.000000dip" android:layout_height="-2" android:layout_weight="1.000000">
+          <TextView android:textAppearance="@7F110144" android:ellipsize="3" android:gravity="0x00000010" android:layout_gravity="0x00000010" android:id="@7F09016E" android:layout_width="-2" android:layout_height="-2" android:layout_marginRight="8.000000dip" android:maxLines="2"/>
+        </LinearLayout>
+        <TextView android:textAppearance="@7F110144" android:ellipsize="3" android:gravity="0x00000010" android:layout_gravity="0x00000010" android:id="@7F090171" android:layout_width="-2" android:layout_height="-2" android:maxLines="1"/>
+      </LinearLayout>
+      <ProgressBar android:id="@7F090172" android:layout_width="-1" android:layout_height="-2" android:max="100" android:indeterminate="false" style="@7F1101FF"/>
+    </LinearLayout>
+  </RelativeLayout>
+</android.support.v7.widget.CardView>

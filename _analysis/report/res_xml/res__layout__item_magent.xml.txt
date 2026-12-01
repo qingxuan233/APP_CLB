@@ -1,0 +1,7 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:orientation="1" android:background="?7F04025F" android:padding="15.000000dip" android:layout_width="-1" android:layout_height="-2">
+  <TextView android:textAppearance="@7F110146" android:textSize="16.000000sp" android:id="@7F090189" android:layout_width="-1" android:layout_height="-2"/>
+  <RelativeLayout android:layout_width="-1" android:layout_height="-2">
+    <TextView android:textAppearance="@7F110144" android:textSize="12.000000sp" android:id="@7F09018A" android:layout_width="-1" android:layout_height="-2" android:layout_marginTop="5.000000dip"/>
+    <TextView android:textSize="12.000000sp" android:textColor="@7F0600A6" android:id="@7F09019B" android:layout_width="-2" android:layout_height="-2" android:text="可播放" android:layout_alignParentRight="true"/>
+  </RelativeLayout>
+</LinearLayout>

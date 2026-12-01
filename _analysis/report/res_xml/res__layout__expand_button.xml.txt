@@ -1,0 +1,9 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:gravity="0x00000010" android:background="?android:0101030E" android:clipToPadding="false" android:layout_width="-1" android:layout_height="-2" android:minHeight="?android:0101004D" android:paddingStart="?android:010103BD" android:paddingEnd="?android:010103BE">
+  <LinearLayout android:gravity="0x00800013" android:orientation="0" android:id="@7F0900B0" android:paddingTop="4.000000dip" android:paddingBottom="4.000000dip" android:layout_width="-2" android:layout_height="-2" android:minWidth="60.000000dip" android:paddingStart="4.000000dip" android:paddingEnd="12.000000dip" android:layout_marginStart="16777212.000000dip">
+    <android.support.v7.internal.widget.PreferenceImageView android:id="@android:01020006" android:layout_width="-2" android:layout_height="-2" android:maxWidth="48.000000dip" android:maxHeight="48.000000dip"/>
+  </LinearLayout>
+  <RelativeLayout android:paddingTop="16.000000dip" android:paddingBottom="16.000000dip" android:layout_width="-2" android:layout_height="-2" android:layout_weight="1.000000">
+    <TextView android:textAppearance="?android:01010042" android:textColor="?android:01010036" android:ellipsize="4" android:id="@android:01020016" android:layout_width="-2" android:layout_height="-2"/>
+    <TextView android:textAppearance="?android:01010042" android:textColor="?android:01010038" android:ellipsize="4" android:id="@android:01020010" android:layout_width="-2" android:layout_height="-2" android:singleLine="true" android:layout_below="@android:01020016" android:layout_alignStart="@android:01020016"/>
+  </RelativeLayout>
+</LinearLayout>

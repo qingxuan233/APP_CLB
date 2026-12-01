@@ -1,0 +1,3 @@
+<paths>
+  <cache-path name="download" path="download/public"/>
+</paths>

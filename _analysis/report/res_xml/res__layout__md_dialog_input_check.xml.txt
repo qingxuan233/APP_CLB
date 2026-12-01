@@ -1,0 +1,12 @@
+<com.afollestad.materialdialogs.internal.MDRootLayout xmlns:app="http://schemas.android.com/apk/res-auto" xmlns:android="http://schemas.android.com/apk/res/android" android:orientation="1" android:layout_width="-1" android:layout_height="-2" app:md_reduce_padding_no_title_no_buttons="false">
+  <include layout="@7F0C006C"/>
+  <LinearLayout android:orientation="1" android:paddingTop="@7F0700B5" android:paddingBottom="@7F0700B4" android:layout_width="-1" android:layout_height="0.000000dip" android:layout_weight="1.000000">
+    <TextView android:textSize="@7F0700B6" android:layout_gravity="0x00000001" android:id="@7F0900DB" android:layout_width="-1" android:layout_height="-2" android:layout_marginLeft="@7F0700B7" android:layout_marginTop="4.000000dip" android:layout_marginRight="@7F0700B7" android:layout_marginBottom="@7F0700B4" android:fontFamily="sans-serif"/>
+    <RelativeLayout android:layout_width="-1" android:layout_height="-2" android:layout_marginLeft="@7F0700B7" android:layout_marginRight="@7F0700B7">
+      <EditText android:textSize="@7F0700B6" android:id="@android:01020009" android:layout_width="-1" android:layout_height="-2" android:layout_marginLeft="16777214.000000dip" android:layout_marginRight="16777214.000000dip" android:layout_marginBottom="1.000000dip"/>
+      <TextView android:textSize="12.000000sp" android:gravity="0x00800005" android:id="@7F0900E5" android:paddingRight="4.000000dip" android:layout_width="-2" android:layout_height="-2" android:minWidth="48.000000dip" android:layout_below="@android:01020009" android:layout_alignRight="@android:01020009" android:fontFamily="sans-serif" android:textAlignment="6" android:paddingEnd="4.000000dip" android:layout_alignEnd="@android:01020009"/>
+    </RelativeLayout>
+    <CheckBox android:id="@7F0900E6" android:layout_width="-1" android:layout_height="-2" android:layout_marginLeft="@7F0700C3" android:layout_marginRight="@7F0700C3"/>
+  </LinearLayout>
+  <include layout="@7F0C0065"/>
+</com.afollestad.materialdialogs.internal.MDRootLayout>

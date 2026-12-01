@@ -1,0 +1,1 @@
+<com.seven.common.view.CenterToolBar xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:theme="@7F1101B6" android:id="@7F0900B2" android:background="?7F0400B1" android:layout_width="-1" android:layout_height="?7F040005" app:navigationIcon="?7F040143" app:popupTheme="@7F1101B9"/>

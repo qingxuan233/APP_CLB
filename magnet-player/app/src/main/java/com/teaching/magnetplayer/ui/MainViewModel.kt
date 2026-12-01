@@ -1,0 +1,291 @@
+package com.teaching.magnetplayer.ui
+
+import android.net.Uri
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.ViewModelProvider
+import androidx.lifecycle.viewModelScope
+import com.teaching.magnetplayer.AppContainer
+import com.teaching.magnetplayer.data.BandwidthSample
+import com.teaching.magnetplayer.data.HistoryEntity
+import com.teaching.magnetplayer.data.PlaybackPrepareResult
+import com.teaching.magnetplayer.data.PlaybackTarget
+import com.teaching.magnetplayer.data.SettingsRepository
+import com.teaching.magnetplayer.data.TaskController
+import com.teaching.magnetplayer.data.TaskEntity
+import com.teaching.magnetplayer.data.TaskFileEntity
+import com.teaching.magnetplayer.data.ThemeMode
+import com.teaching.magnetplayer.data.TorrentPreview
+import com.teaching.magnetplayer.data.UserSettings
+import com.teaching.magnetplayer.engine.EngineMode
+import com.teaching.magnetplayer.engine.EngineTelemetry
+import com.teaching.magnetplayer.engine.TaskState
+import com.teaching.magnetplayer.util.MagnetParser
+import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.MutableSharedFlow
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharingStarted
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asSharedFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.flatMapLatest
+import kotlinx.coroutines.flow.flowOf
+import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.launch
+
+enum class TaskFilter(val label: String) {
+    ALL("全部"),
+    ACTIVE("下载中"),
+    COMPLETED("已完成"),
+    PAUSED("已暂停"),
+}
+
+sealed interface UiEvent {
+    data class Toast(val message: String) : UiEvent
+    data class LaunchPlayer(val target: PlaybackTarget, val defaultSpeed: Float) : UiEvent
+}
+
+data class PendingPlayRequest(
+    val task: TaskEntity,
+    val file: TaskFileEntity? = null,
+)
+
+@OptIn(ExperimentalCoroutinesApi::class)
+class MainViewModel(
+    val controller: TaskController,
+    private val settingsRepo: SettingsRepository,
+) : ViewModel() {
+
+    val settings: StateFlow<UserSettings> = settingsRepo.settings
+        .stateIn(viewModelScope, SharingStarted.Eagerly, UserSettings())
+
+    val tasks: StateFlow<List<TaskEntity>> = controller.observeTasks()
+        .stateIn(viewModelScope, SharingStarted.Eagerly, emptyList())
+
+    val history: StateFlow<List<HistoryEntity>> = controller.observeHistory()
+        .stateIn(viewModelScope, SharingStarted.Eagerly, emptyList())
+
+    val telemetry: StateFlow<EngineTelemetry> = controller.activeEngine
+        .flatMapLatest { it.telemetry }
+        .stateIn(viewModelScope, SharingStarted.Eagerly, controller.activeEngine.value.telemetry.value)
+
+    val bandwidthSamples: StateFlow<List<BandwidthSample>> = controller.bandwidthSamples
+
+    private val _taskFilter = MutableStateFlow(TaskFilter.ALL)
+    val taskFilter: StateFlow<TaskFilter> = _taskFilter.asStateFlow()
+
+    private val _taskQuery = MutableStateFlow("")
+    val taskQuery: StateFlow<String> = _taskQuery.asStateFlow()
+
+    val filteredTasks: StateFlow<List<TaskEntity>> = combine(tasks, _taskFilter, _taskQuery) { list, filter, query ->
+        list.filter { t ->
+            val matchFilter = when (filter) {
+                TaskFilter.ALL -> true
+                TaskFilter.ACTIVE -> t.state == TaskState.RUNNING.name ||
+                    t.state == TaskState.IDLE.name ||
+                    t.state == TaskState.RESOLVING.name
+                TaskFilter.COMPLETED -> t.state == TaskState.SUCCESS.name
+                TaskFilter.PAUSED -> t.state == TaskState.STOPPED.name || t.state == TaskState.FAILED.name
+            }
+            val q = query.trim()
+            val matchQuery = q.isEmpty() || t.name.contains(q, ignoreCase = true) || t.infoHash.contains(q, ignoreCase = true)
+            matchFilter && matchQuery
+        }
+    }.stateIn(viewModelScope, SharingStarted.Eagerly, emptyList())
+
+    private val _historyQuery = MutableStateFlow("")
+    val historyQuery: StateFlow<String> = _historyQuery.asStateFlow()
+
+    val filteredHistory: StateFlow<List<HistoryEntity>> = combine(history, _historyQuery) { list, query ->
+        val q = query.trim()
+        if (q.isEmpty()) list else list.filter { it.name.contains(q, ignoreCase = true) }
+    }.stateIn(viewModelScope, SharingStarted.Eagerly, emptyList())
+
+    private val _busy = MutableStateFlow(false)
+    val busy: StateFlow<Boolean> = _busy.asStateFlow()
+
+    private val _preparingPlay = MutableStateFlow(false)
+    val preparingPlay: StateFlow<Boolean> = _preparingPlay.asStateFlow()
+
+    private val _torrentPreview = MutableStateFlow<TorrentPreview?>(null)
+    val torrentPreview: StateFlow<TorrentPreview?> = _torrentPreview.asStateFlow()
+
+    private val _detailTaskId = MutableStateFlow<Long?>(null)
+    val detailTask: StateFlow<TaskEntity?> = combine(tasks, _detailTaskId) { list, id ->
+        if (id == null) null else list.firstOrNull { it.id == id }
+    }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), null)
+
+    val detailFiles: StateFlow<List<TaskFileEntity>> = _detailTaskId
+        .flatMapLatest { id -> if (id == null) flowOf(emptyList()) else controller.observeTaskFiles(id) }
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), emptyList())
+
+    private val _clipboardCandidate = MutableStateFlow<String?>(null)
+    val clipboardCandidate: StateFlow<String?> = _clipboardCandidate.asStateFlow()
+
+    private var dismissedClipboardValue: String? = null
+
+    private val _pendingMobilePlay = MutableStateFlow<PendingPlayRequest?>(null)
+    val pendingMobilePlay: StateFlow<PendingPlayRequest?> = _pendingMobilePlay.asStateFlow()
+
+    private val _events = MutableSharedFlow<UiEvent>(extraBufferCapacity = 8)
+    val events: Flow<UiEvent> = _events.asSharedFlow()
+
+    fun setTaskFilter(filter: TaskFilter) { _taskFilter.value = filter }
+    fun setTaskQuery(q: String) { _taskQuery.value = q }
+    fun setHistoryQuery(q: String) { _historyQuery.value = q }
+
+    fun openTaskDetail(taskId: Long) { _detailTaskId.value = taskId }
+    fun closeTaskDetail() { _detailTaskId.value = null }
+
+    fun onClipboardText(raw: String?) {
+        if (!settings.value.clipboardWatch) return
+        val extracted = MagnetParser.extractLink(raw) ?: return
+        if (extracted == dismissedClipboardValue) return
+        _clipboardCandidate.value = extracted
+    }
+
+    fun dismissClipboardCandidate() {
+        dismissedClipboardValue = _clipboardCandidate.value
+        _clipboardCandidate.value = null
+    }
+
+    fun createLinkTask(rawLink: String, autoPlay: Boolean = false, onSuccess: (() -> Unit)? = null) {
+        viewModelScope.launch {
+            _busy.value = true
+            controller.createLinkTask(rawLink)
+                .onSuccess { task ->
+                    _clipboardCandidate.value = null
+                    _events.tryEmit(UiEvent.Toast("已添加：${task.name}"))
+                    onSuccess?.invoke()
+                    if (autoPlay) requestPlay(task)
+                }
+                .onFailure {
+                    _events.tryEmit(UiEvent.Toast(it.message ?: "解析失败"))
+                }
+            _busy.value = false
+        }
+    }
+
+    fun previewTorrent(uri: Uri) {
+        viewModelScope.launch {
+            _busy.value = true
+            controller.previewTorrent(uri)
+                .onSuccess { _torrentPreview.value = it }
+                .onFailure { _events.tryEmit(UiEvent.Toast(it.message ?: "种子解析失败")) }
+            _busy.value = false
+        }
+    }
+
+    fun dismissTorrentPreview() { _torrentPreview.value = null }
+
+    fun confirmCreateTorrent(preview: TorrentPreview, selectedIndexes: IntArray, autoPlay: Boolean) {
+        viewModelScope.launch {
+            _busy.value = true
+            controller.createTorrentTask(preview, selectedIndexes)
+                .onSuccess { task ->
+                    _torrentPreview.value = null
+                    _events.tryEmit(UiEvent.Toast("已创建任务：${task.name}"))
+                    if (autoPlay) requestPlay(task)
+                }
+                .onFailure {
+                    _events.tryEmit(UiEvent.Toast(it.message ?: "创建失败"))
+                }
+            _busy.value = false
+        }
+    }
+
+    fun requestPlay(task: TaskEntity, file: TaskFileEntity? = null) {
+        val warn = settings.value.warnMobileData && task.engine != "mock" && controller.isUsingMeteredNetwork()
+        if (warn) {
+            _pendingMobilePlay.value = PendingPlayRequest(task, file)
+        } else {
+            executePlay(task, file)
+        }
+    }
+
+    fun confirmMobilePlay() {
+        val req = _pendingMobilePlay.value ?: return
+        _pendingMobilePlay.value = null
+        executePlay(req.task, req.file)
+    }
+
+    fun dismissMobilePlay() { _pendingMobilePlay.value = null }
+
+    private fun executePlay(task: TaskEntity, file: TaskFileEntity?) {
+        viewModelScope.launch {
+            _preparingPlay.value = true
+            try {
+                when (val result = controller.preparePlayback(task, file, settings.value.resumePlayback)) {
+                    is PlaybackPrepareResult.Ready ->
+                        _events.tryEmit(UiEvent.LaunchPlayer(result.target, settings.value.defaultPlaybackSpeed))
+                    is PlaybackPrepareResult.Error ->
+                        _events.tryEmit(UiEvent.Toast(result.message))
+                }
+            } finally {
+                _preparingPlay.value = false
+            }
+        }
+    }
+
+    fun resumeFromHistory(item: HistoryEntity) {
+        viewModelScope.launch {
+            val existingTask = if (item.taskId > 0L) tasks.value.firstOrNull { it.id == item.taskId } else null
+            if (existingTask != null) {
+                executePlay(existingTask, null)
+                return@launch
+            }
+            val resumePos = if (settings.value.resumePlayback && item.durationMs > 0 && item.positionMs < item.durationMs - 5_000L) {
+                item.positionMs
+            } else {
+                0L
+            }
+            val url = if (item.filePath.startsWith("http")) item.filePath else "file://" + item.filePath
+            _events.tryEmit(
+                UiEvent.LaunchPlayer(
+                    PlaybackTarget(url, item.name, item.id, resumePos, item.taskId),
+                    settings.value.defaultPlaybackSpeed,
+                )
+            )
+        }
+    }
+
+    fun pause(task: TaskEntity) { viewModelScope.launch { controller.pause(task) } }
+    fun resume(task: TaskEntity) { viewModelScope.launch { controller.resume(task) } }
+    fun pauseAll() { viewModelScope.launch { controller.pauseAll() } }
+    fun resumeAll() { viewModelScope.launch { controller.resumeAll() } }
+    fun remove(task: TaskEntity) {
+        viewModelScope.launch {
+            if (_detailTaskId.value == task.id) _detailTaskId.value = null
+            controller.remove(task)
+            _events.tryEmit(UiEvent.Toast("已删除：${task.name}"))
+        }
+    }
+    fun clearCompleted() {
+        viewModelScope.launch {
+            controller.clearCompleted()
+            _events.tryEmit(UiEvent.Toast("已清理已完成任务"))
+        }
+    }
+    fun injectMockFailure(task: TaskEntity) { controller.injectMockFailure(task) }
+    fun deleteHistory(id: Long) { viewModelScope.launch { controller.deleteHistory(id) } }
+    fun clearHistory() { viewModelScope.launch { controller.clearHistory() } }
+
+    fun setThemeMode(mode: ThemeMode) { viewModelScope.launch { settingsRepo.setThemeMode(mode) } }
+    fun setDynamicColor(v: Boolean) { viewModelScope.launch { settingsRepo.setDynamicColor(v) } }
+    fun setEngineMode(mode: EngineMode) { viewModelScope.launch { settingsRepo.setEngineMode(mode) } }
+    fun setMaxSpeedKiB(kib: Int) { viewModelScope.launch { settingsRepo.setMaxDownloadSpeedKiB(kib) } }
+    fun setDefaultPlaybackSpeed(speed: Float) { viewModelScope.launch { settingsRepo.setDefaultPlaybackSpeed(speed) } }
+    fun setResumePlayback(v: Boolean) { viewModelScope.launch { settingsRepo.setResumePlayback(v) } }
+    fun setWarnMobileData(v: Boolean) { viewModelScope.launch { settingsRepo.setWarnMobileData(v) } }
+    fun setClipboardWatch(v: Boolean) { viewModelScope.launch { settingsRepo.setClipboardWatch(v) } }
+
+    fun buildTelemetryCsv(): String = controller.buildTelemetryCsv()
+
+    class Factory(private val container: AppContainer) : ViewModelProvider.Factory {
+        @Suppress("UNCHECKED_CAST")
+        override fun <T : ViewModel> create(modelClass: Class<T>): T {
+            return MainViewModel(container.controller, container.settingsRepository) as T
+        }
+    }
+}

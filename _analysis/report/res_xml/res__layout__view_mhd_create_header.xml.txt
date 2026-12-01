@@ -1,0 +1,16 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:orientation="1" android:focusableInTouchMode="true" android:layout_width="-1" android:layout_height="-1" android:divider="@7F0800C0" android:showDividers="0x00000006">
+  <LinearLayout android:orientation="1" android:padding="16.000000dip" android:layout_width="-1" android:layout_height="-2">
+    <TextView android:layout_width="-1" android:layout_height="-2" android:text="@7F1000E3" style="@7F1100CA"/>
+    <android.support.design.widget.TextInputLayout android:id="@7F0900BE" android:layout_width="-1" android:layout_height="-2">
+      <android.support.design.widget.TextInputEditText android:enabled="false" android:id="@7F090170" android:layout_width="-1" android:layout_height="-2" android:inputType="0x00080001"/>
+    </android.support.design.widget.TextInputLayout>
+  </LinearLayout>
+  <RelativeLayout android:orientation="0" android:paddingRight="16.000000dip" android:layout_width="-1" android:layout_height="-2">
+    <LinearLayout android:orientation="1" android:paddingLeft="16.000000dip" android:paddingTop="16.000000dip" android:paddingBottom="16.000000dip" android:layout_width="-1" android:layout_height="-2" android:layout_marginRight="48.000000dip" android:layout_alignParentLeft="true">
+      <TextView android:layout_width="-1" android:layout_height="-2" android:text="@7F1000E5" style="@7F1100CA"/>
+      <TextView android:id="@7F09017D" android:layout_width="-1" android:layout_height="-2" style="@7F1100CC"/>
+    </LinearLayout>
+    <ImageButton android:id="@7F0900A6" android:background="@7F080068" android:padding="5.000000dip" android:layout_width="-2" android:layout_height="-2" android:src="@7F080082" android:layout_alignParentRight="true" android:layout_centerVertical="true" android:contentDescription="@00000000"/>
+  </RelativeLayout>
+  <TextView android:textSize="14.000000sp" android:id="@7F090195" android:background="#FFDDDDDD" android:padding="10.000000dip" android:layout_width="-1" android:layout_height="-2"/>
+</LinearLayout>

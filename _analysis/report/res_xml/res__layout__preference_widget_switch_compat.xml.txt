@@ -1,0 +1,1 @@
+<android.support.v7.widget.SwitchCompat xmlns:android="http://schemas.android.com/apk/res/android" android:id="@7F090157" android:background="@00000000" android:focusable="false" android:clickable="false" android:layout_width="-2" android:layout_height="-2"/>

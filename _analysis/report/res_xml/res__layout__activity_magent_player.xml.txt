@@ -1,0 +1,3 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:orientation="1" android:layout_width="-1" android:layout_height="-1">
+  <cn.jzvd.JzvdStd android:id="@7F090088" android:layout_width="-1" android:layout_height="-1"/>
+</LinearLayout>

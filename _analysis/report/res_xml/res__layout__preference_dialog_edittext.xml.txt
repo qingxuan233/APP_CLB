@@ -1,0 +1,6 @@
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android" android:paddingTop="20.000000dip" android:paddingBottom="20.000000dip" android:layout_width="-1" android:layout_height="-1" android:layout_marginTop="48.000000dip" android:layout_marginBottom="48.000000dip" android:overScrollMode="1">
+  <LinearLayout android:orientation="1" android:paddingLeft="?7F0400D7" android:paddingRight="?7F0400D7" android:layout_width="-1" android:layout_height="-2" android:paddingStart="?7F0400D7" android:paddingEnd="?7F0400D7">
+    <TextView android:textColor="?android:01010038" android:id="@android:0102000B" android:layout_width="-1" android:layout_height="-2" android:layout_marginBottom="24.000000dip" style="?7F04021C"/>
+    <EditText android:id="@android:01020003" android:layout_width="-1" android:layout_height="-2"/>
+  </LinearLayout>
+</ScrollView>

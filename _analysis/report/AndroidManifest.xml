@@ -1,0 +1,59 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="com.laisi.magent.player" platformBuildVersionCode="28" platformBuildVersionName="9" android:versionCode="26" android:versionName="1.7.0" android:compileSdkVersion="28" android:compileSdkVersionCodename="9">
+  <uses-sdk android:minSdkVersion="21" android:targetSdkVersion="28"/>
+  <uses-permission android:name="android.permission.INTERNET"/>
+  <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE"/>
+  <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE"/>
+  <uses-permission android:name="android.permission.FOREGROUND_SERVICE"/>
+  <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/>
+  <uses-permission android:name="android.permission.ACCESS_WIFI_STATE"/>
+  <uses-permission android:name="android.permission.WAKE_LOCK"/>
+  <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES"/>
+  <application android:theme="@7F11000B" android:label="@7F10003C" android:icon="@7F0E0002" android:name="com.laisi.magent.player.MPApp" android:allowBackup="true" android:supportsRtl="true" android:appComponentFactory="android.support.v4.app.CoreComponentFactory">
+    <activity android:name="com.laisi.magent.player.ui.SplashActivity">
+      <intent-filter>
+        <action android:name="android.intent.action.MAIN"/>
+        <category android:name="android.intent.category.LAUNCHER"/>
+      </intent-filter>
+    </activity>
+    <activity android:name="com.laisi.magent.player.ui.MainActivity" android:screenOrientation="1"/>
+    <activity android:name="com.laisi.magent.player.ui.GetDataActivity" android:screenOrientation="1">
+      <intent-filter>
+        <action android:name="android.intent.action.VIEW"/>
+        <category android:name="android.intent.category.DEFAULT"/>
+        <category android:name="android.intent.category.BROWSABLE"/>
+        <data android:scheme="magnet"/>
+      </intent-filter>
+    </activity>
+    <activity android:theme="@7F11000D" android:name="com.laisi.magent.player.ui.NewMagentPlayerActivity" android:configChanges="0x000001A0"/>
+    <activity android:name="com.laisi.magent.player.ui.MHDHomeActivity" android:screenOrientation="1"/>
+    <activity android:name="com.laisi.magent.player.ui.MHActivity" android:screenOrientation="1"/>
+    <activity android:name="com.laisi.magent.player.ui.MagentFileActivity" android:screenOrientation="1"/>
+    <activity android:name="com.laisi.magent.player.ui.AboutActivity" android:screenOrientation="1"/>
+    <activity android:name="com.laisi.magent.player.ui.MHDListActivity" android:screenOrientation="1"/>
+    <activity android:name="com.laisi.magent.player.ui.MHDCreateActivity" android:screenOrientation="1"/>
+    <activity android:name="com.laisi.magent.player.ui.MHDFileDetailsActivity" android:screenOrientation="1"/>
+    <activity android:name="com.laisi.magent.player.ui.MHVideoAdActivity" android:screenOrientation="1"/>
+    <activity android:name="com.laisi.magent.player.ui.MHWebActivity" android:screenOrientation="1"/>
+    <activity android:name="com.laisi.magent.player.dialogs.filemanager.FileManagerDialogActivity" android:screenOrientation="1"/>
+    <activity android:name="com.laisi.magent.player.ui.SettingActivity" android:screenOrientation="1"/>
+    <service android:name="com.laisi.magent.player.service.MHTaskService"/>
+    <receiver android:name="com.laisi.magent.player.receivers.NotificationReceiver" android:exported="false">
+      <intent-filter>
+        <action android:name="com.laisi.magent.player.receivers.NotificationReceiver.NOTIFY_ACTION_PAUSE_RESUME"/>
+      </intent-filter>
+    </receiver>
+    <activity android:name="tcking.github.com.giraffeplayer2.PlayerActivity" android:screenOrientation="10" android:configChanges="0x000004A0"/>
+    <service android:name="tcking.github.com.giraffeplayer2.LazyLoadManager"/>
+    <activity android:theme="@7F1100D0" android:name="com.seven.common.crash.DefaultErrorActivity" android:process=":error_activity"/>
+    <activity android:theme="@7F1100D2" android:label="" android:name="pub.devrel.easypermissions.AppSettingsDialogHolderActivity" android:exported="false"/>
+    <provider android:name="com.just.agentweb.AgentWebFileProvider" android:exported="false" android:authorities="com.laisi.magent.player.AgentWebFileProvider" android:grantUriPermissions="true">
+      <meta-data android:name="android.support.FILE_PROVIDER_PATHS" android:resource="@7F130003"/>
+    </provider>
+    <activity android:theme="@7F110247" android:name="com.just.agentweb.ActionActivity" android:exported="false" android:launchMode="0" android:configChanges="0x000004A0" android:windowSoftInputMode="0x00000003"/>
+    <meta-data android:name="com.google.android.gms.version" android:value="@7F0A0008"/>
+    <provider android:name="com.download.library.DownloadFileProvider" android:exported="false" android:authorities="com.laisi.magent.player.DownloadFileProvider" android:grantUriPermissions="true">
+      <meta-data android:name="android.support.FILE_PROVIDER_PATHS" android:resource="@7F130000"/>
+    </provider>
+    <receiver android:name="com.download.library.NotificationCancelReceiver" android:exported="false"/>
+  </application>
+</manifest>

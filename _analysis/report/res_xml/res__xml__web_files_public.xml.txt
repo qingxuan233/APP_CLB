@@ -1,0 +1,3 @@
+<paths>
+  <external-cache-path name="agenweb_files" path="agentweb-cache"/>
+</paths>

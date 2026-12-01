@@ -1,0 +1,7 @@
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android">
+  <Preference android:persistent="false" android:title="@7F1000C5" android:key="@7F1000C2"/>
+  <SwitchPreferenceCompat android:title="@7F1000BE" android:key="@7F1000BF"/>
+  <PreferenceCategory android:title="@7F1000C6">
+    <EditTextPreference android:persistent="false" android:title="@7F1000C4" android:key="@7F1000C1" android:inputType="0x00002002"/>
+  </PreferenceCategory>
+</PreferenceScreen>

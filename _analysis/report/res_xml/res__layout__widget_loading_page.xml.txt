@@ -1,0 +1,3 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:gravity="0x00000011" android:orientation="0" android:visibility="2" android:layout_width="-1" android:layout_height="-1">
+  <ProgressBar android:layout_width="-2" android:layout_height="-2" style="?android:01010287"/>
+</LinearLayout>

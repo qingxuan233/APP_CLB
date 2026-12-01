@@ -1,0 +1,4 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:background="@7F080065" android:layout_width="-1" android:layout_height="-2" android:minHeight="?7F040005">
+  <ImageView android:layout_gravity="0x00000011" android:id="@7F09009B" android:layout_width="-2" android:layout_height="-2" android:layout_marginLeft="16.000000dip" android:layout_marginRight="16.000000dip"/>
+  <TextView android:textAppearance="@7F110146" android:gravity="0x00000010" android:id="@7F09009D" android:layout_width="-1" android:layout_height="-1" android:layout_marginTop="8.000000dip" android:layout_marginRight="8.000000dip" android:layout_marginBottom="8.000000dip"/>
+</LinearLayout>

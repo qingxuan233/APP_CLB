@@ -1,0 +1,4 @@
+<android.support.v7.widget.FitWindowsLinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:orientation="1" android:id="@7F090013" android:fitsSystemWindows="true" android:layout_width="-1" android:layout_height="-1">
+  <android.support.v7.widget.ViewStubCompat android:id="@7F09001E" android:layout="@7F0C0004" android:inflatedId="@7F09001D" android:layout_width="-1" android:layout_height="-2"/>
+  <include layout="@7F0C0014"/>
+</android.support.v7.widget.FitWindowsLinearLayout>

@@ -1,0 +1,787 @@
+
+com.laisi.magent.player.MPApp :: getPackageManager
+   com.xunlei.downloadlib
+
+com.laisi.magent.player.MPApp :: getPackageName
+   com.xunlei.downloadlib
+   com.xunlei.downloadprovider
+
+com.laisi.magent.player.MPApp :: onCreate
+   ca-app-pub-5574747497700539~2949896239
+
+com.laisi.magent.player.a.c :: b
+   
+
+com.laisi.magent.player.a.c :: getDropDownView
+   dropdown
+   layout_inflater
+
+com.laisi.magent.player.a.c :: getView
+   non_dropdown
+   layout_inflater
+
+com.laisi.magent.player.a :: addPackageToPreferred
+   DelegateApplicationPack
+   addPackageToPreferred() 
+
+com.laisi.magent.player.a :: addPreferredActivity
+   DelegateApplicationPack
+   addPreferredActivity() 
+
+com.laisi.magent.player.a :: clearPackagePreferredActivities
+   DelegateApplicationPack
+   clearPackagePreferredActivities() 
+
+com.laisi.magent.player.a :: extendVerificationTimeout
+   DelegateApplicationPack
+   extendVerificationTimeout() 
+
+com.laisi.magent.player.a :: getActivityInfo
+   getActivityInfo() 
+   DelegateApplicationPack
+
+com.laisi.magent.player.a :: getApplicationBanner
+   DelegateApplicationPack
+   getApplicationBanner() 
+
+com.laisi.magent.player.a :: getApplicationEnabledSetting
+   DelegateApplicationPack
+   getApplicationEnabledSetting() 
+
+com.laisi.magent.player.a :: getApplicationIcon
+   DelegateApplicationPack
+   getApplicationIcon() 
+
+com.laisi.magent.player.a :: getApplicationInfo
+   DelegateApplicationPack
+   getApplicationInfo() 
+   com.xunlei.downloadprovider
+   com.laisi.magent.player
+   com.xunlei.download.APP_KEY
+   bpIzNjAxNTsxNTA0MDk0ODg4LjQyODAwMAOxNw==^a2cec7^10e7f1756b15519e20ffb6cf0fbf671f
+
+com.laisi.magent.player.a :: getApplicationLabel
+   DelegateApplicationPack
+   getApplicationLabel() 
+
+com.laisi.magent.player.a :: getApplicationLogo
+   DelegateApplicationPack
+   getApplicationLogo() 
+
+com.laisi.magent.player.a :: getDrawable
+   DelegateApplicationPack
+   getDrawable() 
+
+com.laisi.magent.player.a :: getInstallerPackageName
+   DelegateApplicationPack
+   getInstallerPackageName() 
+
+com.laisi.magent.player.a :: getLaunchIntentForPackage
+   DelegateApplicationPack
+   getLaunchIntentForPackage() 
+
+com.laisi.magent.player.a :: getLeanbackLaunchIntentForPackage
+   DelegateApplicationPack
+   getLeanbackLaunchIntentForPackage() 
+
+com.laisi.magent.player.a :: getPackageGids
+   DelegateApplicationPack
+   getPackageGids() 
+   DelegateApplicationPack
+   getPackageGids() 
+
+com.laisi.magent.player.a :: getPackageInfo
+   getPackageInfo() :
+   DelegateApplicationPack
+   com.laisi.magent.player
+   getPackageInfo() :
+   DelegateApplicationPack
+   com.laisi.magent.player
+
+com.laisi.magent.player.a :: getPackageInstaller
+   DelegateApplicationPack
+   getPackageInstaller() 
+
+com.laisi.magent.player.a :: getPackageUid
+   DelegateApplicationPack
+   getPackageUid() 
+
+com.laisi.magent.player.a :: getPermissionInfo
+   DelegateApplicationPack
+   getPermissionInfo() 
+
+com.laisi.magent.player.a :: getPreferredActivities
+   DelegateApplicationPack
+   getPreferredActivities() 
+
+com.laisi.magent.player.a :: getPreferredPackages
+   DelegateApplicationPack
+   getPreferredPackages() is a no-op
+
+com.laisi.magent.player.a :: getResourcesForApplication
+   DelegateApplicationPack
+   getResourcesForApplication() 
+
+com.laisi.magent.player.a :: getText
+   DelegateApplicationPack
+   getText() 
+
+com.laisi.magent.player.a :: getXml
+   DelegateApplicationPack
+   getXml() 
+
+com.laisi.magent.player.a :: isPermissionRevokedByPolicy
+   DelegateApplicationPack
+   isPermissionRevokedByPolicy() 
+
+com.laisi.magent.player.a :: removePackageFromPreferred
+   DelegateApplicationPack
+   removePackageFromPreferred() is a no-op
+
+com.laisi.magent.player.a :: resolveActivity
+   resolveActivity
+   DelegateApplicationPack
+   com.laisi.magent.player
+
+com.laisi.magent.player.a :: resolveService
+   resolveService
+   DelegateApplicationPack
+   com.laisi.magent.player
+
+com.laisi.magent.player.a :: setApplicationEnabledSetting
+   DelegateApplicationPack
+   setApplicationEnabledSetting() 
+
+com.laisi.magent.player.a :: setInstallerPackageName
+   DelegateApplicationPack
+   setInstallerPackageName() 
+
+com.laisi.magent.player.a :: verifyPendingInstall
+   DelegateApplicationPack
+   verifyPendingInstall() 
+
+com.laisi.magent.player.b.e :: a
+   title
+   message
+   positive_test
+   negative_text
+   neutral_button
+   res_id_view
+
+com.laisi.magent.player.b.e :: n
+   title
+   message
+   positive_test
+   negative_text
+   neutral_button
+   res_id_view
+
+com.laisi.magent.player.bean.MHDEntity :: <init>
+   0KB/S
+   
+   0KB/S
+   
+
+com.laisi.magent.player.bean.MHDEntity :: delete
+   Entity is detached from DAO context
+
+com.laisi.magent.player.bean.MHDEntity :: getFiles
+   Entity is detached from DAO context
+
+com.laisi.magent.player.bean.MHDEntity :: refresh
+   Entity is detached from DAO context
+
+com.laisi.magent.player.bean.MHDEntity :: toString
+   MHDEntity{id=
+   , torrentPath='
+   , infoHash='
+   , fileName='
+   , saveFolder='
+   , taskId=
+   , status=
+   , downloadSize=
+   , fileSize=
+   , speed='
+   , finishTime='
+
+com.laisi.magent.player.bean.MHDEntity :: update
+   Entity is detached from DAO context
+
+com.laisi.magent.player.bean.MHDFileEntity :: <init>
+   0KB/S
+   
+   0KB/S
+   
+
+com.laisi.magent.player.d.b :: c
+   config
+
+com.laisi.magent.player.d.b :: a
+   returned_path
+    KiB/s
+
+com.laisi.magent.player.d.b :: c
+    KiB/s
+
+com.laisi.magent.player.dialogs.filemanager.FileManagerDialogActivity :: A
+   
+
+com.laisi.magent.player.dialogs.filemanager.FileManagerDialogActivity :: g
+   /
+   ..
+
+com.laisi.magent.player.dialogs.filemanager.FileManagerDialogActivity :: z
+   android.intent.action.MEDIA_MOUNTED
+   android.intent.action.MEDIA_UNMOUNTED
+   file
+
+com.laisi.magent.player.dialogs.filemanager.FileManagerDialogActivity :: a
+   new_folder_dialog
+   ..
+   returned_path
+
+com.laisi.magent.player.dialogs.filemanager.FileManagerDialogActivity :: onCreate
+   config
+   To work need to set intent with FileManagerConfig in startActivity()
+   cur_dir
+   spinner_pos
+
+com.laisi.magent.player.dialogs.filemanager.FileManagerDialogActivity :: onOptionsItemSelected
+   err_write_perm
+   file_exists
+   returned_path
+   
+   error_open_dir_dialog
+
+com.laisi.magent.player.dialogs.filemanager.FileManagerDialogActivity :: onPositiveClicked
+   new_folder_dialog
+   err_create_dir
+
+com.laisi.magent.player.dialogs.filemanager.FileManagerDialogActivity :: onRestoreInstanceState
+   list_files_state
+
+com.laisi.magent.player.dialogs.filemanager.FileManagerDialogActivity :: onSaveInstanceState
+   cur_dir
+   list_files_state
+   spinner_pos
+
+com.laisi.magent.player.dialogs.filemanager.f :: toString
+   FileManagerNode{node='
+   , nodeType=
+   , enabled=
+
+com.laisi.magent.player.f.a :: b
+   magent.db
+
+com.laisi.magent.player.f.d :: a
+   MHDManager
+
+com.laisi.magent.player.f.e :: call
+   
+   MHDManager
+   /S
+   • ∞
+   
+   • 
+   /S
+   • ∞
+   
+   • 
+
+com.laisi.magent.player.f.f :: b
+   MHDManager
+   release: 
+   
+   
+
+com.laisi.magent.player.f.f :: a
+   .nomedia
+   extra_mhdownload_id
+   extra_file_index
+   extra_title
+   extra_file_path
+   extra_mhid
+   extra_url
+   /
+   
+   .
+   extra_stop_and_delete
+
+com.laisi.magent.player.f.f :: b
+   /
+   /
+
+com.laisi.magent.player.f.f :: f
+   
+
+com.laisi.magent.player.g.c :: a
+   加载失败
+   暂无下载
+
+com.laisi.magent.player.g.g :: a
+   暂无播放记录
+
+com.laisi.magent.player.g.i :: a
+   种子文件为空
+   解析失败，无法播放
+   解析失败
+
+com.laisi.magent.player.g.j :: a
+   /
+   解析失败，资源可能已经不存在，点击重试
+   解析失败，连接超时，点击重试
+
+com.laisi.magent.player.g.k :: a
+   种子文件不存在，无法播放
+   解析失败，无法播放
+
+com.laisi.magent.player.g.k :: c
+   暂无播放记录
+
+com.laisi.magent.player.g.m :: a
+   MagentPresenter
+   解析失败
+
+com.laisi.magent.player.g.n :: a
+   /
+   MagentPresenter
+   task taskId: 
+
+com.laisi.magent.player.g.o :: a
+   解析失败
+   没有找到可以播放的文件
+
+com.laisi.magent.player.g.p :: call
+   解析失败
+
+com.laisi.magent.player.g.q :: a
+   该文件不支持直接播放
+   播放失败
+   打开种子文件失败
+   magnet:?
+   .torrent
+
+com.laisi.magent.player.g.q :: c
+   
+
+com.laisi.magent.player.g.q :: d
+   extra_torrent_path
+
+com.laisi.magent.player.greendao.DaoMaster$OpenHelper :: onCreate
+   greenDAO
+   Creating tables for schema version 3
+
+com.laisi.magent.player.greendao.DaoMaster$DevOpenHelper :: onUpgrade
+   Upgrading schema from version 
+    to 
+    by dropping all tables
+   greenDAO
+
+com.laisi.magent.player.greendao.MHDEntityDao$Properties :: <clinit>
+   id
+   _id
+   torrentPath
+   TORRENT_PATH
+   infoHash
+   INFO_HASH
+   fileName
+   FILE_NAME
+   saveFolder
+   SAVE_FOLDER
+   taskId
+   TASK_ID
+   status
+   STATUS
+   downloadSize
+   DOWNLOAD_SIZE
+   fileSize
+   FILE_SIZE
+
+com.laisi.magent.player.greendao.MHDEntityDao :: createTable
+   IF NOT EXISTS 
+   
+   CREATE TABLE 
+   CREATE INDEX 
+   IDX_MHDENTITY_TASK_ID ON "MHDENTITY" ("TASK_ID" ASC);
+
+com.laisi.magent.player.greendao.MHDEntityDao :: dropTable
+   DROP TABLE 
+   IF EXISTS 
+   
+   "MHDENTITY"
+
+com.laisi.magent.player.greendao.MHDFileEntityDao$Properties :: <clinit>
+   id
+   _id
+   fileName
+   FILE_NAME
+   fileIndex
+   FILE_INDEX
+   mId
+   M_ID
+   status
+   STATUS
+   downloadSize
+   DOWNLOAD_SIZE
+   fileSize
+   FILE_SIZE
+
+com.laisi.magent.player.greendao.MHDFileEntityDao :: createTable
+   IF NOT EXISTS 
+   
+   CREATE TABLE 
+
+com.laisi.magent.player.greendao.MHDFileEntityDao :: dropTable
+   DROP TABLE 
+   IF EXISTS 
+   
+   "MHDFILE_ENTITY"
+
+com.laisi.magent.player.greendao.MHEntityDao$Properties :: <clinit>
+   id
+   _id
+   name
+   NAME
+   magentUrl
+   MAGENT_URL
+   torrentPath
+   TORRENT_PATH
+   filePath
+   FILE_PATH
+   size
+   SIZE
+   index
+   INDEX
+   time
+   TIME
+   playTime
+   PLAY_TIME
+   totalTime
+   TOTAL_TIME
+
+com.laisi.magent.player.greendao.MHEntityDao :: createTable
+   IF NOT EXISTS 
+   
+   CREATE TABLE 
+   CREATE UNIQUE INDEX 
+   IDX_MHENTITY_TORRENT_PATH_INDEX ON "MHENTITY" ("TORRENT_PATH" ASC,"INDEX" ASC);
+
+com.laisi.magent.player.greendao.MHEntityDao :: dropTable
+   DROP TABLE 
+   IF EXISTS 
+   
+   "MHENTITY"
+
+com.laisi.magent.player.j.a :: a
+   %d:%02d:%02d
+   %02d:%02d
+   00:00
+
+com.laisi.magent.player.j.b :: a
+   
+   Unexpected external storage: 
+
+com.laisi.magent.player.j.b :: b
+   
+
+com.laisi.magent.player.j.c :: <clinit>
+   avi
+   rmvb
+   rm
+   asf
+   divx
+   mpg
+   mpeg
+   mpe
+   wmv
+   mp4
+   mkv
+   vob
+
+com.laisi.magent.player.j.c :: a
+   file://
+
+com.laisi.magent.player.receivers.NotificationReceiver :: onReceive
+   com.laisi.magent.player.receivers.NotificationReceiver.NOTIFY_ACTION_PAUSE_RESUME
+
+com.laisi.magent.player.service.MHTaskService :: c
+   connectivity
+
+com.laisi.magent.player.service.MHTaskService :: d
+   android.intent.action.MAIN
+   android.intent.category.LAUNCHER
+   com.laisi.magent.player.FOREGROUND_NOTIFY_CHAN
+   service
+
+com.laisi.magent.player.service.MHTaskService :: e
+   com.laisi.magent.player.receivers.NotificationReceiver.NOTIFY_ACTION_PAUSE_RESUME
+
+com.laisi.magent.player.service.MHTaskService :: f
+   notification
+   com.laisi.magent.player.FOREGROUND_NOTIFY_CHAN
+
+com.laisi.magent.player.service.MHTaskService :: onSharedPreferenceChanged
+   onSharedPreferenceChanged
+
+com.laisi.magent.player.ui.AboutActivity :: onCreate
+   关于
+   1.7.0
+
+com.laisi.magent.player.ui.D :: onClick
+   android.intent.action.VIEW
+   market://details?id=
+   您没安装应用市场，无法更新
+
+com.laisi.magent.player.ui.G :: a
+   %d 秒后自动播放
+
+com.laisi.magent.player.ui.GetDataActivity :: onCreate
+   extra_url
+
+com.laisi.magent.player.ui.I :: a
+   NewMagentPlayerActivity
+   AdLoader native load failed
+
+com.laisi.magent.player.ui.I :: c
+   NewMagentPlayerActivity
+   AdLoader native onAdLeftApplication
+
+com.laisi.magent.player.ui.J :: a
+   android.intent.action.VIEW
+   video/*
+   未找到其它播放器
+
+com.laisi.magent.player.ui.MHActivity$a :: a
+   %s/%s
+
+com.laisi.magent.player.ui.MHActivity :: b
+   今天
+   MM月dd日
+   yyyy年MM月dd日
+
+com.laisi.magent.player.ui.MHActivity :: onCreate
+   播放记录
+   #cecece
+
+com.laisi.magent.player.ui.MHActivity :: onCreateOptionsMenu
+   清空
+
+com.laisi.magent.player.ui.MHActivity :: onOptionsItemSelected
+   是否删除全部播放记录？
+   确定
+   取消
+
+com.laisi.magent.player.ui.MHDCreateActivity :: b
+   /
+
+com.laisi.magent.player.ui.MHDCreateActivity :: onActivityResult
+   returned_path
+
+com.laisi.magent.player.ui.MHDCreateActivity :: onCreate
+   新建下载
+   extra_torrent_path
+   #cecece
+
+com.laisi.magent.player.ui.MHDCreateActivity :: onOptionsItemSelected
+   你没有选择任何文件
+   新建下载任务
+   任务列表已经存在该任务
+   取消
+   合并
+   重新下载
+
+com.laisi.magent.player.ui.MHDFileDetailsActivity$a :: a
+   正在连接
+   下载中
+   已完成
+   下载失败
+   已暂停
+
+com.laisi.magent.player.ui.MHDFileDetailsActivity :: onCreate
+   文件详情
+   extra_mid
+
+com.laisi.magent.player.ui.MHDHomeActivity :: C
+   https://raw.githubusercontent.com/a348163124/commodity/master/magnet.html?time=
+
+com.laisi.magent.player.ui.MHDHomeActivity :: clear
+   
+
+com.laisi.magent.player.ui.MHDHomeActivity :: onActivityResult
+   returned_path
+   torrent
+   请选择有效的种子文件
+   path
+
+com.laisi.magent.player.ui.MHDHomeActivity :: onOptionsItemSelected
+   torrent
+   config
+   android.intent.action.VIEW
+   market://details?id=com.laisi.magent.player.pro
+   https://play.google.com/store/apps/details?id=com.laisi.magent.player.pro
+   您没安装应用市场，连浏览器也没有
+
+com.laisi.magent.player.ui.MHDHomeActivity :: parse
+   请输入链接
+   extra_url
+
+com.laisi.magent.player.ui.MHDHomeActivity_ViewBinding :: <init>
+   field 'editText'
+   method 'parse'
+   method 'clear'
+
+com.laisi.magent.player.ui.MHDListActivity$a :: a
+   
+   
+   正在连接
+   下载中
+   已完成
+   
+   下载失败
+   已暂停
+
+com.laisi.magent.player.ui.MHDListActivity :: b
+   删除
+
+com.laisi.magent.player.ui.MHDListActivity :: c
+   确定
+   取消
+
+com.laisi.magent.player.ui.MHDListActivity :: onCreate
+   下载管理
+
+com.laisi.magent.player.ui.MHVideoAdActivity :: B
+   ca-app-pub-5574747497700539/6039025168
+
+com.laisi.magent.player.ui.MHVideoAdActivity :: a
+   加载广告失败
+
+com.laisi.magent.player.ui.MHVideoAdActivity :: onCreate
+   ca-app-pub-5574747497700539~2949896239
+
+com.laisi.magent.player.ui.MHWebActivity :: onCreate
+   https://miku.tools/
+
+com.laisi.magent.player.ui.MagentFileActivity :: onCreate
+   种子详情
+   #cecece
+   path
+
+com.laisi.magent.player.ui.MainActivity :: C
+   https://raw.githubusercontent.com/a348163124/commodity/master/magnet.html?time=
+
+com.laisi.magent.player.ui.MainActivity :: onActivityResult
+   returned_path
+   torrent
+   请选择有效的种子文件
+   path
+
+com.laisi.magent.player.ui.MainActivity :: onCreate
+   extra_url
+   
+   #cecece
+   发现新版本
+   https://raw.githubusercontent.com/a348163124/commodity/master/update.xml?time=
+
+com.laisi.magent.player.ui.MainActivity :: onOptionsItemSelected
+   torrent
+   config
+   你可以复制磁力链接，回到此页面会自动解析
+   android.intent.action.VIEW
+   market://details?id=com.laisi.magent.player.pro
+   https://play.google.com/store/apps/details?id=com.laisi.magent.player.pro
+   您没安装应用市场，连浏览器也没有
+
+com.laisi.magent.player.ui.NewMagentPlayerActivity :: e
+   android.intent.action.VIEW
+   video/*
+
+com.laisi.magent.player.ui.NewMagentPlayerActivity :: t
+   未找到其它播放器
+
+com.laisi.magent.player.ui.NewMagentPlayerActivity :: u
+   ca-app-pub-5574747497700539/8812416756
+
+com.laisi.magent.player.ui.NewMagentPlayerActivity :: onBackPressed
+   是否保留下载任务及文件？
+   保留
+   删除
+
+com.laisi.magent.player.ui.NewMagentPlayerActivity :: onConfigurationChanged
+   NewMagentPlayerActivity
+   onConfigurationChanged
+
+com.laisi.magent.player.ui.NewMagentPlayerActivity :: onCreate
+   NewMagentPlayerActivity
+   on create
+   restore
+   extra_url
+   extra_mhid
+   extra_file_path
+   extra_file_index
+   extra_mhdownload_id
+   extra_stop_and_delete
+   file:
+   /
+   extra_title
+   soundtouch
+   网络连接不可用，无法播放
+   关闭
+   你正在使用移动数据，继续播放会消耗流量
+   继续播放
+   停止播放
+
+com.laisi.magent.player.ui.NewMagentPlayerActivity :: onSaveInstanceState
+   restore
+   extra_url
+   extra_mhid
+   extra_file_path
+   extra_file_index
+
+com.laisi.magent.player.ui.SettingActivity :: onCreate
+   设置
+
+com.laisi.magent.player.ui.SplashActivity :: next
+   android.permission.WRITE_EXTERNAL_STORAGE
+   ca-app-pub-5574747497700539/1707885189
+
+com.laisi.magent.player.ui.SplashActivity :: a
+   您拒绝了「%s」所需要的相关权限!
+
+com.laisi.magent.player.ui.U :: a
+   正在加载
+
+com.laisi.magent.player.ui.a :: onClick
+   android.intent.action.VIEW
+   https://sites.google.com/view/magnet-player
+   找不到浏览器
+
+com.laisi.magent.player.ui.c :: c
+   删除
+
+com.laisi.magent.player.ui.h :: a
+   /
+   
+   .
+
+com.laisi.magent.player.ui.j :: onClick
+   config
+
+com.laisi.magent.player.ui.k :: b
+   extra_title
+   extra_file_path
+   extra_mhid
+   extra_url
+   文件不存在
+   该文件不支持直接播放
+   extra_mhdownload_id
+   extra_file_index
+
+com.laisi.magent.player.ui.p :: b
+   extra_mid
+
+com.laisi.magent.player.ui.t :: onPageFinished
+   javascript:hideElement();
+
+com.laisi.magent.player.view.a :: filter
+   

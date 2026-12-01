@@ -1,0 +1,7 @@
+<com.afollestad.materialdialogs.internal.MDRootLayout xmlns:app="http://schemas.android.com/apk/res-auto" xmlns:android="http://schemas.android.com/apk/res/android" android:orientation="1" android:layout_width="-1" android:layout_height="-2" app:md_reduce_padding_no_title_no_buttons="false">
+  <include layout="@7F0C006C"/>
+  <LinearLayout android:orientation="1" android:paddingLeft="@7F0700B7" android:paddingTop="@7F0700B5" android:paddingRight="@7F0700B7" android:paddingBottom="@7F0700B4" android:layout_width="-1" android:layout_height="-2" android:layout_weight="1.000000">
+    <include layout="@7F0C0069"/>
+  </LinearLayout>
+  <include layout="@7F0C0065"/>
+</com.afollestad.materialdialogs.internal.MDRootLayout>

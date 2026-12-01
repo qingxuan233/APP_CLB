@@ -1,0 +1,10 @@
+<com.afollestad.materialdialogs.internal.MDRootLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:orientation="1" android:layout_width="-1" android:layout_height="-2" app:md_reduce_padding_no_title_no_buttons="false">
+  <include layout="@7F0C006C"/>
+  <LinearLayout android:orientation="1" android:layout_width="-1" android:layout_height="-2">
+    <ScrollView android:id="@7F0900DE" android:paddingTop="@7F0700B5" android:paddingBottom="@7F0700B4" android:clipToPadding="false" android:layout_width="-1" android:layout_height="-2">
+      <TextView android:textSize="@7F0700B6" android:id="@7F0900DB" android:paddingLeft="@7F0700B7" android:paddingRight="@7F0700B7" android:layout_width="-1" android:layout_height="-2" android:layout_marginBottom="@7F0700B5"/>
+    </ScrollView>
+    <CheckBox android:id="@7F0900E6" android:layout_width="-1" android:layout_height="-2" android:layout_marginLeft="@7F0700C2" android:layout_marginRight="@7F0700C2"/>
+  </LinearLayout>
+  <include layout="@7F0C0065"/>
+</com.afollestad.materialdialogs.internal.MDRootLayout>

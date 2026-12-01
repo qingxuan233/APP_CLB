@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">磁力播</string>
+    <string name="notification_channel">下载任务</string>
+    <string name="notification_title">磁力播下载中</string>
+</resources>

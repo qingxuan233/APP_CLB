@@ -1,0 +1,4 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:orientation="1" android:layout_width="-1" android:layout_height="-1">
+  <TextView android:layout_width="-2" android:layout_height="-2" android:text="确定删除任务？"/>
+  <android.support.v7.widget.AppCompatCheckBox android:id="@7F090185" android:layout_width="-2" android:layout_height="-2" android:layout_marginTop="10.000000dip" android:text="同时删除已下载的文件"/>
+</LinearLayout>

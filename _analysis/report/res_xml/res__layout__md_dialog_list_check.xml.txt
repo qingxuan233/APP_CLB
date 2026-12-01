@@ -1,0 +1,13 @@
+<com.afollestad.materialdialogs.internal.MDRootLayout xmlns:android="http://schemas.android.com/apk/res/android" android:orientation="1" android:layout_width="-1" android:layout_height="-2">
+  <include layout="@7F0C006D"/>
+  <LinearLayout android:orientation="1" android:layout_width="-1" android:layout_height="-1">
+    <ScrollView android:id="@7F0900DE" android:clipToPadding="false" android:layout_width="-1" android:layout_height="-2">
+      <TextView android:textSize="@7F0700B6" android:id="@7F0900DB" android:paddingLeft="@7F0700B7" android:paddingTop="@7F0700B5" android:paddingRight="@7F0700B7" android:paddingBottom="@7F0700B4" android:layout_width="-1" android:layout_height="-2"/>
+    </ScrollView>
+    <FrameLayout android:id="@7F0900DC" android:layout_width="-1" android:layout_height="-2">
+      <android.support.v7.widget.RecyclerView android:scrollbarStyle="33554432" android:id="@7F0900DD" android:paddingTop="@7F0700B5" android:paddingBottom="@7F0700B4" android:scrollbars="0x00000200" android:clipToPadding="false" android:layout_width="-1" android:layout_height="-2"/>
+    </FrameLayout>
+    <CheckBox android:id="@7F0900E6" android:layout_width="-1" android:layout_height="-2" android:layout_marginLeft="@7F0700C2" android:layout_marginRight="@7F0700C2"/>
+  </LinearLayout>
+  <include layout="@7F0C0065"/>
+</com.afollestad.materialdialogs.internal.MDRootLayout>

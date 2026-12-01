@@ -1,0 +1,18 @@
+<android.support.v7.widget.AlertDialogLayout xmlns:android="http://schemas.android.com/apk/res/android" android:gravity="0x00800033" android:orientation="1" android:id="@7F09010A" android:layout_width="-1" android:layout_height="-2">
+  <include layout="@7F0C000A"/>
+  <FrameLayout android:id="@7F090076" android:layout_width="-1" android:layout_height="-2" android:minHeight="48.000000dip">
+    <View android:layout_gravity="0x00000030" android:id="@7F090127" android:background="?7F0400AE" android:visibility="2" android:layout_width="-1" android:layout_height="1.000000dip"/>
+    <android.support.v4.widget.NestedScrollView android:id="@7F090128" android:clipToPadding="false" android:layout_width="-1" android:layout_height="-2">
+      <LinearLayout android:orientation="1" android:layout_width="-1" android:layout_height="-2">
+        <android.widget.Space android:id="@7F09015F" android:visibility="2" android:layout_width="-1" android:layout_height="@7F070025"/>
+        <TextView android:id="@android:0102000B" android:paddingLeft="?7F0400D7" android:paddingRight="?7F0400D7" android:layout_width="-1" android:layout_height="-2" style="@7F110146"/>
+        <android.widget.Space android:id="@7F09015E" android:visibility="2" android:layout_width="-1" android:layout_height="@7F070025"/>
+      </LinearLayout>
+    </android.support.v4.widget.NestedScrollView>
+    <View android:layout_gravity="0x00000050" android:id="@7F090126" android:background="?7F0400AE" android:visibility="2" android:layout_width="-1" android:layout_height="1.000000dip"/>
+  </FrameLayout>
+  <FrameLayout android:id="@7F09007D" android:layout_width="-1" android:layout_height="-2" android:minHeight="48.000000dip">
+    <FrameLayout android:id="@7F09007C" android:layout_width="-1" android:layout_height="-2"/>
+  </FrameLayout>
+  <include android:layout_width="-1" android:layout_height="-2" layout="@7F0C0008"/>
+</android.support.v7.widget.AlertDialogLayout>

@@ -1,0 +1,14 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:orientation="0" android:id="@7F09014D" android:layout_width="-1" android:layout_height="64.000000dip">
+  <include android:layout_width="@7F070104" android:layout_height="@7F070103" layout="@7F0C0079"/>
+  <LinearLayout android:orientation="0" android:id="@7F090104" android:paddingTop="@7F070105" android:layout_width="0.000000dip" android:layout_height="-2" android:minHeight="@7F070103" android:layout_weight="1.000000" android:layout_toLeftOf="@7F090068" android:layout_toStartOf="@7F090068">
+    <FrameLayout android:id="@7F090103" android:layout_width="-1" android:layout_height="-2" android:layout_marginLeft="@7F070102" android:layout_marginRight="8.000000dip" android:layout_marginBottom="8.000000dip" android:layout_weight="1.000000" android:layout_marginStart="@7F070102" android:layout_marginEnd="8.000000dip"/>
+    <FrameLayout android:id="@7F09011F" android:paddingTop="@7F070108" android:layout_width="-2" android:layout_height="-2" android:layout_marginRight="8.000000dip" android:layout_marginEnd="8.000000dip">
+      <DateTimeView android:textAppearance="@7F110165" android:layout_gravity="0x00800035" android:id="@7F090166" android:visibility="2" android:layout_width="-2" android:layout_height="-2" android:singleLine="true"/>
+      <Chronometer android:textAppearance="@7F110165" android:layout_gravity="0x00800035" android:id="@7F09006F" android:visibility="2" android:layout_width="-2" android:layout_height="-2" android:singleLine="true"/>
+      <TextView android:textAppearance="@7F110160" android:layout_gravity="0x00800055" android:id="@7F0900B5" android:layout_width="-2" android:layout_height="-2" android:layout_marginTop="20.000000dip" android:singleLine="true"/>
+    </FrameLayout>
+  </LinearLayout>
+  <LinearLayout android:layout_gravity="0x00800015" android:orientation="0" android:id="@7F0900EA" android:layout_width="-2" android:layout_height="-1" android:layoutDirection="0"/>
+  <include android:layout_width="48.000000dip" android:layout_height="-1" android:layout_marginRight="6.000000dip" android:layout_marginEnd="6.000000dip" layout="@7F0C0073"/>
+  <ImageView android:id="@7F090091" android:layout_width="6.000000dip" android:layout_height="-1"/>
+</LinearLayout>

@@ -1,0 +1,3 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:orientation="1" android:layout_width="-2" android:layout_height="-2">
+  <TextView android:textAppearance="@7F11014A" android:textColor="?7F0402E8" android:ellipsize="3" android:id="@7F0900F3" android:background="?7F0402E9" android:paddingLeft="@7F07011F" android:paddingTop="@7F070123" android:paddingRight="@7F07011F" android:paddingBottom="@7F070123" android:layout_width="-2" android:layout_height="-2" android:layout_margin="@7F070120" android:maxWidth="256.000000dip" android:maxLines="3" android:paddingStart="@7F07011F" android:paddingEnd="@7F07011F"/>
+</LinearLayout>

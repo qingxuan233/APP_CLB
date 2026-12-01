@@ -1,0 +1,1 @@
+<TextView xmlns:android="http://schemas.android.com/apk/res/android" android:textAppearance="@7F110130" android:textColor="?android:01010038" android:gravity="0x00800013" android:paddingLeft="?7F0401BE" android:paddingRight="?7F0401BF" android:layout_width="-1" android:layout_height="?7F0401BD" android:maxLines="1"/>

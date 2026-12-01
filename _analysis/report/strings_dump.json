@@ -1,0 +1,11 @@
+{
+ "values_entries": [],
+ "sr_err": "TypeError(\"ARSCParser.get_string_resources() missing 1 required positional argument: 'package_name'\")",
+ "packages": [
+  "com.laisi.magent.player"
+ ],
+ "resolved_type": "<class 'dict'>",
+ "resolved_keys": [
+  "com.laisi.magent.player"
+ ]
+}

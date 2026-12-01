@@ -1,0 +1,1 @@
+<android.support.design.internal.NavigationMenuItemView xmlns:android="http://schemas.android.com/apk/res/android" android:paddingLeft="?7F0401BE" android:paddingRight="?7F0401BF" android:focusable="true" android:layout_width="-1" android:layout_height="?7F0401BD" android:foreground="?7F04025F"/>

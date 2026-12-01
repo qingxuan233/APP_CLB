@@ -1,0 +1,555 @@
+{
+ "dex_count": 1,
+ "dex_version": "28",
+ "class_count": 7079,
+ "top_packages": [
+  {
+   "pkg": "com.google.android",
+   "classes": 3481
+  },
+  {
+   "pkg": "android.support.v7",
+   "classes": 491
+  },
+  {
+   "pkg": "android.support.v4",
+   "classes": 344
+  },
+  {
+   "pkg": "android.support.design",
+   "classes": 265
+  },
+  {
+   "pkg": "com.laisi.magent",
+   "classes": 174
+  },
+  {
+   "pkg": "com.just.agentweb",
+   "classes": 147
+  },
+  {
+   "pkg": "a.b.h",
+   "classes": 136
+  },
+  {
+   "pkg": "e.b.d",
+   "classes": 120
+  },
+  {
+   "pkg": "c.a.e",
+   "classes": 104
+  },
+  {
+   "pkg": "b.c.b",
+   "classes": 93
+  },
+  {
+   "pkg": "com.chanven.lib",
+   "classes": 81
+  },
+  {
+   "pkg": "tv.danmaku.ijk",
+   "classes": 78
+  },
+  {
+   "pkg": "com.seven.common",
+   "classes": 75
+  },
+  {
+   "pkg": "a.b.g",
+   "classes": 74
+  },
+  {
+   "pkg": "com.xunlei.downloadlib",
+   "classes": 73
+  },
+  {
+   "pkg": "a.b.i",
+   "classes": 71
+  },
+  {
+   "pkg": "b.f.a",
+   "classes": 68
+  },
+  {
+   "pkg": "tcking.github.com",
+   "classes": 66
+  },
+  {
+   "pkg": "e.a.a",
+   "classes": 59
+  },
+  {
+   "pkg": "e.b.e",
+   "classes": 59
+  },
+  {
+   "pkg": "a.b.d",
+   "classes": 57
+  },
+  {
+   "pkg": "android.support.constraint",
+   "classes": 57
+  },
+  {
+   "pkg": "me.zhanghai.android",
+   "classes": 50
+  },
+  {
+   "pkg": "b.a.a",
+   "classes": 41
+  },
+  {
+   "pkg": "android.arch.lifecycle",
+   "classes": 39
+  },
+  {
+   "pkg": "okhttp3.internal.http2",
+   "classes": 38
+  },
+  {
+   "pkg": "com.google.ads",
+   "classes": 34
+  },
+  {
+   "pkg": "com.download.library",
+   "classes": 33
+  },
+  {
+   "pkg": "b.b.a",
+   "classes": 32
+  },
+  {
+   "pkg": "e.b.c",
+   "classes": 28
+  },
+  {
+   "pkg": "a.b.e",
+   "classes": 24
+  },
+  {
+   "pkg": "pub.devrel.easypermissions",
+   "classes": 24
+  },
+  {
+   "pkg": "me.imid.swipebacklayout",
+   "classes": 21
+  },
+  {
+   "pkg": "okhttp3.internal.cache",
+   "classes": 18
+  },
+  {
+   "pkg": "a.a.a",
+   "classes": 17
+  },
+  {
+   "pkg": "com.cpiz.android",
+   "classes": 17
+  },
+  {
+   "pkg": "e.b.a",
+   "classes": 15
+  },
+  {
+   "pkg": "b.d.a",
+   "classes": 14
+  },
+  {
+   "pkg": "okhttp3.internal.ws",
+   "classes": 14
+  },
+  {
+   "pkg": "okhttp3.internal.http",
+   "classes": 14
+  },
+  {
+   "pkg": "com.afollestad.materialdialogs",
+   "classes": 13
+  },
+  {
+   "pkg": "com.weavey.loading",
+   "classes": 13
+  },
+  {
+   "pkg": "b.g.a",
+   "classes": 12
+  },
+  {
+   "pkg": "c.a.c",
+   "classes": 11
+  },
+  {
+   "pkg": "c.a.i",
+   "classes": 11
+  },
+  {
+   "pkg": "com.takisoft.fix",
+   "classes": 11
+  },
+  {
+   "pkg": "okhttp3.internal.platform",
+   "classes": 11
+  },
+  {
+   "pkg": "c.a.a",
+   "classes": 10
+  },
+  {
+   "pkg": "okhttp3.internal.connection",
+   "classes": 10
+  },
+  {
+   "pkg": "a.b.f",
+   "classes": 9
+  },
+  {
+   "pkg": "c.a.b",
+   "classes": 9
+  },
+  {
+   "pkg": "c.a.d",
+   "classes": 8
+  },
+  {
+   "pkg": "okhttp3.internal.http1",
+   "classes": 8
+  },
+  {
+   "pkg": "android.support.v14",
+   "classes": 7
+  },
+  {
+   "pkg": "b.b.b",
+   "classes": 7
+  },
+  {
+   "pkg": "b.b.c",
+   "classes": 7
+  },
+  {
+   "pkg": "a.b.b",
+   "classes": 6
+  },
+  {
+   "pkg": "b.e.a",
+   "classes": 6
+  },
+  {
+   "pkg": "c.a.j",
+   "classes": 6
+  },
+  {
+   "pkg": "c.a.g",
+   "classes": 6
+  }
+ ],
+ "method_count": 40526,
+ "native_methods": [
+  "Lcom/xunlei/downloadlib/XLLoader;->addPeerResource",
+  "Lcom/xunlei/downloadlib/XLLoader;->addServerResource",
+  "Lcom/xunlei/downloadlib/XLLoader;->btAddPeerResource",
+  "Lcom/xunlei/downloadlib/XLLoader;->btAddServerResource",
+  "Lcom/xunlei/downloadlib/XLLoader;->btRemoveAddedResource",
+  "Lcom/xunlei/downloadlib/XLLoader;->clearTaskFile",
+  "Lcom/xunlei/downloadlib/XLLoader;->createBtMagnetTask",
+  "Lcom/xunlei/downloadlib/XLLoader;->createBtTask",
+  "Lcom/xunlei/downloadlib/XLLoader;->createCIDTask",
+  "Lcom/xunlei/downloadlib/XLLoader;->createEmuleTask",
+  "Lcom/xunlei/downloadlib/XLLoader;->createP2spTask",
+  "Lcom/xunlei/downloadlib/XLLoader;->createShortVideoTask",
+  "Lcom/xunlei/downloadlib/XLLoader;->deselectBtSubTask",
+  "Lcom/xunlei/downloadlib/XLLoader;->enterPrefetchMode",
+  "Lcom/xunlei/downloadlib/XLLoader;->getBtSubTaskInfo",
+  "Lcom/xunlei/downloadlib/XLLoader;->getBtSubTaskStatus",
+  "Lcom/xunlei/downloadlib/XLLoader;->getDownloadHeader",
+  "Lcom/xunlei/downloadlib/XLLoader;->getDownloadLibVersion",
+  "Lcom/xunlei/downloadlib/XLLoader;->getFileNameFromUrl",
+  "Lcom/xunlei/downloadlib/XLLoader;->getLocalUrl",
+  "Lcom/xunlei/downloadlib/XLLoader;->getMaxDownloadSpeed",
+  "Lcom/xunlei/downloadlib/XLLoader;->getNameFromUrl",
+  "Lcom/xunlei/downloadlib/XLLoader;->getSessionInfoByUrl",
+  "Lcom/xunlei/downloadlib/XLLoader;->getTaskInfo",
+  "Lcom/xunlei/downloadlib/XLLoader;->getTaskInfoEx",
+  "Lcom/xunlei/downloadlib/XLLoader;->getTorrentInfo",
+  "Lcom/xunlei/downloadlib/XLLoader;->getUrlQuickInfo",
+  "Lcom/xunlei/downloadlib/XLLoader;->init",
+  "Lcom/xunlei/downloadlib/XLLoader;->isLogTurnOn",
+  "Lcom/xunlei/downloadlib/XLLoader;->notifyNetWorkType",
+  "Lcom/xunlei/downloadlib/XLLoader;->parserThunderUrl",
+  "Lcom/xunlei/downloadlib/XLLoader;->playShortVideoBegin",
+  "Lcom/xunlei/downloadlib/XLLoader;->releaseTask",
+  "Lcom/xunlei/downloadlib/XLLoader;->removeAddedServerResource",
+  "Lcom/xunlei/downloadlib/XLLoader;->requeryIndex",
+  "Lcom/xunlei/downloadlib/XLLoader;->selectBtSubTask",
+  "Lcom/xunlei/downloadlib/XLLoader;->setBtPriorSubTask",
+  "Lcom/xunlei/downloadlib/XLLoader;->setDownloadTaskOrigin",
+  "Lcom/xunlei/downloadlib/XLLoader;->setFileName",
+  "Lcom/xunlei/downloadlib/XLLoader;->setHttpHeaderProperty",
+  "Lcom/xunlei/downloadlib/XLLoader;->setImei",
+  "Lcom/xunlei/downloadlib/XLLoader;->setLocalProperty",
+  "Lcom/xunlei/downloadlib/XLLoader;->setMac",
+  "Lcom/xunlei/downloadlib/XLLoader;->setMiUiVersion",
+  "Lcom/xunlei/downloadlib/XLLoader;->setNotifyNetWorkCarrier",
+  "Lcom/xunlei/downloadlib/XLLoader;->setNotifyWifiBSSID",
+  "Lcom/xunlei/downloadlib/XLLoader;->setOriginUserAgent",
+  "Lcom/xunlei/downloadlib/XLLoader;->setReleaseLog",
+  "Lcom/xunlei/downloadlib/XLLoader;->setSpeedLimit",
+  "Lcom/xunlei/downloadlib/XLLoader;->setStatReportSwitch",
+  "Lcom/xunlei/downloadlib/XLLoader;->setTaskAllowUseResource",
+  "Lcom/xunlei/downloadlib/XLLoader;->setTaskAppInfo",
+  "Lcom/xunlei/downloadlib/XLLoader;->setTaskGsState",
+  "Lcom/xunlei/downloadlib/XLLoader;->setTaskLxState",
+  "Lcom/xunlei/downloadlib/XLLoader;->setTaskUid",
+  "Lcom/xunlei/downloadlib/XLLoader;->setUserId",
+  "Lcom/xunlei/downloadlib/XLLoader;->startDcdn",
+  "Lcom/xunlei/downloadlib/XLLoader;->startTask",
+  "Lcom/xunlei/downloadlib/XLLoader;->statExternalInfo",
+  "Lcom/xunlei/downloadlib/XLLoader;->stopDcdn",
+  "Lcom/xunlei/downloadlib/XLLoader;->stopTask",
+  "Lcom/xunlei/downloadlib/XLLoader;->stopTaskWithReason",
+  "Lcom/xunlei/downloadlib/XLLoader;->switchOriginToAllResDownload",
+  "Lcom/xunlei/downloadlib/XLLoader;->unInit",
+  "Ltv/danmaku/ijk/media/player/IjkMediaPlayer;->_getAudioCodecInfo",
+  "Ltv/danmaku/ijk/media/player/IjkMediaPlayer;->_getColorFormatName",
+  "Ltv/danmaku/ijk/media/player/IjkMediaPlayer;->_getLoopCount",
+  "Ltv/danmaku/ijk/media/player/IjkMediaPlayer;->_getMediaMeta",
+  "Ltv/danmaku/ijk/media/player/IjkMediaPlayer;->_getPropertyFloat",
+  "Ltv/danmaku/ijk/media/player/IjkMediaPlayer;->_getPropertyLong",
+  "Ltv/danmaku/ijk/media/player/IjkMediaPlayer;->_getVideoCodecInfo",
+  "Ltv/danmaku/ijk/media/player/IjkMediaPlayer;->_pause",
+  "Ltv/danmaku/ijk/media/player/IjkMediaPlayer;->_release",
+  "Ltv/danmaku/ijk/media/player/IjkMediaPlayer;->_reset",
+  "Ltv/danmaku/ijk/media/player/IjkMediaPlayer;->_setAndroidIOCallback",
+  "Ltv/danmaku/ijk/media/player/IjkMediaPlayer;->_setDataSource",
+  "Ltv/danmaku/ijk/media/player/IjkMediaPlayer;->_setDataSource",
+  "Ltv/danmaku/ijk/media/player/IjkMediaPlayer;->_setDataSourceFd",
+  "Ltv/danmaku/ijk/media/player/IjkMediaPlayer;->_setFrameAtTime",
+  "Ltv/danmaku/ijk/media/player/IjkMediaPlayer;->_setLoopCount",
+  "Ltv/danmaku/ijk/media/player/IjkMediaPlayer;->_setOption",
+  "Ltv/danmaku/ijk/media/player/IjkMediaPlayer;->_setOption",
+  "Ltv/danmaku/ijk/media/player/IjkMediaPlayer;->_setPropertyFloat",
+  "Ltv/danmaku/ijk/media/player/IjkMediaPlayer;->_setPropertyLong",
+  "Ltv/danmaku/ijk/media/player/IjkMediaPlayer;->_setStreamSelected",
+  "Ltv/danmaku/ijk/media/player/IjkMediaPlayer;->_setVideoSurface",
+  "Ltv/danmaku/ijk/media/player/IjkMediaPlayer;->_start",
+  "Ltv/danmaku/ijk/media/player/IjkMediaPlayer;->_stop",
+  "Ltv/danmaku/ijk/media/player/IjkMediaPlayer;->native_finalize",
+  "Ltv/danmaku/ijk/media/player/IjkMediaPlayer;->native_init",
+  "Ltv/danmaku/ijk/media/player/IjkMediaPlayer;->native_message_loop",
+  "Ltv/danmaku/ijk/media/player/IjkMediaPlayer;->native_profileBegin",
+  "Ltv/danmaku/ijk/media/player/IjkMediaPlayer;->native_profileEnd",
+  "Ltv/danmaku/ijk/media/player/IjkMediaPlayer;->native_setLogLevel",
+  "Ltv/danmaku/ijk/media/player/IjkMediaPlayer;->native_setup",
+  "Ltv/danmaku/ijk/media/player/IjkMediaPlayer;->_prepareAsync",
+  "Ltv/danmaku/ijk/media/player/IjkMediaPlayer;->getAudioSessionId",
+  "Ltv/danmaku/ijk/media/player/IjkMediaPlayer;->getCurrentPosition",
+  "Ltv/danmaku/ijk/media/player/IjkMediaPlayer;->getDuration",
+  "Ltv/danmaku/ijk/media/player/IjkMediaPlayer;->isPlaying",
+  "Ltv/danmaku/ijk/media/player/IjkMediaPlayer;->seekTo",
+  "Ltv/danmaku/ijk/media/player/IjkMediaPlayer;->setVolume",
+  "Ltv/danmaku/ijk/media/player/ffmpeg/FFmpegApi;->av_base64_encode"
+ ],
+ "string_count": 32598,
+ "url_count": 33,
+ "urls": [
+  {
+   "url": "https://goo.gl/fQ2neu",
+   "n": 2
+  },
+  {
+   "url": "https://goo.gl/h17b6x.",
+   "n": 1
+  },
+  {
+   "url": "https://goo.gl/J1sWQy",
+   "n": 1
+  },
+  {
+   "url": "http://schemas.android.com/apk/res-auto",
+   "n": 1
+  },
+  {
+   "url": "http://schemas.android.com/apk/res/android",
+   "n": 1
+  },
+  {
+   "url": "http://www.amazon.com/gp/mas/dl/android?p=",
+   "n": 1
+  },
+  {
+   "url": "http://www.example.com",
+   "n": 1
+  },
+  {
+   "url": "http://www.google.com",
+   "n": 1
+  },
+  {
+   "url": "https://csi.gstatic.com/csi",
+   "n": 1
+  },
+  {
+   "url": "https://f-droid.org/repository/browse/?fdid=",
+   "n": 1
+  },
+  {
+   "url": "https://github.com/",
+   "n": 1
+  },
+  {
+   "url": "https://googleads.g.doubleclick.net/mads/static/mad/sdk/native/mraid/v2/mraid_app_banner.js",
+   "n": 1
+  },
+  {
+   "url": "https://googleads.g.doubleclick.net/mads/static/mad/sdk/native/mraid/v2/mraid_app_expanded_banner.js",
+   "n": 1
+  },
+  {
+   "url": "https://googleads.g.doubleclick.net/mads/static/mad/sdk/native/mraid/v2/mraid_app_interstitial.js",
+   "n": 1
+  },
+  {
+   "url": "https://googleads.g.doubleclick.net/mads/static/mad/sdk/native/native_ads.html",
+   "n": 1
+  },
+  {
+   "url": "https://googleads.g.doubleclick.net/mads/static/mad/sdk/native/production/native_ads.js",
+   "n": 1
+  },
+  {
+   "url": "https://googleads.g.doubleclick.net/mads/static/mad/sdk/native/production/sdk-core-v40-impl.html",
+   "n": 1
+  },
+  {
+   "url": "https://googleads.g.doubleclick.net/mads/static/mad/sdk/native/production/sdk-core-v40-impl.js",
+   "n": 1
+  },
+  {
+   "url": "https://googleads.g.doubleclick.net/mads/static/mad/sdk/native/sdk-core-v40-loader.html",
+   "n": 1
+  },
+  {
+   "url": "https://imasdk.googleapis.com/admob/sdkloader/native_video.html",
+   "n": 1
+  },
+  {
+   "url": "https://miku.tools/",
+   "n": 1
+  },
+  {
+   "url": "https://pagead2.googlesyndication.com/pagead/gen_204?id=gmob-apps",
+   "n": 1
+  },
+  {
+   "url": "https://play.google.com/store/apps/details?id=%s&hl=%s",
+   "n": 1
+  },
+  {
+   "url": "https://play.google.com/store/apps/details?id=com.laisi.magent.player.pro",
+   "n": 1
+  },
+  {
+   "url": "https://raw.githubusercontent.com/a348163124/commodity/master/magnet.html?time=",
+   "n": 1
+  },
+  {
+   "url": "https://raw.githubusercontent.com/a348163124/commodity/master/update.xml?time=",
+   "n": 1
+  },
+  {
+   "url": "https://raw.githubusercontent.com/tcking/GiraffePlayerLazyLoadFiles/master/%s/%s/so.zip",
+   "n": 1
+  },
+  {
+   "url": "https://sites.google.com/view/magnet-player",
+   "n": 1
+  },
+  {
+   "url": "https://support.google.com/dfp_premium/answer/7160685#push",
+   "n": 1
+  },
+  {
+   "url": "https://www.google.com/dfp/debugSignals",
+   "n": 1
+  },
+  {
+   "url": "https://www.google.com/dfp/inAppPreview",
+   "n": 1
+  },
+  {
+   "url": "https://www.google.com/dfp/linkDevice",
+   "n": 1
+  },
+  {
+   "url": "https://www.google.com/dfp/sendDebugData",
+   "n": 1
+  }
+ ],
+ "hosts": [
+  {
+   "host": "googleads.g.doubleclick.net",
+   "n": 8
+  },
+  {
+   "host": "www.google.com",
+   "n": 5
+  },
+  {
+   "host": "goo.gl",
+   "n": 4
+  },
+  {
+   "host": "raw.githubusercontent.com",
+   "n": 3
+  },
+  {
+   "host": "schemas.android.com",
+   "n": 2
+  },
+  {
+   "host": "play.google.com",
+   "n": 2
+  },
+  {
+   "host": "www.amazon.com",
+   "n": 1
+  },
+  {
+   "host": "www.example.com",
+   "n": 1
+  },
+  {
+   "host": "csi.gstatic.com",
+   "n": 1
+  },
+  {
+   "host": "f-droid.org",
+   "n": 1
+  },
+  {
+   "host": "github.com",
+   "n": 1
+  },
+  {
+   "host": "imasdk.googleapis.com",
+   "n": 1
+  },
+  {
+   "host": "miku.tools",
+   "n": 1
+  },
+  {
+   "host": "pagead2.googlesyndication.com",
+   "n": 1
+  },
+  {
+   "host": "sites.google.com",
+   "n": 1
+  },
+  {
+   "host": "support.google.com",
+   "n": 1
+  }
+ ]
+}

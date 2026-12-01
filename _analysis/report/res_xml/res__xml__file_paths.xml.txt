@@ -1,0 +1,5 @@
+<resources>
+  <paths>
+    <root-path name="files_root" path=""/>
+  </paths>
+</resources>

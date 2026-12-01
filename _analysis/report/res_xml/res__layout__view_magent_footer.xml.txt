@@ -1,0 +1,3 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:gravity="0x00000001" android:orientation="1" android:layout_width="-1" android:layout_height="-2">
+  <com.google.android.gms.ads.AdView xmlns:ads="http://schemas.android.com/apk/res-auto" android:id="@7F090180" android:layout_width="-1" android:layout_height="-2" android:layout_marginTop="10.000000dip" ads:adSize="SMART_BANNER" ads:adUnitId="@7F10004A"/>
+</LinearLayout>

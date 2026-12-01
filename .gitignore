@@ -1,0 +1,24 @@
+# Gradle / Android
+*.iml
+.gradle/
+/local.properties
+/.idea/
+.DS_Store
+build/
+/captures
+.externalNativeBuild
+.cxx
+*.hprof
+*.log
+
+# 生成产物（通过 Releases 分发，不入库）
+*.apk
+!/artifacts/release/*.apk
+
+# 工具与大体积中间产物（不入库）
+_build/
+_analysis/tools/
+_analysis/unzipped/
+_analysis/jadx_out/
+_rebuild/app_src/
+*.zip

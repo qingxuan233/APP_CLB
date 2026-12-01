@@ -1,0 +1,1 @@
+<tcking.github.com.giraffeplayer2.VideoView xmlns:android="http://schemas.android.com/apk/res/android" android:id="@7F09017F" android:layout_width="-1" android:layout_height="-1"/>

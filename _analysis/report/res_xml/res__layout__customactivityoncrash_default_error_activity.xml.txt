@@ -1,0 +1,10 @@
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android" android:gravity="0x00000011" android:layout_width="-1" android:layout_height="-1">
+  <ScrollView android:layout_width="-1" android:layout_height="-2">
+    <LinearLayout android:gravity="0x00000011" android:orientation="1" android:paddingLeft="@7F07005D" android:paddingTop="@7F07005E" android:paddingRight="@7F07005D" android:paddingBottom="@7F07005E" android:layout_width="-1" android:layout_height="-2">
+      <ImageView android:id="@7F09007E" android:layout_width="-2" android:layout_height="-2" android:src="@7F080063" android:contentDescription="@00000000"/>
+      <TextView android:textSize="18.000000sp" android:textStyle="0x00000001" android:gravity="0x00000011" android:layout_width="-2" android:layout_height="-2" android:layout_marginTop="12.000000dip" android:text="@7F100067"/>
+      <Button android:id="@7F090080" android:layout_width="-2" android:layout_height="-2" android:layout_marginTop="12.000000dip" android:text="@7F100060"/>
+      <Button android:id="@7F09007F" android:layout_width="-2" android:layout_height="-2" android:text="@7F100061"/>
+    </LinearLayout>
+  </ScrollView>
+</RelativeLayout>

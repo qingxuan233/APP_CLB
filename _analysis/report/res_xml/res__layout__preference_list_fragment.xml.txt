@@ -1,0 +1,4 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:orientation="1" android:layout_width="-1" android:layout_height="-1">
+  <FrameLayout android:id="@android:0102003F" android:layout_width="-1" android:layout_height="0.000000dip" android:layout_weight="1.000000"/>
+  <TextView android:gravity="0x00000011" android:id="@android:01020004" android:padding="8.000000dip" android:visibility="2" android:layout_width="-1" android:layout_height="-1"/>
+</LinearLayout>

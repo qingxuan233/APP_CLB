@@ -1,0 +1,3 @@
+<com.weavey.loading.lib.LoadingLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@7F090115" android:layout_width="-1" android:layout_height="-1">
+  <FrameLayout android:id="@7F090077" android:layout_width="-1" android:layout_height="-1"/>
+</com.weavey.loading.lib.LoadingLayout>
