@@ -19,6 +19,12 @@ data class MagnetSearchResult(
 )
 
 /** 搜索结果聚合：按 infoHash 去重、按做种数排序。 */
+/** 由结果构造带 dn 的磁力链接（展示名便于解析后显示片名）。 */
+fun magnetLinkOf(result: MagnetSearchResult): String {
+    val name = result.title.replace("\n", " ")
+    return "magnet:?xt=urn:btih:${result.infoHash}&dn=${SearchHttp.nameEncoded(name)}"
+}
+
 data class SearchOutcome(
     val results: List<MagnetSearchResult>,
     val failedProviders: List<String> = emptyList(),
@@ -31,6 +37,8 @@ interface MagnetSearchProvider {
 }
 
 internal object SearchHttp {
+    fun nameEncoded(raw: String): String = URLEncoder.encode(raw, "UTF-8")
+
     fun get(url: String, timeoutMs: Int = 12_000): String = runCatching {
         val conn = URL(url).openConnection() as HttpURLConnection
         conn.connectTimeout = timeoutMs
@@ -125,6 +133,90 @@ class NyaaProvider(
     }
 }
 
+/** 动漫花园：CN 可达，RSS 描述里直接带 magnet（常为 Base32 哈希）。 */
+class DmhyProvider : MagnetSearchProvider {
+    override val id = "dmhy"
+    override val displayName = "动漫花园"
+
+    override suspend fun search(query: String, limit: Int): List<MagnetSearchResult> = withContext(Dispatchers.IO) {
+        val url = "https://dmhy.org/topics/rss/rss.xml?keyword=${query.urlEncoded()}"
+        val xml = SearchHttp.get(url, 15_000)
+        if (xml.isBlank()) return@withContext emptyList()
+        Regex("<item>(.*?)</item>", setOf(RegexOption.DOT_MATCHES_ALL))
+            .findAll(xml)
+            .take(limit)
+            .mapNotNull { match ->
+                val item = match.groupValues[1]
+                val rawHash = Regex("magnet:\\?xt=urn:btih:([0-9a-zA-Z]{32,40})").find(item)
+                    ?.groupValues?.get(1) ?: return@mapNotNull null
+                val hash = TorrentParser.normalizeInfoHash(rawHash) ?: return@mapNotNull null
+                val title = Regex("<title>(.*?)</title>", setOf(RegexOption.DOT_MATCHES_ALL))
+                    .find(item)?.groupValues?.get(1)?.let(::stripCdata) ?: return@mapNotNull null
+                MagnetSearchResult(title = title, infoHash = hash, sizeBytes = 0L, seeders = 0, provider = displayName)
+            }.toList()
+    }
+}
+
+/** Mikan Project：Episode 链接路径本身就是 40 位 infoHash，可直接构造磁力。 */
+class MikanProvider : MagnetSearchProvider {
+    override val id = "mikan"
+    override val displayName = "Mikan"
+
+    override suspend fun search(query: String, limit: Int): List<MagnetSearchResult> = withContext(Dispatchers.IO) {
+        val url = "https://mikanani.me/RSS/Search?searchstr=${query.urlEncoded()}"
+        val xml = SearchHttp.get(url, 15_000)
+        if (xml.isBlank()) return@withContext emptyList()
+        Regex("<item>(.*?)</item>", setOf(RegexOption.DOT_MATCHES_ALL))
+            .findAll(xml)
+            .take(limit)
+            .mapNotNull { match ->
+                val item = match.groupValues[1]
+                val hash = Regex("/Home/Episode/([0-9a-fA-F]{40})").find(item)
+                    ?.groupValues?.get(1)?.uppercase() ?: return@mapNotNull null
+                val title = Regex("<title>(.*?)</title>", setOf(RegexOption.DOT_MATCHES_ALL))
+                    .find(item)?.groupValues?.get(1)?.let(::stripCdata) ?: return@mapNotNull null
+                val size = Regex("<contentLength>([0-9]+)</contentLength>").find(item)
+                    ?.groupValues?.get(1)?.toLongOrNull() ?: 0L
+                MagnetSearchResult(title = title, infoHash = hash, sizeBytes = size, seeders = 0, provider = displayName)
+            }.toList()
+    }
+}
+
+/**
+ * Torznab 索引器（Jackett / Prowlarr 标准协议，开源界事实标准）：
+ * 用户填一个聚合地址 + API Key，即可一次接入几十个索引源（含中文站），
+ * 这是"功能强大"的关键扩展点，比逐个爬站稳定得多。
+ */
+class TorznabProvider(private val baseUrl: String, private val apiKey: String) : MagnetSearchProvider {
+    override val id = "torznab"
+    override val displayName = "自定义索引器"
+
+    override suspend fun search(query: String, limit: Int): List<MagnetSearchResult> = withContext(Dispatchers.IO) {
+        if (baseUrl.isBlank()) return@withContext emptyList()
+        val sep = if (baseUrl.contains('?')) "&" else "?"
+        val url = baseUrl + sep + "apikey=${apiKey.urlEncoded()}&t=search&q=${query.urlEncoded()}&limit=${limit}"
+        val xml = SearchHttp.get(url, 20_000)
+        if (xml.isBlank()) return@withContext emptyList()
+        Regex("<item>(.*?)</item>", setOf(RegexOption.DOT_MATCHES_ALL))
+            .findAll(xml)
+            .take(limit)
+            .mapNotNull { match ->
+                val item = match.groupValues[1]
+                val magnet = Regex("magnet:\\?xt=urn:btih:([0-9a-zA-Z]{32,40})").find(item)?.groupValues?.get(1)
+                val attrHash = Regex("name=\"infohash\" value=\"([0-9a-fA-F]{40})\"").find(item)?.groupValues?.get(1)
+                val hash = TorrentParser.normalizeInfoHash(attrHash ?: magnet ?: "") ?: return@mapNotNull null
+                val title = Regex("<title>(.*?)</title>", setOf(RegexOption.DOT_MATCHES_ALL))
+                    .find(item)?.groupValues?.get(1)?.let(::stripCdata) ?: return@mapNotNull null
+                val size = Regex("<size>([0-9]+)</size>").find(item)?.groupValues?.get(1)?.toLongOrNull()
+                    ?: Regex("<torznab:attr name=\"size\" value=\"([0-9]+)\"").find(item)?.groupValues?.get(1)?.toLongOrNull()
+                    ?: 0L
+                val seeders = Regex("<torznab:attr name=\"seeders\" value=\"([0-9]+)\"").find(item)
+                    ?.groupValues?.get(1)?.toIntOrNull() ?: 0
+                MagnetSearchResult(title = title, infoHash = hash, sizeBytes = size, seeders = seeders, provider = displayName)
+            }.toList()
+    }
+}
+
 class MagnetSearchRepository(private val providers: List<MagnetSearchProvider>) {
 
     suspend fun search(query: String, limitPerProvider: Int = 25): SearchOutcome = coroutineScope {
@@ -157,12 +249,18 @@ class MagnetSearchRepository(private val providers: List<MagnetSearchProvider>) 
     }
 
     companion object {
-        fun default(): MagnetSearchRepository = MagnetSearchRepository(
-            listOf(
-                ApibayProvider(),
-                NyaaProvider(),
-                NyaaProvider("https://sukebei.nyaa.si", "Sukebei"),
-            )
-        )
+        fun default(): MagnetSearchRepository = fromConfig("", "")
+
+        /** 按设置构建：内置源 + （可选）Torznab 自定义索引器。 */
+        fun fromConfig(torznabUrl: String, torznabKey: String): MagnetSearchRepository {
+            val providers = mutableListOf<MagnetSearchProvider>()
+            providers += NyaaProvider("https://sukebei.nyaa.si", "Sukebei")
+            providers += DmhyProvider()
+            providers += MikanProvider()
+            providers += NyaaProvider()
+            providers += ApibayProvider()
+            if (torznabUrl.isNotBlank()) providers += TorznabProvider(torznabUrl, torznabKey)
+            return MagnetSearchRepository(providers)
+        }
     }
 }

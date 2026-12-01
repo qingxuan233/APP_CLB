@@ -26,6 +26,8 @@ data class UserSettings(
     val resumePlayback: Boolean = true,
     val warnMobileData: Boolean = true,
     val clipboardWatch: Boolean = true,
+    val torznabUrl: String = "",
+    val torznabKey: String = "",
 )
 
 private val Context.dataStore by preferencesDataStore(name = "magnet_settings")
@@ -41,6 +43,8 @@ class SettingsRepository(private val context: Context) {
         val RESUME_PLAYBACK = booleanPreferencesKey("resume_playback")
         val WARN_MOBILE = booleanPreferencesKey("warn_mobile_data")
         val CLIPBOARD_WATCH = booleanPreferencesKey("clipboard_watch")
+        val TORZNAB_URL = stringPreferencesKey("torznab_url")
+        val TORZNAB_KEY = stringPreferencesKey("torznab_key")
     }
 
     val settings: Flow<UserSettings> = context.dataStore.data.map { prefs ->
@@ -53,7 +57,14 @@ class SettingsRepository(private val context: Context) {
             resumePlayback = prefs[Keys.RESUME_PLAYBACK] ?: true,
             warnMobileData = prefs[Keys.WARN_MOBILE] ?: true,
             clipboardWatch = prefs[Keys.CLIPBOARD_WATCH] ?: true,
+            torznabUrl = prefs[Keys.TORZNAB_URL] ?: "",
+            torznabKey = prefs[Keys.TORZNAB_KEY] ?: "",
         )
+    }
+
+    suspend fun setTorznab(url: String, key: String) = update {
+        it[Keys.TORZNAB_URL] = url.trim()
+        it[Keys.TORZNAB_KEY] = key.trim()
     }
 
     suspend fun setThemeMode(mode: ThemeMode) = update { it[Keys.THEME] = mode.name }

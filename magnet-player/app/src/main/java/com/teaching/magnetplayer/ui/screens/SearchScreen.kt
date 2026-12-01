@@ -16,6 +16,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.ContentCopy
 import androidx.compose.material.icons.rounded.PlayArrow
 import androidx.compose.material.icons.rounded.Search
+import androidx.compose.material.icons.rounded.Settings
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
@@ -28,6 +29,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalClipboardManager
@@ -48,6 +50,10 @@ fun SearchScreen(vm: MainViewModel) {
     val searching by vm.searching.collectAsStateWithLifecycle()
     val info by vm.searchInfo.collectAsStateWithLifecycle()
     val clipboard = LocalClipboardManager.current
+    val settings by vm.settings.collectAsStateWithLifecycle()
+    var showIndexer by androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf(false) }
+    var urlInput by androidx.compose.runtime.remember(settings.torznabUrl) { androidx.compose.runtime.mutableStateOf(settings.torznabUrl) }
+    var keyInput by androidx.compose.runtime.remember(settings.torznabKey) { androidx.compose.runtime.mutableStateOf(settings.torznabKey) }
 
     Column(modifier = Modifier.fillMaxSize().padding(horizontal = 16.dp)) {
         Row(
@@ -71,6 +77,48 @@ fun SearchScreen(vm: MainViewModel) {
                 onClick = { vm.runSearch() },
                 shape = RoundedCornerShape(14.dp),
             ) { Text("搜索") }
+            IconButton(onClick = { showIndexer = true }) {
+                Icon(Icons.Rounded.Settings, contentDescription = "索引器设置")
+            }
+        }
+
+        if (showIndexer) {
+            androidx.compose.material3.AlertDialog(
+                onDismissRequest = { showIndexer = false },
+                title = { Text("自定义索引器（可选）") },
+                text = {
+                    Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                        Text(
+                            "支持 Jackett / Prowlarr 的 Torznab 接口。填入聚合地址与 API Key 后，即可一次搜索几十个索引源。",
+                            style = MaterialTheme.typography.bodySmall,
+                        )
+                        OutlinedTextField(
+                            value = urlInput,
+                            onValueChange = { urlInput = it },
+                            label = { Text("Torznab 地址") },
+                            placeholder = { Text("http://192.168.1.10:9117/api/v2.0/indexers/all/results/torznab") },
+                            singleLine = true,
+                            modifier = Modifier.fillMaxWidth(),
+                        )
+                        OutlinedTextField(
+                            value = keyInput,
+                            onValueChange = { keyInput = it },
+                            label = { Text("API Key") },
+                            singleLine = true,
+                            modifier = Modifier.fillMaxWidth(),
+                        )
+                    }
+                },
+                confirmButton = {
+                    androidx.compose.material3.TextButton(onClick = {
+                        vm.saveTorznab(urlInput, keyInput)
+                        showIndexer = false
+                    }) { Text("保存") }
+                },
+                dismissButton = {
+                    androidx.compose.material3.TextButton(onClick = { showIndexer = false }) { Text("取消") }
+                },
+            )
         }
 
         if (searching) {

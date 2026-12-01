@@ -218,7 +218,19 @@ class MainViewModel(
 
     // ==================== 磁力搜索 ====================
 
-    private val searchRepo = com.teaching.magnetplayer.search.MagnetSearchRepository.default()
+    /** 每次搜索都按当前设置构建（新增/修改 Torznab 索引器后立即生效）。 */
+    private fun searchRepo() = com.teaching.magnetplayer.search.MagnetSearchRepository.fromConfig(
+        settings.value.torznabUrl,
+        settings.value.torznabKey,
+    )
+
+    /** 保存自定义索引器（Jackett / Prowlarr 的 Torznab 地址 + API Key）。 */
+    fun saveTorznab(url: String, key: String) {
+        viewModelScope.launch {
+            settingsRepo.setTorznab(url, key)
+            _events.tryEmit(UiEvent.Toast(if (url.isBlank()) "已清除自定义索引器" else "已保存自定义索引器"))
+        }
+    }
 
     private val _searchQuery = MutableStateFlow("")
     val searchQuery: StateFlow<String> = _searchQuery.asStateFlow()
@@ -250,7 +262,8 @@ class MainViewModel(
     }
 
     /** 点击搜索结果时构造带 dn 的磁力链接（便于解析后显示片名）。 */
-    fun magnetFor(result: com.teaching.magnetplayer.search.MagnetSearchResult): String = searchRepo.magnetOf(result)
+    fun magnetFor(result: com.teaching.magnetplayer.search.MagnetSearchResult): String =
+        com.teaching.magnetplayer.search.magnetLinkOf(result)
 
     fun runSearch() {
         val q = _searchQuery.value.trim()
@@ -258,7 +271,7 @@ class MainViewModel(
         viewModelScope.launch {
             _searching.value = true
             _searchInfo.value = null
-            val outcome = runCatching { searchRepo.search(q) }.getOrDefault(
+            val outcome = runCatching { searchRepo().search(q) }.getOrDefault(
                 com.teaching.magnetplayer.search.SearchOutcome(emptyList(), emptyList())
             )
             _searchResults.value = outcome.results
