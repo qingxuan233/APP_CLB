@@ -212,6 +212,9 @@ internal class PieceDownloader(
 
     // ============================ 纯内存流缓存 ============================
 
+    /** 块级部分可用：分片校验前，已收到的 16KB 块即可供播放器直接读取（大幅降低起播/拖动延迟）。 */
+    private val partialBlocks = ConcurrentHashMap<Int, ConcurrentHashMap<Int, ByteArray>>()
+
     private val streamCache = LinkedHashMap<Int, ByteArray>()
     private var streamCacheBytes = 0L
 
@@ -225,6 +228,7 @@ internal class PieceDownloader(
 
     /** 播放结束/退出时主动释放内存窗口（用户要求：播放完就清理）。 */
     fun releaseCache() {
+        partialBlocks.clear()
         synchronized(lock) {
             streamCache.clear()
             streamCacheBytes = 0L
@@ -485,7 +489,11 @@ internal class PieceDownloader(
         val deadline = System.currentTimeMillis() + timeoutMs
         synchronized(lock) {
             while (System.currentTimeMillis() < deadline) {
-                val ok = if (streamingOnly) rangeCached(globalOffset, end) else rangeVerified(globalOffset, end)
+                val ok = if (streamingOnly) {
+                    rangeCached(globalOffset, end) || rangePartial(globalOffset, end)
+                } else {
+                    rangeVerified(globalOffset, end) || rangePartial(globalOffset, end)
+                }
                 if (ok) return true
                 if (finished) return rangeVerified(globalOffset, end)
                 lock.wait(minOf(250L, (deadline - System.currentTimeMillis()).coerceAtLeast(1L)))
@@ -495,6 +503,41 @@ internal class PieceDownloader(
     }
 
     /** 纯内存模式：目标区间必须仍在缓存里（被淘汰则视为未就绪，触发重新下载）。 */
+    /** 目标区间是否已被"部分到达的块"覆盖。 */
+    private fun rangePartial(start: Long, endExclusive: Long): Boolean {
+        var cursor = start
+        while (cursor < endExclusive) {
+            val pieceIndex = plan.pieceForOffset(cursor)
+            val pieceStart = pieceIndex.toLong() * plan.pieceLength
+            val blocks = partialBlocks[pieceIndex] ?: return false
+            val blockStart = (((cursor - pieceStart) / BLOCK) * BLOCK).toInt()
+            val block = blocks[blockStart] ?: return false
+            cursor += block.size - ((cursor - pieceStart) % BLOCK)
+        }
+        return true
+    }
+
+    /** 用已到达的块拼出读取区间；任一块缺失返回 null。 */
+    private fun readPartial(global: Long, length: Int): ByteArray? {
+        if (length <= 0) return null
+        val out = ByteArray(length)
+        var filled = 0
+        var cursor = global
+        while (filled < length) {
+            val pieceIndex = plan.pieceForOffset(cursor)
+            val pieceStart = pieceIndex.toLong() * plan.pieceLength
+            val inPiece = (cursor - pieceStart).toInt()
+            val blockStart = (inPiece / BLOCK) * BLOCK
+            val block = partialBlocks[pieceIndex]?.get(blockStart) ?: return null
+            if (inPiece >= block.size) return null
+            val take = minOf(length - filled, block.size - inPiece)
+            System.arraycopy(block, inPiece, out, filled, take)
+            filled += take
+            cursor += take
+        }
+        return out
+    }
+
     private fun rangeCached(start: Long, endExclusive: Long): Boolean {
         if (endExclusive <= start) return true
         val from = plan.pieceForOffset(start)
@@ -613,6 +656,7 @@ internal class PieceDownloader(
     }
 
     private fun acceptPiece(index: Int, data: ByteArray, size: Int) {
+        partialBlocks.remove(index)   // 整片已校验，部分块表可释放
         if (streamingOnly) cachePiece(index, data) else writePiece(index, data)
         var shouldPersist = false
         synchronized(lock) {
@@ -705,6 +749,8 @@ internal class PieceDownloader(
                         if (begin < 0 || begin + len > size || len <= 0) continue
                         val chunk = msg.payload.copyOfRange(8, 8 + len)
                         if (results.putIfAbsent(begin, chunk) == null) {
+                            // 立即登记为"部分可用"，播放器可以不等整片校验
+                            partialBlocks.getOrPut(index) { ConcurrentHashMap<Int, ByteArray>() }[begin] = chunk
                             remaining.decrementAndGet()
                             pending.remove(begin)
                             pump()
@@ -877,7 +923,8 @@ internal class PieceDownloader(
     /** 只读读取已校验数据（供流服务使用），未就绪返回 null。 */
     fun readVerified(file: PlanFile, localOffset: Long, length: Int): ByteArray? {
         val global = file.offset + localOffset
-        if (!synchronized(lock) { rangeVerified(global, global + length) }) return null
+        // 整片未校验时，先尝试用已到达的块拼出这段数据（边下边播的关键优化）
+        if (!synchronized(lock) { rangeVerified(global, global + length) }) return readPartial(global, length)
         if (streamingOnly) return readFromCache(global, length)
         val raf = synchronized(rafCache) {
             rafCache.getOrPut(file.index) {
