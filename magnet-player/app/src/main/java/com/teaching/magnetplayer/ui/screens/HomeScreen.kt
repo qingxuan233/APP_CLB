@@ -244,6 +244,12 @@ fun HomeScreen(
         // 3. 快速体验样例
         item {
             LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                item {
+                    AssistChip(
+                        onClick = { vm.runSelfCheck() },
+                        label = { Text("引擎自检") },
+                    )
+                }
                 items(QUICK_SAMPLES) { sample ->
                     AssistChip(
                         onClick = { linkInput = sample.link },

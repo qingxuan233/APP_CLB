@@ -35,7 +35,9 @@ public class DelegatingPackageManager extends PackageManager {
 
     @Override
     public android.content.pm.PackageInfo getPackageInfo(java.lang.String p0,int p1) throws android.content.pm.PackageManager.NameNotFoundException {
-        return base.getPackageInfo(p0, p1);
+        // SDK 也可能通过 getPackageInfo(伪装包名) 探测；同样重定向到真实包，避免 NameNotFoundException。
+        String target = SdkSpoof.SPOOFED_PACKAGE.equals(p0) ? realPackage : p0;
+        return base.getPackageInfo(target, p1);
     }
     @Override
     public android.content.pm.PackageInfo getPackageInfo(android.content.pm.VersionedPackage p0,int p1) throws android.content.pm.PackageManager.NameNotFoundException {
