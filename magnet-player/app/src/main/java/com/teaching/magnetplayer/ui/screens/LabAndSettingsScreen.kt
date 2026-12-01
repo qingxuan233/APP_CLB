@@ -22,6 +22,7 @@ import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.BugReport
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material.icons.rounded.ChevronRight
 import androidx.compose.material.icons.rounded.Download
@@ -201,6 +202,17 @@ fun LabInspectorDialog(
     val samples by vm.bandwidthSamples.collectAsStateWithLifecycle()
     var spoofTestResult by remember { mutableStateOf<String?>(null) }
 
+    val errorLogExporter = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.CreateDocument("text/plain"),
+    ) { uri ->
+        if (uri == null) return@rememberLauncherForActivityResult
+        runCatching {
+            context.contentResolver.openOutputStream(uri)?.use { out ->
+                out.write(com.teaching.magnetplayer.util.ErrorSink.tail(context).toByteArray(Charsets.UTF_8))
+            }
+        }
+    }
+
     val csvExporter = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.CreateDocument("text/csv"),
     ) { uri ->
@@ -223,6 +235,11 @@ fun LabInspectorDialog(
                     navigationIcon = {
                         IconButton(onClick = onDismiss) {
                             Icon(Icons.AutoMirrored.Rounded.ArrowBack, contentDescription = "返回")
+                        }
+                    },
+                    actions = {
+                        IconButton(onClick = { errorLogExporter.launch("errors.log") }) {
+                            Icon(Icons.Rounded.BugReport, contentDescription = "导出错误日志")
                         }
                     },
                 )

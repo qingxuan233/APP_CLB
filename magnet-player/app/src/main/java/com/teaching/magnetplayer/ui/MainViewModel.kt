@@ -216,6 +216,12 @@ class MainViewModel(
 
     fun dismissError() { _errorText.value = null }
 
+    /** 统一错误出口：UI 提示 + 本地日志（用户可直接复制发送）。 */
+    private fun reportError(message: String, throwable: Throwable? = null) {
+        _errorText.value = message
+        com.teaching.magnetplayer.util.ErrorSink.record(message, throwable)
+    }
+
     /** 最近一次解析失败的链接，供错误框“重试”使用。 */
     private var lastFailedLink: String? = null
 
@@ -263,7 +269,7 @@ class MainViewModel(
             when (val r = controller.quickPlay(magnet) { msg -> _resolveProgress.value = msg }) {
                 is PlaybackPrepareResult.Ready ->
                     _events.tryEmit(UiEvent.LaunchPlayer(r.target, settings.value.defaultPlaybackSpeed))
-                is PlaybackPrepareResult.Error -> _errorText.value = r.message
+                is PlaybackPrepareResult.Error -> reportError(r.message)
             }
             _resolveProgress.value = null
             _busy.value = false
@@ -329,7 +335,7 @@ class MainViewModel(
                 .onFailure { e ->
                     lastFailedLink = link
                     val msg = e.message ?: "磁力解析失败"
-                    if (msg.length > 60) _errorText.value = msg
+                    if (msg.length > 60) reportError(msg)
                     else _events.tryEmit(UiEvent.Toast(msg))
                 }
             _resolveProgress.value = null

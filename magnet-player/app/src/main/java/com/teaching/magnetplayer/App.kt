@@ -26,6 +26,7 @@ class App : Application() {
     override fun onCreate() {
         super.onCreate()
         CrashReporter.install(this)
+        com.teaching.magnetplayer.util.ErrorSink.install(this)
         container = try {
             AppContainer(this)
         } catch (t: Throwable) {
