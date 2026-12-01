@@ -40,7 +40,17 @@
 | 抽类后行为漂移 | 单测红 / 起播失败 | 保留原方法作为委托，逐步替换调用方 |
 | PlayerScreen 拆分回归 | 手势/亮度/PiP 失效 | 拆分层以 "纯 UI + 状态外置" 为界，先加新文件再删旧代码 |
 
-## 4. 本轮已落地
+## 4. 进度更新（v2.20.0）
+
+- ✅ P0-2 `storageMode` 迁移 + 任务卡「内存流」标识
+- ✅ P0-1 第一批：`TelemetryRecorder`（带宽采样 + CSV）抽离
+- ✅ P0-1 第二批：`PlaybackResolver`（本地播放 + 文件列表补拉 + 取流地址解析）抽离，删除两段死代码
+- ✅ P2-2 导航图标 22dp、任务/搜索条目单行省略；空状态文案已在 TasksScreen/HistoryScreen 中存在
+- ⏳ P0-1 第三批：`preparePlayback` 主体搬入 `PlaybackResolver`
+- ⏳ P1-1 `PlayerScreen` 状态收敛与分层
+- ⏳ P2-3 上传/做种（需真机联调）
+
+## 5. 历史记录（v2.18.0 首次落地）
 
 1. `TaskEntity.storageMode`（DISK/MEMORY）+ `MIGRATION_3_4` + 任务卡「内存流」标识；
 2. 解析失败对话框新增「重试」（复用最近一次链接）；

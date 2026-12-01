@@ -63,6 +63,7 @@ class TaskController(
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
 
     private val telemetryRecorder = TelemetryRecorder { engine().telemetry.value }
+    private val playbackResolver = PlaybackResolver(context, repo) { engineById(it) }
     val bandwidthSamples: StateFlow<List<BandwidthSample>> = telemetryRecorder.samples
 
     val activeEngine: StateFlow<TorrentEngine> get() = engineHolder.activeEngine
@@ -362,28 +363,7 @@ class TaskController(
     }
 
     /** 本地视频（SAF）：直接交给播放器，并写入观看记录以支持续播。 */
-    suspend fun prepareLocalPlayback(uri: Uri): PlaybackPrepareResult = withContext(Dispatchers.IO) {
-        try {
-            runCatching {
-                context.contentResolver.takePersistableUriPermission(uri, Intent.FLAG_GRANT_READ_URI_PERMISSION)
-            }
-            val name = uri.lastPathSegment?.substringAfterLast('/')?.takeIf { it.isNotBlank() } ?: "本地视频"
-            val historyId = repo.upsertHistory(
-                taskId = -1L,
-                name = name,
-                source = "local",
-                filePath = uri.toString(),
-                fileIndex = -1,
-            )
-            val existing = repo.findHistoryByPath(uri.toString())
-            val resume = existing?.takeIf { it.durationMs > 0L && it.positionMs < it.durationMs - 5_000L }?.positionMs ?: 0L
-            PlaybackPrepareResult.Ready(
-                PlaybackTarget(url = uri.toString(), title = name, historyId = historyId, resumePositionMs = resume, taskId = -1L)
-            )
-        } catch (t: Throwable) {
-            PlaybackPrepareResult.Error("无法打开本地视频：${t.message.orEmpty()}")
-        }
-    }
+    suspend fun prepareLocalPlayback(uri: Uri): PlaybackPrepareResult = playbackResolver.prepareLocal(uri)
 
     /**
      * 进程重启后重建未完成任务（目前针对内置 BT 内核）：
@@ -512,25 +492,6 @@ class TaskController(
 
     // ==================== 播放准备 ====================
 
-    private suspend fun ensureTaskFiles(task: TaskEntity, eng: TorrentEngine): List<TaskFileEntity> {
-        var files = repo.listTaskFiles(task.id)
-        if (files.isEmpty()) {
-            val fresh = eng.subFiles(task.engineTaskId)
-            if (fresh.isNotEmpty()) {
-                repo.upsertFiles(task.id, fresh)
-                files = repo.listTaskFiles(task.id)
-            }
-        }
-        if (files.isEmpty() && task.torrentPath.isNotBlank()) {
-            val meta = eng.resolveTorrent(task.torrentPath)
-            if (meta != null && meta.files.isNotEmpty()) {
-                repo.upsertFiles(task.id, meta.files)
-                files = repo.listTaskFiles(task.id)
-            }
-        }
-        return files
-    }
-
     suspend fun preparePlayback(
         task: TaskEntity,
         file: TaskFileEntity? = null,
@@ -544,7 +505,7 @@ class TaskController(
         }
 
         var currentTask = repo.findTask(task.id) ?: task
-        val files = ensureTaskFiles(currentTask, eng)
+        val files = playbackResolver.ensureTaskFiles(currentTask, eng)
         if (files.isEmpty()) {
             return@withContext PlaybackPrepareResult.Error("尚未获取文件列表，请等待下载任务开始几秒后重试")
         }
